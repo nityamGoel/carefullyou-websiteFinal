@@ -81,6 +81,8 @@ Total time: about 15 minutes. Cost: free.
 | Name, Mobile, City, Gender, Age group | What they entered |
 | Consent | They ticked the consent box |
 | Total /100 | Their score |
+| Result | Their result in a few words, e.g. "A good base, but leaking points" |
+| Result summary | One line to read before the consultation: score, result, strongest phase, biggest leak, suggested practice |
 | Before the match / On the line / After the shot | Average shot in each phase, out of 10 |
 | Biggest leak / Other leaks | What to talk about in the consultation |
 | Q1–Q10 | Score and the answer they picked |
@@ -89,6 +91,9 @@ Total time: about 15 minutes. Cost: free.
 Tip: rows with Status **Started** but no score are people who dropped off. They're warm leads for a WhatsApp follow-up.
 
 ---
+
+## Already set up the sheet before? (adding the Result columns)
+Paste the new `google-sheet-script.gs` over the old one, save, run **setup** once (it rewrites the headings), then **Deploy → Manage deployments → pencil → Version: New version → Deploy**. If the sheet already had real entries, move them to another tab first, because the columns after "Total /100" shift by two.
 
 ## If you change the script later
 After editing the script, go to **Deploy → Manage deployments → pencil icon → Version: New version → Deploy**. The URL stays the same.

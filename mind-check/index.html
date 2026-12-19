@@ -262,6 +262,11 @@ function send(status){
  if(status==="Completed"){
   const avg=[0,1,2].map(c=>{const vs=S.v.filter((_,n)=>Q[n].c===c);return vs.reduce((x,y)=>x+y,0)/vs.length});
   const leaks=S.v.map((v,n)=>[v,n]).filter(x=>x[0]<9.6).sort((x,y)=>x[0]-y[0]);
+  const best=[0,1,2].reduce((m,c)=>avg[c]>avg[m]?c:m,0);
+  const label=tot>=85?"A match-ready mind":tot>=70?"A good base, but leaking points":tot>=55?"Mind is costing shots":"Biggest gains are in the mind";
+  const top=leaks.length?Q[leaks[0][1]].leak:null;
+  row["Result"]=label;
+  row["Result summary"]=`${tot.toFixed(1)}/100 · ${label}. Strongest: ${CAT[best].toLowerCase()}. ${top?`Biggest leak: ${top[0].toLowerCase()}. Suggested practice: ${top[2]}.`:"No big leaks."} Dropped ${(100-tot).toFixed(1)} points on ${leaks.length}/10 shots.`;
   Object.assign(row,{"Completed":stamp(),"Total /100":tot.toFixed(1),"Before the match":avg[0].toFixed(1),"On the line":avg[1].toFixed(1),"After the shot":avg[2].toFixed(1),
    "Biggest leak":leaks.length?Q[leaks[0][1]].leak[0]:"None","Other leaks":leaks.slice(1,4).map(x=>Q[x[1]].leak[0]).join("; ")});
   Q.forEach((q,n)=>{row["Q"+(n+1)]=S.v[n].toFixed(1)+" · "+q.o[S.a[n]]});

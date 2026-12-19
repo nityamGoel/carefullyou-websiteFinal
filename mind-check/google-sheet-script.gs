@@ -3,15 +3,16 @@
 
 const SHEET_NAME = 'Quiz entries';
 const HEAD = ['Session ID','Started','Completed','Status','Name','Mobile','City','Gender','Age group','Consent',
-  'Total /100','Before the match','On the line','After the shot','Biggest leak','Other leaks',
+  'Total /100','Result','Result summary','Before the match','On the line','After the shot','Biggest leak','Other leaks',
   'Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10','Page'];
 
 // Run this once from the editor (select "setup" and press Run) to create the tab and headings.
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) sh.appendRow(HEAD);
+  sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]); // keeps headings up to date
   sh.setFrozenRows(1);
+  sh.setColumnWidth(HEAD.indexOf('Result summary') + 1, 420);
   sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setBackground('#e2cbbb');
 }
 
@@ -26,7 +27,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
-    setup();
+    const sh0 = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    if (!sh0 || sh0.getLastRow() === 0) setup();
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
     if (d['Mobile']) d['Mobile'] = "'" + String(d['Mobile']); // keep as text
     const row = HEAD.map(h => (d[h] === undefined ? '' : String(d[h]).slice(0, 500)));
