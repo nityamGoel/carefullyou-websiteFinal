@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shooter mind check</title>
+<meta name="claude:search" content="A calm, dark-toned gamified self-check for rifle, pistol and shotgun shooters by Carefully You. Ten questions on the night before a match, the last seconds before the shot, bringing the mind back and bouncing back after a bad match each fire a shot onto a target. At the end the shooter sees their group, a score out of 100, what is working and their biggest mental leaks. Near-black and warm brown design with serif headings, matching the Carefully You website with a target and score monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Matches carefullyou.com: warm near-black, taupe greys, beige accent, Libre Baskerville + DM Sans, pill buttons. */
+.cy{--taupe:#877b70;--beige:#36312c;--sand:#23201d;--paper:#0f0c09;--char:#f9f8f7;--ink:#f9f8f7;--mute:#a79e95;--shot:#d0644c;--tan:#e2cbbb;--card:#1a1816;
+ --display:"Libre Baskerville",Georgia,serif;--body:"DM Sans","Inter",Helvetica,Arial,sans-serif;--ui:"DM Sans",Helvetica,Arial,sans-serif;--num:Oswald,"Helvetica Neue",sans-serif;
+ color-scheme:dark;background:radial-gradient(120% 60% at 50% 0,#2b2825,#0f0c09 70%) var(--paper);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+.cy *{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f0c09}
+.cy button{font:italic 400 15px var(--display);cursor:pointer;border-radius:999px;min-height:44px}
+.cy button:focus-visible,.cy a:focus-visible{outline:2px solid var(--char);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cy" id="cy">
+
+<style>
+.cy header{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+.cy .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f9f8f7}
+.cy .brand svg{width:44px;height:44px}
+.cy .brand span{font:500 14px var(--num);letter-spacing:.16em}
+.cy .hero{max-width:1180px;margin:auto;padding:8px max(4vw,16px) 6px}
+.cy .hero h1{margin:0;font:400 clamp(30px,4vw,42px)/1.2 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.cy .hero p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+</style>
+<header>
+  <a class="brand" href="https://www.carefullyyou.com" aria-label="Carefully You">
+    <svg viewBox="60 70 380 360" aria-hidden="true"><path d="M248 96 A148 148 0 1 0 262 389" fill="none" stroke="#f9f8f7" stroke-width="22"/><circle cx="277" cy="105" r="17" fill="#f9f8f7"/><circle cx="318" cy="124" r="21" fill="#f9f8f7"/><circle cx="360" cy="161" r="28" fill="#f9f8f7"/><circle cx="372" cy="245" r="44" fill="#f9f8f7"/><circle cx="314" cy="342" r="59" fill="#f9f8f7"/></svg>
+    <span>CAREFULLY YOU</span>
+  </a>
+</header>
+<section class="hero">
+  <h1 id="hello">Where does your mind <em>drop points?</em></h1>
+  <p>A ten-shot self-check for rifle, pistol and shotgun shooters. Answer the way it really goes on the range.</p>
+</section>
+
+<style>
+.cy main{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:820px){.cy main{grid-template-columns:minmax(0,1fr)}}
+.cy .frame{padding:3px;border-radius:22px;background:linear-gradient(160deg,#514943,#1a1816)}
+.cy .range{background:var(--card);border-radius:19px;padding:18px;display:grid;gap:14px}
+.cy .tgt{background:#f4ece3;border-radius:14px;aspect-ratio:1;max-width:440px;width:100%;margin:auto;display:block;box-shadow:0 14px 34px #0009}
+@media(max-width:820px){.cy .tgt{max-width:300px}}
+.cy .mon{background:#0f0c09;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto auto 1fr;gap:4px 22px;align-items:end}
+.cy .mon small{display:block;color:var(--mute);font-size:13px}
+.cy .num{font-family:var(--num);font-weight:500}
+.cy .mon .num{font-size:34px;line-height:1.05;color:var(--char)}
+.cy .series{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:8px}
+.cy .series span{background:#23201d;border-radius:6px;text-align:center;font:500 14px var(--num);padding:5px 0;color:var(--mute)}
+.cy .series span.on{background:var(--beige);color:var(--ink)}
+.cy .series span.now{box-shadow:inset 0 0 0 1.5px var(--taupe)}
+.cy .aim #reticle{animation:wob 1.1s ease-in-out}
+@keyframes wob{0%{transform:translate(14px,-10px)}30%{transform:translate(-8px,6px)}60%{transform:translate(4px,-3px)}100%{transform:translate(0,0)}}
+.cy .hole{animation:pop .35s ease-out}
+@keyframes pop{from{r:15}to{}}
+.cy .rip{animation:rip .8s ease-out forwards}
+@keyframes rip{from{r:5;opacity:.9}to{r:28;opacity:0}}
+.cy .breath{fill:none;stroke:#867a6f;stroke-width:2;opacity:0}
+.cy .aim .breath{animation:br 1.1s ease-in-out}
+@keyframes br{0%{r:40;opacity:0}40%{r:72;opacity:.8}100%{r:20;opacity:0}}
+</style>
+<main>
+<div class="frame">
+<section class="range" aria-label="Target and score monitor">
+  <svg class="tgt" id="tgt" viewBox="-110 -110 220 220" role="img" aria-label="Target with your shots">
+    <g id="rings"></g>
+    <circle class="breath" r="40"></circle>
+    <g id="holes"></g>
+    <g id="reticle" stroke="#867a6f" stroke-width="1.6" fill="none">
+      <circle r="24"/><path d="M-36 0h24M12 0h24M0-36v24M0 12v24"/>
+    </g>
+  </svg>
+  <div class="mon" aria-live="polite">
+    <div><small>Shot</small><span class="num" id="mShot">0</span></div>
+    <div><small>Last</small><span class="num" id="mLast">–</span></div>
+    <div><small>Total / 100</small><span class="num" id="mTot">0.0</span></div>
+    <div class="series" id="series"></div>
+  </div>
+</section>
+</div>
+
+<style>
+.cy .card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.cy .cat{display:flex;flex-wrap:wrap;gap:8px}
+.cy .cat span{font:13px var(--body);padding:5px 13px;border-radius:99px;background:var(--sand);color:var(--mute)}
+.cy .cat span.on{background:var(--tan);color:#0f0c09}
+.cy .card h2{margin:0;font:400 clamp(22px,2.6vw,28px)/1.3 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.cy .card p{margin:0;color:var(--mute);max-width:62ch}
+.cy .opts{display:grid;gap:10px}
+.cy .opts button{text-align:left;background:#0f0c09;color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;line-height:1.4;font:400 16px var(--body);transition:border-color .2s,background .2s}
+.cy .opts button:hover:not(:disabled){border-color:var(--tan);background:#23201d}
+.cy .opts button.pick{border-color:var(--tan);background:#36312c}
+.cy .opts button:disabled{cursor:default}
+.cy .opts button:disabled:not(.pick){opacity:.5}
+.cy .go{background:var(--tan);color:#0f0c09;border:1px solid var(--tan);padding:11px 26px}
+.cy .go:hover{background:#f9f8f7}
+.cy .ghost{background:none;color:var(--ink);border:1px solid rgba(255,255,255,.45);padding:11px 20px}
+.cy .link{background:none;border:0;color:var(--tan);padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.cy .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cy .status{font-size:15px;color:var(--mute);min-height:24px}
+.cy .status b{color:var(--ink);font:500 17px var(--num)}
+.cy .note{font-size:13px;color:var(--mute)}
+.cy .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+<style>
+.cy .who{display:grid;gap:14px}
+.cy .who label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .who input,.cy .who select{font:16px var(--body);color:var(--ink);background:#0f0c09;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .who input:focus,.cy .who select:focus{outline:2px solid var(--tan);outline-offset:1px;border-color:var(--tan)}
+.cy .who .tel{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
+.cy .who .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.cy .who .two{grid-template-columns:minmax(0,1fr)}}
+.cy .who .chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.5}
+.cy .who .chk input{min-height:0;width:20px;height:20px;padding:0;margin-top:1px;accent-color:#e2cbbb}
+.cy .err{margin:0;color:#e8957f;font-size:14px;min-height:20px}
+</style>
+<section class="card" id="card" aria-live="polite">
+  <h2>Hey there, let's take a quick check.</h2>
+  <p>Ten questions, ten shots, about 2 minutes. First, a little about you, so your results are yours.</p>
+  <form id="who" class="who" novalidate>
+    <label>Your name<input id="fName" name="name" autocomplete="given-name" maxlength="40" required></label>
+    <label>Mobile number<span class="tel"><select id="fCode" name="code" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option><option>Other</option></select><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required></span></label>
+    <label>City<input id="fCity" name="city" autocomplete="address-level2" maxlength="60" required></label>
+    <div class="two">
+      <label>Gender<select id="fGender" name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+      <label>Age group<select id="fAge" name="age" required><option value="">Select</option><option>Under 15</option><option>15–17</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 and above</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="fConsent" name="consent" required><span>I agree that Carefully You may store these details and my results, and contact me by phone or WhatsApp about my results and programs. If I'm under 18, my parent or guardian agrees too.</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" type="submit" style="justify-self:start">Start my check</button>
+  </form>
+</section>
+</main>
+
+<style>
+.cy .res{max-width:1180px;margin:auto;padding:0 max(4vw,16px) 30px;display:none}
+.cy .res.show{display:block}
+.cy .resgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cy .resgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .box{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px}
+.cy .box h3{margin:0 0 8px;font:400 19px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.cy .box p{margin:0;color:var(--mute)}
+.cy .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.cy .bar i{display:block;height:10px;border-radius:5px;background:var(--sand);overflow:hidden}
+.cy .bar i b{display:block;height:100%;background:var(--tan);border-radius:5px}
+.cy .bar span:last-child{text-align:right;font:500 16px var(--num)}
+.cy .pair{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--sand);color:var(--ink);font-size:15px}
+.cy .leak{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--sand)}
+.cy .leak:first-child{border-top:0}
+.cy .leak .num{font-size:24px;color:var(--shot);line-height:1.1}
+.cy .leak b{display:block;font-weight:600}
+.cy .leak p{margin:2px 0 0;font-size:15px}
+.cy .cta{margin-top:16px;background:linear-gradient(160deg,#23201d,#514943);color:#fff;border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.cy .cta h3{margin:0;font:400 clamp(22px,2.6vw,28px)/1.25 var(--display);letter-spacing:-.02em}
+.cy .cta p{margin:6px 0 0;color:#e2dfdc;max-width:58ch}
+.cy .cta a{background:#e2cbbb;color:#0f0c09;text-decoration:none;font:italic 400 15px var(--display);padding:12px 24px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="res" id="res" aria-label="Your results">
+  <div class="resgrid">
+    <div class="box"><h3>Your series by phase</h3><div id="bars"></div></div>
+    <div class="box"><h3 id="gH">What's working</h3><p id="gP"></p></div>
+    <div class="box"><h3 id="wH">Your biggest leak</h3><p id="wP"></p><div class="pair" id="wPair"></div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3>Where else you're dropping points</h3><div id="leaks"></div></div>
+  <div class="cta">
+    <div><h3 id="ctaH">Train the mind <em>behind the shot</em></h3><p>Book a consultation. We'll look at your leaks together and shape your 4-week breath and focus program around them.</p></div>
+    <a href="https://www.instagram.com/carefully_u/">Book a consultation</a>
+  </div>
+</section>
+
+<style>
+.cy .legal{max-width:1180px;margin:auto;padding:6px max(4vw,16px) 40px}
+.cy .legal div{border-top:1px solid var(--beige);padding-top:18px;font-size:13px;line-height:1.6;color:var(--mute);max-width:90ch}
+.cy .legal b{color:var(--ink);font-weight:600}
+</style>
+<section class="legal" aria-label="Disclaimer"><div>
+<p><b>Disclaimer.</b> The Shooter Mind Check is a self-reflection tool for general wellness and sports-performance awareness only. It is not a medical, psychological, psychiatric or clinical assessment, and it does not diagnose, treat, cure or prevent any condition. It is not a substitute for advice from a doctor, psychologist or other qualified professional.</p>
+<p>Your score and results are based only on your own answers and are indicative. They are not a measure of ability and do not predict or guarantee any change in your shooting performance or results.</p>
+<p>Breathing and meditation practices named here should be learned with guidance and practised within your comfort. Stop if you feel dizzy, breathless or unwell. If you have a medical condition (for example a heart, blood pressure or respiratory condition), are pregnant, or are unsure, speak to your doctor before starting. Shooters under 18 should take part with a parent, guardian or coach.</p>
+<p>The details you enter and your quiz results are stored securely by Carefully You, used only to share your results and contact you about our programs, and never sold. You can ask us to delete them at any time by messaging @carefully_u. If you are going through a difficult time, please reach out to a qualified professional or someone you trust.</p>
+<p>&copy; Carefully You. All rights reserved.</p>
+</div></section>
+
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const Q=[
+ {c:0,q:"The night before a big match, you…",
+  o:["Sleep at my usual time and wake up fresh","Sleep, but later than usual, or wake early already thinking about it","Lie awake replaying the match, shot by shot","Barely sleep, or end up on my phone till late"],
+  leak:["Restless match-eve nights","A wired night means a heavier body and a busier head on the line. It's one of the most common patterns before competition, and it can be trained.","Yog Nidra with Bhramari breathing on match eves"]},
+ {c:0,q:"In the hour before your relay, you…",
+  o:["Follow the same warm-up and breathing routine every match","Have a rough routine, but it changes with how nervous I feel","Chat, scroll or watch others to keep my mind off it","Keep thinking about my target score, selection or who's watching"],
+  leak:["No fixed pre-match routine","Without a set routine, nerves decide how you arrive on the line. A consistent routine is what experienced shooters lean on.","Buddha breath meditation with abdominal breathing as your pre-match routine"]},
+ {c:0,q:"When you take your position for the first sighters, your body…",
+  o:["Feels settled, and I know how to calm it if it isn't","Feels a bit nervous, but settles after a few sighters","Has a racing heart or shaky legs for the whole first series","Stays tense the whole match"],
+  leak:["Nerves in the first series","Your body takes too long to settle, so early shots pay for it. You need a quick, reliable way to bring it down.","Root chakra meditation with Ujjayi breathing for a grounded, steady position"]},
+ {c:1,q:"In the last 3 to 4 seconds before the shot breaks, your head is…",
+  o:["Quiet: only the sight picture and my one cue","Mostly on the shot, but a quick thought sneaks in (\"don't jerk\", \"make it a 10\")","Running a checklist: trigger, breath, hold, talking myself through it","On the score, the result, or what happens if I miss"],
+  leak:["A busy mind at the moment of the shot","The final seconds should be the quietest. Self-talk or thoughts of the result here pull the shot.","Tratak on a point, then a candle, with third eye breathing"]},
+ {c:1,q:"When your mind drifts mid-match, you bring it back by…",
+  o:["My set reset: a breath and a cue word, the same every time","Putting the gun down and taking a short break","Telling myself \"focus!\" and pushing through","Often not noticing until a few poor shots have gone"],
+  leak:["No reliable way back when the mind drifts","Everyone drifts. What matters is noticing quickly and having one reset you trust.","Buddha breath meditation: noticing the drift and returning, again and again"]},
+ {c:1,q:"When the hold looks good, the shot…",
+  o:["Breaks in my rhythm. I trust it","Usually goes, but sometimes I wait too long for the perfect picture","Often waits while I chase the perfect picture and my arm tires","Rarely goes first time. I put down and restart a lot"],
+  leak:["Over-holding and hesitation","Waiting for the perfect picture is a trust problem more than a technique problem. The mind holds the shot back.","Tratak with Bhastrika, then third eye breathing, for calm, decisive attention"]},
+ {c:1,q:"The score monitor during a match…",
+  o:["Doesn't change my next shot, good or bad","I look after every shot, but stay mostly calm","I keep adding up my total and what I need","A good or bad number changes how I shoot the next one"],
+  leak:["Shooting the score instead of the shot","When the number decides your next shot, your mind is in the result, not the process.","Tratak and Buddha breath to keep attention on one point at a time"]},
+ {c:2,q:"After a bad shot (a 7 or an 8), the next few shots…",
+  o:["Start fresh. I let it go within one breath","Are fine, but it stays at the back of my mind","Get affected. I try to make up for it","Fall apart, and the series goes"],
+  leak:["One bad shot spilling into the next","The 8 is already gone. Carrying it forward costs more points than the shot itself.","Abdominal breathing as a release breath after every shot you don't like"]},
+ {c:2,q:"After a match that didn't go as you expected, you…",
+  o:["Review it with my coach, take one lesson and let it go the same day","Feel upset for the evening, then I'm fine the next day","Replay it for days, and it affects my sleep","Start doubting whether I'm good enough, and it affects training for a long time"],
+  leak:["Replaying bad matches","Athletes who miss their goals tend to ruminate more, and that replay eats into sleep and the next session.","Yog Nidra to switch off after hard days, with Bhramari to quiet the replay"]},
+ {c:2,q:"Going into the next match after a bad one, you feel…",
+  o:["Ready. I trust my preparation and routine","A little doubt that settles once I start","Pressure to make up for last time","Afraid of it happening again"],
+  leak:["Carrying the last match into the next","Pressure to make up for last time means you start the new match already behind. Every match needs a clean start.","Root chakra meditation with Ujjayi breathing to begin each match grounded"]}
+];
+const CAT=["Before the match","On the line","After the shot"];
+const GOOD=[
+ "You arrive in a good state. Sleep, routine and early nerves are mostly in hand, a base many shooters don't have.",
+ "On the line, your focus holds well. The last seconds before the shot are calmer than most.",
+ "You recover well. Bad shots and bad matches don't stay with you for long, and that keeps a series together."
+];
+const BAND=[[9.6,10],[7.5,8.4],[5.5,6.4],[3.5,4.4]];
+const W=10;
+// Settings come from config.js (sheetUrl, bookingUrl). See SETUP-GUIDE.md.
+const CFG=window.CY_CONFIG||{};
+const SHEET_URL=CFG.sheetUrl||"";
+if(CFG.bookingUrl){const b=document.querySelector(".cta a");if(b)b.href=CFG.bookingUrl}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={i:-1,v:[],ang:[],ord:[],u:null,draft:{}};
+let busy=false;
+const nm=()=>S.u?esc(S.u.name):"";
+
+{
+ let g="";
+ for(let k=1;k<=10;k++){
+  const r=(11-k)*W, dark=k>=4, f=dark?'#f4ece3':'#2a1f1a';
+  g+=`<circle r="${r}" fill="${dark?'#2a1f1a':'#f4ece3'}" stroke="${f}" stroke-width=".6"/>`;
+  if(k<=8){const t=(11-k)*W-W/2;g+=`<text x="${t}" y="2.6" font-size="6.5" text-anchor="middle" fill="${f}" font-family="Oswald">${k}</text><text x="${-t}" y="2.6" font-size="6.5" text-anchor="middle" fill="${f}" font-family="Oswald">${k}</text>`}
+ }
+ $("rings").innerHTML=g+`<circle r="${W*0.5}" fill="#f4ece3"/>`;
+}
+
+function stamp(){return new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
+function send(status){
+ if(!SHEET_URL||!S.u)return;
+ const tot=S.v.reduce((a,b)=>a+b,0);
+ const row={"Session ID":S.u.id,"Started":S.u.started,"Name":S.u.fullName||S.u.name,"Mobile":S.u.mobile,"City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,"Consent":"Yes","Status":status,"Page":location.href};
+ if(status==="Completed"){
+  const avg=[0,1,2].map(c=>{const vs=S.v.filter((_,n)=>Q[n].c===c);return vs.reduce((x,y)=>x+y,0)/vs.length});
+  const leaks=S.v.map((v,n)=>[v,n]).filter(x=>x[0]<9.6).sort((x,y)=>x[0]-y[0]);
+  Object.assign(row,{"Completed":stamp(),"Total /100":tot.toFixed(1),"Before the match":avg[0].toFixed(1),"On the line":avg[1].toFixed(1),"After the shot":avg[2].toFixed(1),
+   "Biggest leak":leaks.length?Q[leaks[0][1]].leak[0]:"None","Other leaks":leaks.slice(1,4).map(x=>Q[x[1]].leak[0]).join("; ")});
+  Q.forEach((q,n)=>{row["Q"+(n+1)]=S.v[n].toFixed(1)+" · "+q.o[S.a[n]]});
+ }
+ try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}
+}
+
+function hello(){
+ if(S.u)$("hello").innerHTML=`Where does your mind <em>drop points</em>, ${nm()}?`;
+ if(S.u)$("ctaH").innerHTML=`${nm()}, train the mind <em>behind the shot</em>`;
+}
+
+function shotXY(v,a){const d=Math.max(0,10.9-v)*W;return[Math.cos(a)*d,Math.sin(a)*d]}
+function drawHoles(anim){
+ $("holes").innerHTML=S.v.map((v,n)=>{
+  const[x,y]=shotXY(v,S.ang[n]);const last=anim&&n===S.v.length-1;
+  return (last?`<circle class="rip" cx="${x}" cy="${y}" r="5" fill="none" stroke="#b5412f" stroke-width="2"/>`:"")+
+   `<circle class="${last?'hole':''}" cx="${x}" cy="${y}" r="4.6" fill="#b5412f" stroke="#f4ece3" stroke-width="1.2"/>`;
+ }).join("");
+}
+function monitor(){
+ const n=S.v.length, tot=S.v.reduce((a,b)=>a+b,0);
+ $("mShot").textContent=n;
+ $("mLast").textContent=n?S.v[n-1].toFixed(1):"–";
+ $("mTot").textContent=tot.toFixed(1);
+ $("series").innerHTML=Array.from({length:10},(_,k)=>`<span class="${k<n?'on':''} ${k===S.i&&k>=n?'now':''}">${k<n?S.v[k].toFixed(1):k+1}</span>`).join("");
+}
+function shuffle(){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function msg(v){return v>=9.6?"A trained habit.":v>=7.5?"Common, and it quietly costs points.":v>=5.5?"Your mind is leaking points here.":"The most room to grow."}
+function score(k){const[lo,hi]=BAND[k];return Math.min(10,Math.round((lo+Math.random()*(hi-lo))*10)/10)}
+function aim(){const t=$("tgt");t.classList.remove("aim");void t.offsetWidth;t.classList.add("aim")}
+
+function form(){
+ const F=["fName","fCode","fPhone","fCity","fGender","fAge","fConsent"];
+ F.forEach(id=>{const e=$(id);const d=S.draft[id];if(d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
+ $("who").addEventListener("input",e=>{const t=e.target;if(t.id)S.draft[t.id]=t.type==="checkbox"?t.checked:t.value;save()});
+ $("who").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
+  const err=!name?"Please add your name.":!/^\d{7,15}$/.test(digits)?"Please add a valid mobile number (digits only).":!city?"Please add your city.":!$("fGender").value?"Please choose a gender option.":!$("fAge").value?"Please choose your age group.":!$("fConsent").checked?"Please tick the consent box to continue.":"";
+  if(err){$("err").textContent=err;return}
+  S.u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),started:stamp(),name:name.split(/\s+/)[0].slice(0,24),fullName:name,mobile:($("fCode").value==="Other"?"":$("fCode").value+" ")+digits,city,gender:$("fGender").value,age:$("fAge").value};
+  S.u.name=S.u.name.charAt(0).toUpperCase()+S.u.name.slice(1);
+  S.draft={};S.i=0;S.v=[];S.ang=[];S.a=[];S.ord=[];
+  hello();send("Started");intro();
+ });
+}
+
+function intro(){
+ $("card").innerHTML=`<div class="cat"><span>Before the match</span><span>On the line</span><span>After the shot</span></div>
+ <h2>Hey ${nm()}, let's take a quick check.</h2>
+ <p>Nobody sees what happens in your head in the last seconds before the shot, after a bad 8, or the night before a match. Answer the way it really goes. Each answer places a shot, and a 10 only comes from a trained habit. You can change any answer.</p>
+ <button class="go" id="go" style="justify-self:start">Take my first shot</button>`;
+ save();$("go").onclick=ask;
+}
+
+function ask(){
+ busy=false;
+ const q=Q[S.i];
+ if(!S.ord[S.i])S.ord[S.i]=shuffle();
+ $("res").classList.remove("show");
+ $("card").innerHTML=`<div class="cat">${CAT.map((t,k)=>`<span class="${k===q.c?'on':''}">${t}</span>`).join("")}</div>
+ <div class="top"><p class="status" style="margin:0">${nm()} · Shot <b>${S.i+1}</b> of 10</p>${S.i>0?`<button class="link" id="back">Previous question</button>`:""}</div>
+ <h2>${q.q}</h2>
+ <div class="opts" id="opts">${S.ord[S.i].map((k,n)=>`<button data-k="${k}" id="o${n}">${q.o[k]}</button>`).join("")}</div>
+ <div class="row" id="after"></div>`;
+ monitor();save();
+ $("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled&&!busy)fire(+b.dataset.k,b)});
+ if($("back"))$("back").onclick=()=>{S.i--;S.v.length=S.i;S.ang.length=S.i;drawHoles(false);ask()};
+}
+
+function fire(k,b){
+ busy=true;
+ document.querySelectorAll("#opts button").forEach(x=>x.disabled=true);b.classList.add("pick");
+ const v=score(k);
+ $("after").innerHTML=`<span class="status">Settle… exhale…</span>`;
+ aim();
+ setTimeout(()=>{
+  S.v[S.i]=v;S.a[S.i]=k;S.ang[S.i]=Math.random()*Math.PI*2;S.v.length=S.i+1;S.ang.length=S.i+1;
+  drawHoles(true);monitor();save();
+  $("after").innerHTML=`<span class="status" style="flex-basis:100%"><b>${v.toFixed(1)}</b> · ${msg(v)}</span>
+   <button class="go" id="next">${S.i<9?"Next shot":"See my results"}</button>
+   <button class="ghost" id="redo">Change my answer</button>`;
+  $("next").focus({preventScroll:true});
+  $("next").onclick=()=>{S.i++;save();if(S.i<10)ask();else{finish();send("Completed")}};
+  $("redo").onclick=()=>{S.v.length=S.i;S.ang.length=S.i;drawHoles(false);ask()};
+ },1100);
+}
+
+function finish(){
+ S.i=10;save();monitor();drawHoles(false);hello();
+ const tot=S.v.reduce((a,b)=>a+b,0);
+ const avg=[0,1,2].map(c=>{const vs=S.v.filter((_,n)=>Q[n].c===c);return vs.reduce((a,b)=>a+b,0)/vs.length});
+ const best=[0,1,2].reduce((m,c)=>avg[c]>avg[m]?c:m,0);
+ const leaks=S.v.map((v,n)=>[v,n]).filter(x=>x[0]<9.6).sort((a,b)=>a[0]-b[0]);
+ const label=tot>=85?"A match-ready mind":tot>=70?"A good base, but leaking points":tot>=55?"Your mind is costing you shots":"The biggest gains are in your mind";
+ $("card").innerHTML=`<p class="status">Series complete</p>
+ <h2>${nm()}, you shot <span class="num" style="font-size:1.25em">${tot.toFixed(1)}</span> <span style="color:var(--mute);font-size:.6em">/ 100</span></h2>
+ <p><b style="color:var(--ink);font-weight:600">${label}.</b> You dropped ${(100-tot).toFixed(1)} points across ${leaks.length} of 10 shots.${leaks.length?` Your biggest leak: ${Q[leaks[0][1]].leak[0].toLowerCase()}.`:""}</p>
+ <div class="row"><button class="go" id="share">Copy my score</button><button class="ghost" id="review">Change an answer</button><button class="link" id="again">Start again</button></div>
+ <p class="status" id="copied"></p>
+ <p class="note">A self-check to notice your patterns, not a diagnosis.</p>`;
+ $("bars").innerHTML=[0,1,2].map(c=>`<div class="bar"><span>${CAT[c]}</span><i><b style="width:${Math.max(4,(avg[c]-3)/7*100)}%"></b></i><span>${avg[c].toFixed(1)}</span></div>`).join("")+`<p class="note" style="margin-top:8px">Average shot in each phase, out of 10.</p>`;
+ $("gH").textContent="What's working: "+CAT[best].toLowerCase();
+ $("gP").textContent=avg[best]>=8?GOOD[best]:"Your strongest phase, though it still has room. Here your answers are closest to a trained habit.";
+ if(leaks.length){const L=Q[leaks[0][1]].leak;$("wH").textContent=`${S.u?S.u.name+", your":"Your"} biggest leak: `+L[0].toLowerCase();$("wP").textContent=L[1];$("wPair").textContent="Practice for this: "+L[2]+".";$("wPair").hidden=false}
+ else{$("wH").textContent="No big leaks";$("wP").textContent="Every answer was a trained habit. The program helps you keep it under bigger pressure.";$("wPair").hidden=true}
+ $("leaks").innerHTML=leaks.slice(1,4).map(([v,n])=>`<div class="leak"><span class="num">${v.toFixed(1)}</span><div><b>${Q[n].leak[0]}</b><p>${Q[n].leak[1]}</p></div></div>`).join("")||`<p class="note">Nothing else stood out.</p>`;
+ $("res").classList.add("show");
+ $("review").onclick=pick;
+ $("again").onclick=()=>{S.i=0;S.v=[];S.ang=[];S.a=[];S.ord=[];$("holes").innerHTML="";S.u.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);S.u.started=stamp();send("Started");ask()};
+ $("share").onclick=async()=>{
+  const txt=`I shot ${tot.toFixed(1)}/100 on the Shooter Mind Check by Carefully You. My biggest leak: ${leaks.length?Q[leaks[0][1]].leak[0].toLowerCase():"none"}. What's yours?`;
+  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied. Share it with your coach or teammates."}catch(e){$("copied").textContent=txt}
+ };
+}
+
+function pick(){
+ $("res").classList.remove("show");
+ $("card").innerHTML=`<p class="status">Change an answer</p><h2>Which shot do you want to take again, ${nm()}?</h2>
+ <div class="opts">${Q.map((q,n)=>`<button data-n="${n}">${n+1}. ${q.q} <span class="num" style="float:right;color:var(--shot)">${S.v[n].toFixed(1)}</span></button>`).join("")}</div>
+ <button class="link" id="cancel" style="justify-self:start">Back to my results</button>`;
+ $("card").querySelector(".opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)retake(+b.dataset.n)});
+ $("cancel").onclick=finish;
+}
+
+function retake(n){
+ busy=false;const q=Q[n];
+ $("card").innerHTML=`<div class="cat">${CAT.map((t,k)=>`<span class="${k===q.c?'on':''}">${t}</span>`).join("")}</div>
+ <p class="status">Retaking shot <b>${n+1}</b></p><h2>${q.q}</h2>
+ <div class="opts" id="opts">${S.ord[n].map(k=>`<button data-k="${k}">${q.o[k]}</button>`).join("")}</div>
+ <div class="row" id="after"><button class="link" id="cancel">Keep my answer</button></div>`;
+ $("cancel").onclick=finish;
+ $("opts").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled||busy)return;busy=true;
+  document.querySelectorAll("#opts button").forEach(x=>x.disabled=true);b.classList.add("pick");
+  const k=+b.dataset.k,v=score(k);
+  $("after").innerHTML=`<span class="status">Settle… exhale…</span>`;aim();
+  setTimeout(()=>{S.v[n]=v;S.a[n]=k;S.ang[n]=Math.random()*Math.PI*2;drawHoles(false);finish();send("Completed")},1100);
+ });
+}
+
+function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+function resize(){try{parent!==window&&parent.postMessage({cyMindCheckHeight:document.documentElement.scrollHeight},"*")}catch(e){}}
+const ro=new ResizeObserver(resize);ro.observe(document.body);
+
+function boot(d){
+ if(d&&typeof d==="object"&&d.v)S=Object.assign({i:-1,v:[],ang:[],ord:[],a:[],u:null,draft:{}},d);
+ S.a=S.a||[];
+ if(!S.u){monitor();form();return}
+ hello();drawHoles(false);
+ if(S.i>=10&&S.v.length===10)finish();
+ else if(S.i<0||(S.i===0&&!S.v.length&&!S.ord.length))intro();
+ else{S.i=Math.min(S.i,S.v.length);ask()}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
