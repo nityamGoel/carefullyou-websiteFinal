@@ -2,7 +2,7 @@
 // Paste ALL of this into Extensions > Apps Script in your Google Sheet. See SETUP-GUIDE.md.
 
 const SHEET_NAME = 'Quiz entries';
-const HEAD = ['Session ID','Started','Completed','Status','Name','Mobile','City','Gender','Age group','Consent',
+const HEAD = ['Session ID','Started','Completed','Status','Name','Mobile','City','Country','Gender','Age group','Consent',
   'Total /100','Result','Result summary','Before the match','On the line','After the shot','Biggest leak','Other leaks',
   'Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10','Page'];
 

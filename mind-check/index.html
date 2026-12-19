@@ -128,7 +128,11 @@ html,body{margin:0;background:#0f0c09}
   <form id="who" class="who" novalidate>
     <label>Your name<input id="fName" name="name" autocomplete="given-name" maxlength="40" required></label>
     <label>Mobile number<span class="tel"><select id="fCode" name="code" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option><option>Other</option></select><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required></span></label>
-    <label>City<input id="fCity" name="city" autocomplete="address-level2" maxlength="60" required></label>
+    <div class="two">
+      <label>City<input id="fCity" name="city" autocomplete="address-level2" maxlength="60" required></label>
+      <label>Country<input id="fCountry" name="country" list="countryList" autocomplete="country-name" maxlength="60" placeholder="Select or type country" required></label>
+    </div>
+    <datalist id="countryList"><option value="India"><option value="United Arab Emirates"><option value="United States"><option value="United Kingdom"><option value="Australia"><option value="Singapore"><option value="Canada"><option value="Germany"><option value="France"><option value="Italy"><option value="Spain"><option value="Switzerland"><option value="Austria"><option value="Netherlands"><option value="Belgium"><option value="Sweden"><option value="Norway"><option value="Finland"><option value="Poland"><option value="South Korea"><option value="Japan"><option value="China"><option value="Malaysia"><option value="Thailand"><option value="Indonesia"><option value="New Zealand"><option value="South Africa"><option value="Saudi Arabia"><option value="Qatar"><option value="Oman"><option value="Kuwait"><option value="Brazil"><option value="Mexico"></datalist>
     <div class="two">
       <label>Gender<select id="fGender" name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
       <label>Age group<select id="fAge" name="age" required><option value="">Select</option><option>Under 15</option><option>15–17</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 and above</option></select></label>
@@ -258,7 +262,7 @@ function stamp(){return new Date().toLocaleString("en-IN",{dateStyle:"medium",ti
 function send(status){
  if(!SHEET_URL||!S.u)return;
  const tot=S.v.reduce((a,b)=>a+b,0);
- const row={"Session ID":S.u.id,"Started":S.u.started,"Name":S.u.fullName||S.u.name,"Mobile":S.u.mobile,"City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,"Consent":"Yes","Status":status,"Page":location.href};
+ const row={"Session ID":S.u.id,"Started":S.u.started,"Name":S.u.fullName||S.u.name,"Mobile":S.u.mobile,"City":S.u.city,"Country":S.u.country,"Gender":S.u.gender,"Age group":S.u.age,"Consent":"Yes","Status":status,"Page":location.href};
  if(status==="Completed"){
   const avg=[0,1,2].map(c=>{const vs=S.v.filter((_,n)=>Q[n].c===c);return vs.reduce((x,y)=>x+y,0)/vs.length});
   const leaks=S.v.map((v,n)=>[v,n]).filter(x=>x[0]<9.6).sort((x,y)=>x[0]-y[0]);
@@ -300,15 +304,15 @@ function score(k){const[lo,hi]=BAND[k];return Math.min(10,Math.round((lo+Math.ra
 function aim(){const t=$("tgt");t.classList.remove("aim");void t.offsetWidth;t.classList.add("aim")}
 
 function form(){
- const F=["fName","fCode","fPhone","fCity","fGender","fAge","fConsent"];
+ const F=["fName","fCode","fPhone","fCity","fCountry","fGender","fAge","fConsent"];
  F.forEach(id=>{const e=$(id);const d=S.draft[id];if(d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
  $("who").addEventListener("input",e=>{const t=e.target;if(t.id)S.draft[t.id]=t.type==="checkbox"?t.checked:t.value;save()});
  $("who").addEventListener("submit",e=>{
   e.preventDefault();
-  const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
-  const err=!name?"Please add your name.":!/^\d{7,15}$/.test(digits)?"Please add a valid mobile number (digits only).":!city?"Please add your city.":!$("fGender").value?"Please choose a gender option.":!$("fAge").value?"Please choose your age group.":!$("fConsent").checked?"Please tick the consent box to continue.":"";
+  const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim(),country=$("fCountry").value.trim();
+  const err=!name?"Please add your name.":!/^\d{7,15}$/.test(digits)?"Please add a valid mobile number (digits only).":!city?"Please add your city.":!country?"Please add your country.":!$("fGender").value?"Please choose a gender option.":!$("fAge").value?"Please choose your age group.":!$("fConsent").checked?"Please tick the consent box to continue.":"";
   if(err){$("err").textContent=err;return}
-  S.u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),started:stamp(),name:name.split(/\s+/)[0].slice(0,24),fullName:name,mobile:($("fCode").value==="Other"?"":$("fCode").value+" ")+digits,city,gender:$("fGender").value,age:$("fAge").value};
+  S.u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),started:stamp(),name:name.split(/\s+/)[0].slice(0,24),fullName:name,mobile:($("fCode").value==="Other"?"":$("fCode").value+" ")+digits,city,country,gender:$("fGender").value,age:$("fAge").value};
   S.u.name=S.u.name.charAt(0).toUpperCase()+S.u.name.slice(1);
   S.draft={};S.i=0;S.v=[];S.ang=[];S.a=[];S.ord=[];
   hello();send("Started");intro();
