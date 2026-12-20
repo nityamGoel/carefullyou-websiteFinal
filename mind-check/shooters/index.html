@@ -744,7 +744,10 @@ function finish(quiet){
  $("stickT").innerHTML=`<b>${U.stickT}</b><small>${dr.length?U.stickD(esc(typeOf()[0]),dr.length):U.stickF}</small>`;
  $("stickB").textContent=U.stickB(money(P().report));setTimeout(()=>stick(),50);
 }
-function retake(){Object.assign(S,{a:[],ord:[],sv:[],ang:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false});$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
+function retake(){
+ // A retake is a new person: forget the last name, phone, email and form answers, and drop any ?r= link
+ try{history.replaceState(null,"",location.pathname+(S.lang==="hi"?"?lang=hi":""))}catch(e){}
+ Object.assign(S,{u:null,email:"",draft:{},a:[],ord:[],sv:[],ang:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false});$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
 
 function lockLine(t){return `<div class="locked">${LOCK}<span>${t}</span></div>`}
 function renderFree(){
@@ -951,17 +954,18 @@ function brandPDF(d){
  const bar=v=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="${Math.max(3,v)}%" style="background:${C.ta};height:9px;font-size:1px">&nbsp;</td><td style="background:${C.be};height:9px;font-size:1px">&nbsp;</td></tr></table>`;
  const num=n=>String(n).padStart(2,"0");
 
- // 1 · Cover
- const cover=`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.ch}">
+ // 1 · Cover: kept well under one A4 page, so Google's PDF maker never pushes part of it onto page 2
+ const cover=`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.ch};page-break-inside:avoid">
   <tr><td style="padding:0"><img src="${ASSET}cover.jpg" width="100%" style="display:block;width:100%;height:auto"></td></tr>
-  <tr><td style="padding:56px 48px 22px">
-   <p style="margin:0 0 18px;font:500 12px ${BF};letter-spacing:5px;text-transform:uppercase;color:${C.be}">${L.full} &nbsp;·&nbsp; ${d.quiz}</p>
-   <h1 style="margin:0 0 18px;font:400 60px/1.05 ${HF};color:${C.cr}">${d.title}</h1>
-   <p style="margin:0 0 26px;font:italic 400 24px/1.3 ${SF};color:${C.be}">${d.sub}</p>
-   <p style="margin:0;font:300 12px/1.6 ${BF};letter-spacing:1px;color:${C.be}">${d.meta}</p></td></tr>
-  <tr><td style="padding:40px 48px 44px"><table cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
-   <td style="padding:0 14px 0 0"><img src="${ASSET}logo-beige.png" width="54" height="54"></td>
-   <td><p style="margin:0;font:500 14px ${BF};letter-spacing:5px;color:${C.be}">CAREFULLY YOU</p><p style="margin:2px 0 0;font:400 12px ${BF};letter-spacing:2px;color:${C.be}">@carefully_u &nbsp;·&nbsp; carefullyou.com</p></td></tr></table></td></tr></table>`;
+  <tr><td style="padding:34px 40px 30px">
+   <p style="margin:0 0 14px;font:500 11px ${BF};letter-spacing:5px;text-transform:uppercase;color:${C.be}">${L.full} &nbsp;·&nbsp; ${d.quiz}</p>
+   <h1 style="margin:0 0 12px;font:400 46px/1.05 ${HF};color:${C.cr}">${d.title}</h1>
+   <p style="margin:0 0 16px;font:italic 400 22px/1.3 ${SF};color:${C.be}">${d.sub}</p>
+   <p style="margin:0 0 26px;font:300 11px/1.6 ${BF};letter-spacing:1px;color:${C.be}">${d.meta}</p>
+   <table cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
+   <td style="padding:0 12px 0 0"><img src="${ASSET}logo-beige.png" width="44" height="44"></td>
+   <td><p style="margin:0;font:500 13px ${BF};letter-spacing:5px;color:${C.be}">CAREFULLY YOU</p><p style="margin:2px 0 0;font:400 11px ${BF};letter-spacing:2px;color:${C.be}">@carefully_u &nbsp;·&nbsp; carefullyou.com</p></td></tr></table>
+  </td></tr></table>`;
 
  // 2 · At a glance + mind type + areas
  const stats=`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px"><tr>${d.stats.map((s,i)=>`${i?'<td width="10" style="font-size:1px">&nbsp;</td>':""}<td width="32%" valign="top" style="background:${C.cr};padding:18px 16px">
