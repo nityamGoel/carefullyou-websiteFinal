@@ -105,6 +105,7 @@ html,body{margin:0;background:#0f0c09}
 .cy .legal{max-width:1180px;margin:auto;padding:6px max(4vw,16px) 40px}
 .cy .legal div{border-top:1px solid var(--beige);padding-top:18px;font-size:13px;line-height:1.6;color:var(--mute);max-width:90ch}
 .cy .legal b{color:var(--ink);font-weight:600}
+.cy .wa-go{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff!important;border-radius:999px;padding:12px 22px;font:500 15px var(--body);text-decoration:none!important;min-height:46px}.cy .wa-go:hover{background:#1ebe5b}
 </style>
 <style>
 /* Free result */
@@ -471,7 +472,7 @@ const TX={en:{
   start:"Start the check", free:"Free. No sign-up needed to start.",
   firstK:"First things first", resH:()=>"How long have you been shooting?", resNote:"Your 10 questions are built for your level.",
   qK:(i,n,a)=>`Shot <b>${i}</b> of ${n} · ${a}`, back:"Back",
-  fCountry:"Country", later:"Not ready yet? Your full report is saved. You can unlock it anytime from the link we send you on WhatsApp.", resuming:"Opening your saved report…", eResume:"We couldn't find that report. Please take the check again.",
+  fCountry:"Country", later:"Not ready yet? Your full report is saved. You can unlock it anytime from the link we email you.", resuming:"Opening your saved report…", eResume:"We couldn't find that report. Please take the check again.",
   fName:"Your name", fWa:"WhatsApp number", fCity:"City", fGender:"Gender", fAge:"Age group", sel:"Select",
   countries:["India","United Arab Emirates","Saudi Arabia","Qatar","Oman","Kuwait","Bahrain","United Kingdom","United States","Canada","Australia","Singapore","Other"],
   genders:["Female","Male","Non-binary","Prefer not to say"], ages:["Under 15","15–17","18–24","25–34","35–44","45 and above"],
@@ -495,11 +496,11 @@ const TX={en:{
   lockDates:"2 more pressure moments, including where you drop the most points",
   seen:`You've unlocked <b>4 of 18</b> insights from your answers.`,
   lockK:"Your full Mind Report is ready", lockH:n=>`${n}, there's a lot more <em>in your answers</em>`,
-  lockP:"You've seen a glimpse. The full report goes through all 10 of your answers, in 6 parts. Delivered here instantly, as a PDF to your email, and on WhatsApp.",
+  lockP:"You've seen a glimpse. The full report goes through all 10 of your answers, in 6 parts. Delivered here instantly, and as a PDF to your email.",
   items:(gain,R)=>[["Your mind type, in full","Your blind spot, and what your type means on the range"],["Your 3 pressure moments","Including the one where you drop the most points"],["All 10 answers decoded","What every answer says about you, with a fix for each"],[`Your ${R.s.toLowerCase()} playbook`,`3 moves made for shooters with ${R.t.toLowerCase()} on the range`],["Your 21-day baby-steps plan","15 to 20 minutes a day, built around your drains"],[gain>0?`How to win back ${gain} points`:"How to keep it under pressure","Exactly what changes your score, and by how much"]],
   peekK:"A peek inside · Your answers, decoded", peekB:"Keep reading my report", keep:"Keep this. It's protecting your score.",
   chips:["6 sections","10 answers decoded","3 pressure moments","21-day plan"], once:"one-time", perDay:x=>`That's under ${x} a day for your 21-day plan.`,
-  ticks:["Full report, unlocked instantly","PDF to your email and WhatsApp","Yours to keep"], email:"Email for your PDF", unlock:"Unlock my full report",
+  ticks:["Full report, unlocked instantly","PDF sent to your email","Yours to keep"], email:"Email for your PDF", unlock:"Unlock my full report",
   secure:"Secure payment by Razorpay: UPI, cards, net banking and wallets.",
   secureS:"Secure card payment by Stripe. Apple Pay and Google Pay work too.",
   fEmail:"Email (your report is sent here)", eEmail:"Please add a valid email, so we can send your report.", eOff:"Payments aren't switched on yet. Please message @carefully_u.",
@@ -523,9 +524,9 @@ const TX={en:{
   extNo:"Your habits already support a steady mind. The plan above helps you keep it that way under bigger pressure.",
   ext2:"Want help with it? Your first consultation with Carefully You turns this plan into a routine that fits your training, with breathwork and meditation guided 1:1.",
   rNote:"This report is for general wellness and self-reflection. It is not medical, psychological or nutritional advice. Learn breathing practices with guidance and stop if you feel unwell.",
-  pdfB:"Download my PDF", printB:"Save as PDF", waB:"Get it on WhatsApp",
-  demo:"Preview mode: unlocked without payment.", sent:(e,wa)=>`Your PDF is on its way to ${e}${wa?" and your WhatsApp":""}. Check your spam folder too.`,
-  waMsg:id=>`Hi Carefully You! I've unlocked my Shooter Mind Report (ID ${id}). Please send my PDF to this number.`,
+  pdfB:"Download my PDF", printB:"Save as PDF", waB:"Get my report on WhatsApp", waHint:"Tap, then press send: your report link is saved in your WhatsApp, and we'll reply there.", waChat:"Questions? Chat with us on WhatsApp", waChatMsg:id=>`Hi Carefully You! I have a question about my report (ID ${id}).`,
+  demo:"Preview mode: unlocked without payment.", sent:(e,wa)=>`Your PDF is on its way to ${e}. Check your spam or promotions folder too.`,
+  waMsg:(id,pdf,n)=>`Hi Carefully You! I'm ${n}. I've unlocked my Shooter Mind Report (ID ${id}).${pdf?`\n\nMy report: ${pdf}`:" Please send my PDF to this number."}`,
   cH:n=>`${n}, your coach trains your shot. <em>Let's train the mind that takes it.</em>`,
   cP:"You don't need to change your technique. You need 15 to 20 minutes a day for your mind. Book your first consultation, and we'll build those minutes around your drains, gently and at your pace.",
   cHPaid:n=>`${n}, you've already taken the first step <em>by reading this</em>`,
@@ -926,7 +927,8 @@ function showFull(){
  const f=$("full");f.hidden=false;
  f.innerHTML=`<div class="rep-wrap"><div class="tools">
   ${S.pdf?`<a class="go" href="${esc(S.pdf)}" target="_blank" rel="noopener">${U.pdfB}</a>`:`<button class="go" id="printBtn">${U.printB}</button>`}
-  ${WA?`<a href="https://wa.me/${WA}?text=${encodeURIComponent(U.waMsg(S.id))}" target="_blank" rel="noopener">${U.waB}</a>`:""}
+  ${!WA?"":CFG.whatsappReports===true?`<a class="wa-go" href="https://wa.me/${WA}?text=${encodeURIComponent(U.waMsg(S.id,S.pdf,nm()))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${U.waB}</a><span class="note" style="flex-basis:100%">${U.waHint}</span>`
+   :`<a class="clink" href="https://wa.me/${WA}?text=${encodeURIComponent(U.waChatMsg(S.id))}" target="_blank" rel="noopener">${U.waChat}</a>`}
   <span class="note">${S.demo?`<span class="demo">${U.demo}</span>`:U.sent(esc(S.email),S.wa)}</span></div>${reportHTML()}</div>`;
  const pb=$("printBtn");if(pb)pb.onclick=()=>{try{window.print()}catch(e){}};
 }
