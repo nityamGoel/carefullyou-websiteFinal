@@ -470,7 +470,7 @@ en:{
   chips:["6 sections","7 answers decoded","3 danger dates","21-day plan"], once:"one-time", perDay:x=>`That's under ${x} a day for your 21-day plan.`,
   ticks:["Full report, unlocked instantly","PDF to your email and WhatsApp","Yours to keep"], email:"Email for your PDF", unlock:"Unlock my full report",
   secure:"Secure payment by Razorpay: UPI, cards, net banking and wallets.", secureIntl:"Secure card payment by Razorpay (Visa, Mastercard, Amex).",
-  eEmail:"Please add a valid email, so we can send it to you.", eOff:"Payments aren't switched on yet. Please message @carefully_u.",
+  fEmail:"Email (your report is sent here)", eEmail:"Please add a valid email, so we can send your report.", eOff:"Payments aren't switched on yet. Please message @carefully_u.",
   opening:"Opening secure payment…", confirming:"Confirming your payment…",
   eVerify:id=>`We received your payment but couldn't confirm it here. Don't worry: message us on WhatsApp with your ID ${id} and we'll sort it out.`,
   eFailed:"The payment didn't go through. If any money was deducted, your bank will return it automatically. Please try again.",
@@ -622,7 +622,7 @@ hi:{
   chips:["6 हिस्से","7 जवाबों का मतलब","3 ख़तरे की तारीख़ें","21 दिन का प्लान"], once:"एक बार", perDay:x=>`आपके 21 दिन के प्लान के लिए रोज़ ${x} से भी कम।`,
   ticks:["पूरी रिपोर्ट, तुरंत","PDF ईमेल और WhatsApp पर","हमेशा आपके पास"], email:"PDF के लिए आपका ईमेल", unlock:"पूरी रिपोर्ट खोलें",
   secure:"Razorpay से सुरक्षित भुगतान: UPI, कार्ड, नेट बैंकिंग और वॉलेट।", secureIntl:"Razorpay से सुरक्षित कार्ड भुगतान (Visa, Mastercard, Amex)।",
-  eEmail:"कृपया सही ईमेल लिखें, ताकि हम इसे आपको भेज सकें।", eOff:"भुगतान अभी चालू नहीं है। कृपया @carefully_u को मैसेज करें।",
+  fEmail:"ईमेल (रिपोर्ट यहीं भेजी जाएगी)", eEmail:"कृपया सही ईमेल लिखें, ताकि हम रिपोर्ट भेज सकें।", eOff:"भुगतान अभी चालू नहीं है। कृपया @carefully_u को मैसेज करें।",
   opening:"सुरक्षित भुगतान खुल रहा है…", confirming:"आपका भुगतान कन्फ़र्म हो रहा है…",
   eVerify:id=>`आपका भुगतान हमें मिल गया है, पर यहाँ कन्फ़र्म नहीं हो पाया। चिंता न करें: अपनी ID ${id} के साथ हमें WhatsApp करें, हम सब ठीक कर देंगे।`,
   eFailed:"भुगतान पूरा नहीं हुआ। अगर पैसे कटे हैं, तो बैंक उन्हें अपने आप लौटा देगा। कृपया फिर से कोशिश करें।",
@@ -669,9 +669,8 @@ hi:{
 const PTS=[10,6.5,4.5,2.5];
 const CFG=window.CY_CONFIG||{};
 const PROGRAM=CFG.programName||"4-week Mind Gym";
-// Prices by country. India: ₹ through Razorpay. UAE: AED, everywhere else: US$, through Stripe
-// (or Ziina if outsideIndiaGateway is "ziina"). With pricingByCountry false, everyone pays ₹ through Razorpay.
-const GW=CFG.outsideIndiaGateway==="ziina"?"ziina":"stripe";
+// Prices by country. India: ₹ through Razorpay. UAE: AED, everywhere else: US$, through Stripe.
+// With pricingByCountry false, everyone pays ₹ through Razorpay.
 const PRICES=Object.assign({india:{currency:"INR",report:99,consult:499},uae:{currency:"AED",report:11,consult:75},other:{currency:"USD",report:9,consult:25}},CFG.prices||{});
 const region=()=>{if(!CFG.pricingByCountry||!S.u||!S.u.country||S.u.country==="India")return "india";return S.u.country==="United Arab Emirates"?"uae":"other"};
 const P=()=>PRICES[region()];
@@ -683,7 +682,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const params=new URLSearchParams(location.search);
 const CAMPAIGN=params.get("utm_campaign")||params.get("c")||params.get("ref")||"";
-const RID=params.get("r"),ZP=params.get("zp")||params.get("cs"),SP=params.get("sp");
+const RID=params.get("r"),CS=params.get("cs"),SP=params.get("sp");
 const SOURCE=params.get("utm_source")||params.get("src")||(document.referrer?(()=>{try{return new URL(document.referrer).hostname}catch(e){return"referral"}})():"direct");
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#e2cbbb" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 
@@ -810,6 +809,7 @@ function formHTML(btn){
  return `<form id="who" class="who" novalidate>
  <label>${U.fName}<input id="fName" autocomplete="given-name" maxlength="40" required></label>
  <label>${U.fWa}<span class="tel"><select id="fCode" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option><option>Other</option></select><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required></span></label>
+ <label>${U.fEmail}<input id="fEmail" type="email" autocomplete="email" inputmode="email" maxlength="80" required></label>
  <label>${U.fCountry}<select id="fCountry" required><option value="">${U.sel}</option>${EN.U.countries.map((v,i)=>`<option value="${v}">${U.countries[i]}</option>`).join("")}</select></label>
  <label>${U.fCity}<input id="fCity" autocomplete="address-level2" maxlength="60" required></label>
  <div class="two">
@@ -822,7 +822,7 @@ function formHTML(btn){
 </form>`}
 
 function bindForm(done){
- ["fName","fCode","fPhone","fCountry","fCity","fGender","fAge","fConsent"].forEach(id=>{const e=$(id),d=S.draft[id];if(e&&d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
+ ["fName","fCode","fPhone","fEmail","fCountry","fCity","fGender","fAge","fConsent"].forEach(id=>{const e=$(id),d=S.draft[id];if(e&&d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
  const keep=e=>{const t=e.target;if(t.id){S.draft[t.id]=t.type==="checkbox"?t.checked:t.value;save()}};
  $("who").addEventListener("input",keep);$("who").addEventListener("change",keep);
  // pick the country from the phone code, if not chosen yet
@@ -832,11 +832,12 @@ function bindForm(done){
  $("who").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
-  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!$("fCountry").value?U.eCountry:!city?U.eCity:!$("fGender").value?U.eGender:!$("fAge").value?U.eAge:!$("fConsent").checked?U.eConsent:"";
+  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!validEmail($("fEmail").value.trim())?U.eEmail:!$("fCountry").value?U.eCountry:!city?U.eCity:!$("fGender").value?U.eGender:!$("fAge").value?U.eAge:!$("fConsent").checked?U.eConsent:"";
   if(err){$("err").textContent=err;return}
   let first=name.split(/\s+/)[0].slice(0,24);first=first.charAt(0).toUpperCase()+first.slice(1);
   const code=$("fCode").value==="Other"?"":$("fCode").value;
-  S.u={name:first,fullName:name,mobile:(code?code+" ":"")+digits,digits,waTo:(code.replace(/\D/g,"")+digits),country:$("fCountry").value,city,gender:$("fGender").value,age:$("fAge").value};
+  S.u={name:first,fullName:name,mobile:(code?code+" ":"")+digits,digits,waTo:(code.replace(/\D/g,"")+digits),country:$("fCountry").value,city,gender:$("fGender").value,age:$("fAge").value,email:$("fEmail").value.trim()};
+  S.email=S.u.email;
   S.id=newId();S.draft={};save();done();
  });
 }
@@ -923,15 +924,15 @@ function renderLock(){
    <div class="price">${money(P().report)}<small>${U.once}</small></div>
    <p class="per">${U.perDay(money(Math.max(1,Math.ceil(P().report/21))))}</p>
    <ul class="ticks">${U.ticks.map(t=>`<li>${t}</li>`).join("")}</ul>
-   <label>${U.email}<input id="pEmail" type="email" autocomplete="email" inputmode="email" maxlength="80" value="${esc(S.email||"")}"></label>
+   ${validEmail(S.email||"")?`<p class="note" style="margin:0">${U.email}: <b>${esc(S.email)}</b></p>`:`<label>${U.email}<input id="pEmail" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>`}
    <button class="go" id="payBtn">${U.unlock}</button>
    <p class="err" id="payErr" role="alert"></p>
    <p class="note">${region()==="india"?U.secure:U.secureS}</p>
   </div></div></div>
   <p class="note" style="margin-top:10px">${U.later}</p>`;
- $("pEmail").oninput=e=>{S.email=e.target.value;save()};
+ if($("pEmail"))$("pEmail").oninput=e=>{S.email=e.target.value;save()};
  $("payBtn").onclick=()=>pay("report");
- $("peekB").onclick=()=>{try{$("pEmail").focus({preventScroll:true});document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
+ $("peekB").onclick=()=>{try{($("pEmail")||$("payBtn")).focus({preventScroll:true});document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
 }
 // A real excerpt of their report (their 2nd and 3rd drains), fading out
 function peekHTML(){
@@ -974,9 +975,9 @@ async function pay(product){
  if(CFG.demoUnlock){S.demo=true;done({});return}
  if(!CFG.sheetUrl){err.textContent=U.eOff;return}
  const label=btn.textContent;btn.disabled=true;btn.textContent=U.opening;
- if(region()!=="india"){ // Stripe (or Ziina): leave the page for their payment page, come back with ?r=…&cs=… (or &zp=…)
-  try{const o=await post({action:GW,region:region(),quiz:"Resolution Test",product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:S.lang,returnUrl:location.href.split(/[?#]/)[0]});
-   if(!o.ok||!o.url)throw new Error(o.error||GW);save();location.href=o.url}
+ if(region()!=="india"){ // Stripe: leave the page for Stripe's payment page, come back with ?r=…&sp=…&cs=…
+  try{const o=await post({action:"stripe",region:region(),quiz:"Resolution Test",product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:S.lang,returnUrl:location.href.split(/[?#]/)[0]});
+   if(!o.ok||!o.url)throw new Error(o.error||"stripe");save();location.href=o.url}
   catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
   return;
  }
@@ -990,7 +991,7 @@ async function pay(product){
    handler:async r=>{
     btn.textContent=U.confirming;
     try{
-     const v=await post(Object.assign({action:"verify",region:region(),quiz:"Resolution Test",product,lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email,
+     const v=await post(Object.assign({action:"verify",region:region(),quiz:"Resolution Test",product,sum:mailSum(),lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email,
       bookingUrl:CFG.calendlyUrl||"",reportHtml:isR?pdfHTML():""},r));
      if(!v.ok)throw new Error(v.error||"verify");
      done(v);
@@ -1002,10 +1003,10 @@ async function pay(product){
  }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
 }
 
-async function ziinaReturn(){
+async function stripeReturn(){
  const product=SP==="consult"?"consult":"report";
  try{
-  const v=await post({action:params.get("cs")?"verifyStripe":"verifyZiina",region:region(),quiz:"Resolution Test",product,zp:ZP,cs:ZP,lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email:S.email,
+  const v=await post({action:"verifyStripe",region:region(),quiz:"Resolution Test",product,sum:mailSum(),cs:CS,lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email:S.email,
    bookingUrl:CFG.calendlyUrl||"",reportHtml:product==="report"?pdfHTML():""});
   if(!v.ok)throw new Error(v.error);
   if(product==="report"){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else S.cPaid=true;
@@ -1059,22 +1060,138 @@ function showFull(){
   <span class="note">${S.demo?`<span class="demo">${U.demo}</span>`:U.sent(esc(S.email),S.wa)}</span></div>${reportHTML()}</div>`;
  const pb=$("printBtn");if(pb)pb.onclick=()=>{try{window.print()}catch(e){}};
 }
-// Light, printable copy for the PDF that the Apps Script emails and sends on WhatsApp
+// ===================== BRANDED PDF REPORT (same design for both quizzes) =====================
+// Colours, type and photos follow the Carefully You Sleep & Calm guide. Built with tables and inline
+// styles so Google's PDF converter (Apps Script) lays it out the same way a browser does.
+const ASSET=(()=>{try{return new URL("../assets/",location.href).href}catch(e){return ""}})();
+function brandPDF(d){
+ const hi=d.lang==="hi";
+ const C={ch:"#49494a",cr:"#f4ede6",be:"#e1cab9",ta:"#867a6f",br:"#6b6056",dk:"#5e544b",ln:"#c9b8a8",bad:"#a65a44",ok:"#7f8f72"};
+ const dev=hi?"'Tiro Devanagari Hindi','Noto Sans Devanagari',":"";
+ const HF=`${dev}'Italiana','Cormorant Garamond',Georgia,serif`,SF=`${dev}'Cormorant Garamond',Georgia,serif`,BF=`${hi?"'Hind','Noto Sans Devanagari',":""}'Jost','Helvetica Neue',Arial,sans-serif`;
+ const G=hi?{k:"आपका रोज़ का माइंड जिम",h:"रोज़ के 10 मिनट, इसी क्रम में",p:"वही अभ्यास जो हम अपनी वर्कशॉप में सिखाते हैं। आराम से बैठें, और बस शुरू करें।",
+  st:[["पहुँचिए","1 मिनट","सीधे बैठें, आँखें बंद करें। पाँच धीमी साँसों को बिना बदले बस महसूस करें।"],["लंबी छोड़ती साँस","3 मिनट","4 गिनती में साँस लें, 6 गिनती में छोड़ें। लंबी छोड़ती साँस शरीर को बताती है कि अब धीमे होना सुरक्षित है।"],["भ्रामरी, गुनगुनाती साँस","2 मिनट","नाक से साँस लें, छोड़ते समय धीरे से गुनगुनाएँ। चेहरे और छाती में कंपन महसूस करें।"],["बॉडी स्कैन","3 मिनट","ध्यान को माथे से पैरों की उँगलियों तक धीरे-धीरे ले जाएँ, हर हिस्से को ढीला छोड़ते हुए।"],["एक इरादा","1 मिनट","आज के लिए एक वाक्य कहें, जैसे: “व्यस्त दिन में भी मैं छोटा कदम उठाऊँगा/उठाऊँगी।”"]],
+  tk:"21 दिन का ट्रैकर",tp:"जिस दिन अभ्यास करें, एक गोला भर दें। 21वें दिन तक देखें आप कैसा महसूस करते हैं।",day:"दिन"}
+ :{k:"Your daily mind gym",h:"Ten minutes a day, in this order",p:"The same practices we teach in our workshops. Sit comfortably, and simply begin.",
+  st:[["Arrive","1 min","Sit tall and close your eyes. Notice five slow breaths without changing them."],["The long out-breath","3 min","Breathe in for 4, out for 6. A longer out-breath tells your body it is safe to slow down."],["Bhramari, the humming breath","2 min","Breathe in through the nose and hum softly on the way out. Feel the buzz in your face and chest."],["Body scan","3 min","Move your attention slowly from your forehead to your toes, softening each part as you go."],["One intention","1 min","Say one line for the day ahead, for example: “I'll do the small thing, even on a busy day.”"]],
+  tk:"Your 21-day tracker",tp:"Fill in a circle each day you practise. Notice how you feel by day 21.",day:"DAY"};
+ const L=hi?{full:"आपकी पूरी रिपोर्ट",glance:"एक नज़र में",areas:"आपके तीन क्षेत्र",next:"आपका अगला कदम",tag:"प्राचीन अभ्यास, आधुनिक जीवन, सच्चा बदलाव।",page:"पेज",by:"Carefully You की ओर से आपके लिए तैयार"}
+  :{full:"Your full report",glance:"At a glance",areas:"Your areas",next:"Your next step",tag:"Ancient practices, modern lifestyle, real inner shifts.",page:"Page",by:"Prepared for you by Carefully You"};
+ const brk='<div style="page-break-before:always;height:0"></div>';
+ const kick=t=>`<p style="margin:0 0 10px;font:500 11px ${BF};letter-spacing:4px;text-transform:uppercase;color:${C.br}">${t}</p>`;
+ const h2=t=>`<h2 style="margin:0 0 16px;font:400 42px/1.08 ${HF};color:${C.ch}">${t}</h2>`;
+ const lead=t=>t?`<p style="margin:0 0 24px;font:italic 400 22px/1.4 ${SF};color:${C.br}">${t}</p>`:"";
+ const para=t=>`<p style="margin:0 0 12px;font:300 15px/1.7 ${BF};color:${C.ch}">${t}</p>`;
+ let pg=1;
+ const head=t=>{pg++;return `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 26px"><tr>
+  <td style="border-bottom:1px solid ${C.ln};padding:0 0 12px;font:500 10px ${BF};letter-spacing:4px;text-transform:uppercase;color:${C.br}">${t}</td>
+  <td align="right" style="border-bottom:1px solid ${C.ln};padding:0 0 10px;font:400 10px ${BF};letter-spacing:2px;color:${C.ta}">CAREFULLY YOU &nbsp;·&nbsp; ${L.page} ${pg} &nbsp;<img src="${ASSET}logo-taupe.png" width="26" height="26" style="vertical-align:middle"></td></tr></table>`};
+ const panel=(inner,bg,pad)=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px"><tr><td style="background:${bg||C.cr};padding:${pad||"18px 20px"}">${inner}</td></tr></table>`;
+ const bar=v=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="${Math.max(3,v)}%" style="background:${C.ta};height:9px;font-size:1px">&nbsp;</td><td style="background:${C.be};height:9px;font-size:1px">&nbsp;</td></tr></table>`;
+ const num=n=>String(n).padStart(2,"0");
+
+ // 1 · Cover
+ const cover=`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.ch}">
+  <tr><td style="padding:0"><img src="${ASSET}cover.jpg" width="100%" style="display:block;width:100%;height:auto"></td></tr>
+  <tr><td style="padding:56px 48px 22px">
+   <p style="margin:0 0 18px;font:500 12px ${BF};letter-spacing:5px;text-transform:uppercase;color:${C.be}">${L.full} &nbsp;·&nbsp; ${d.quiz}</p>
+   <h1 style="margin:0 0 18px;font:400 60px/1.05 ${HF};color:${C.cr}">${d.title}</h1>
+   <p style="margin:0 0 26px;font:italic 400 24px/1.3 ${SF};color:${C.be}">${d.sub}</p>
+   <p style="margin:0;font:300 12px/1.6 ${BF};letter-spacing:1px;color:${C.be}">${d.meta}</p></td></tr>
+  <tr><td style="padding:40px 48px 44px"><table cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
+   <td style="padding:0 14px 0 0"><img src="${ASSET}logo-beige.png" width="54" height="54"></td>
+   <td><p style="margin:0;font:500 14px ${BF};letter-spacing:5px;color:${C.be}">CAREFULLY YOU</p><p style="margin:2px 0 0;font:400 12px ${BF};letter-spacing:2px;color:${C.be}">@carefully_u &nbsp;·&nbsp; carefullyou.com</p></td></tr></table></td></tr></table>`;
+
+ // 2 · At a glance + mind type + areas
+ const stats=`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px"><tr>${d.stats.map((s,i)=>`${i?'<td width="10" style="font-size:1px">&nbsp;</td>':""}<td width="32%" valign="top" style="background:${C.cr};padding:18px 16px">
+  <p style="margin:0 0 8px;font:400 34px/1 ${HF};color:${C.ch}">${s[0]}</p><p style="margin:0;font:400 12px/1.45 ${BF};letter-spacing:1px;color:${C.br}">${s[1]}</p></td>`).join("")}</tr></table>`;
+ const type=panel(`${kick(d.typeK)}<p style="margin:0 0 8px;font:italic 500 34px/1.15 ${SF};color:${C.ch}">${d.type[0]}</p>${para(d.type[1])}
+  <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0 0;margin-top:8px"><tr>
+  <td width="50%" valign="top" style="padding:12px 12px 0 0;border-top:1px solid ${C.ta}"><p style="margin:0 0 4px;font:500 10px ${BF};letter-spacing:3px;text-transform:uppercase;color:${C.dk}">${d.strL}</p>${para(d.type[2])}</td>
+  <td width="50%" valign="top" style="padding:12px 0 0 12px;border-top:1px solid ${C.ta}"><p style="margin:0 0 4px;font:500 10px ${BF};letter-spacing:3px;text-transform:uppercase;color:${C.dk}">${d.blindL}</p>${para(d.type[3])}</td></tr></table>`,C.be,"22px 24px");
+ const areas=`<div style="margin-top:22px">${kick(d.areasK||L.areas)}${d.areas.map(a=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 4px"><tr>
+  <td style="font:400 16px ${BF};color:${C.ch};padding:10px 0 6px">${a[0]}</td><td align="right" style="font:400 22px ${HF};color:${C.ch};padding:8px 0 6px">${a[1]}</td></tr>
+  <tr><td colspan="2">${bar(a[1])}</td></tr><tr><td colspan="2" style="font:italic 400 18px/1.35 ${SF};color:${C.br};padding:6px 0 10px">${a[2]}</td></tr></table>`).join("")}</div>`;
+ const p2=`${head(L.glance)}${h2(d.glanceH)}${lead(d.glanceP)}${stats}${type}${areas}`;
+
+ // 3 · Moments / key dates
+ const p3=`${head(d.momK)}${h2(d.momH)}${lead(d.momP)}${d.mom.map(m=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 12px"><tr>
+  <td width="86" valign="top" style="background:${m[3]?C.ch:C.ta};padding:16px 8px;text-align:center"><p style="margin:0;font:500 10px ${BF};letter-spacing:2px;text-transform:uppercase;color:${C.be}">${m[0]}</p><p style="margin:4px 0 0;font:400 34px/1 ${HF};color:${C.cr}">${m[1]}</p></td>
+  <td valign="top" style="background:${C.cr};padding:16px 20px">${m[2]?`<p style="margin:0 0 6px;font:italic 500 22px/1.25 ${SF};color:${C.ch}">${m[2]}</p>`:""}<p style="margin:0;font:300 15px/1.7 ${BF};color:${C.ch}">${m[4]}</p></td></tr></table>`).join("")}
+  <img src="${ASSET}rest.jpg" width="100%" style="display:block;width:100%;height:auto;margin-top:18px">`;
+
+ // 4 · Every answer, decoded
+ const p4=`${head(d.ansK)}${h2(d.ansH)}${lead(d.ansP)}${d.ans.map((a,i)=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 12px;page-break-inside:avoid"><tr>
+  <td width="4" style="background:${a[4]==="bad"?C.bad:a[4]==="ok"?C.ok:C.ln};font-size:1px">&nbsp;</td>
+  <td valign="top" style="padding:4px 0 4px 16px"><p style="margin:0 0 3px;font:400 12px ${BF};letter-spacing:2px;color:${C.ta}">${num(i+1)} &nbsp;·&nbsp; ${a[0]}</p>
+  <p style="margin:0 0 4px;font:italic 500 20px/1.3 ${SF};color:${C.ch}">${a[1]}</p><p style="margin:0 0 4px;font:300 15px/1.65 ${BF};color:${C.ch}">${a[2]}</p>
+  <p style="margin:0;font:500 14px/1.5 ${BF};color:${a[4]==="ok"?C.ok:C.bad}">${a[3]}</p></td></tr></table>`).join("")}`;
+
+ // 5 · Playbook
+ const tipList=t=>t.map((x,i)=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 10px"><tr><td width="52" valign="top" style="font:400 30px/1 ${HF};color:${C.ta}">${num(i+1)}</td><td valign="top" style="font:300 15px/1.7 ${BF};color:${C.ch};padding-top:4px">${x}</td></tr></table>`).join("");
+ const p5=`${head(d.lvlK)}${h2(d.lvlH)}${lead(d.lvlP)}${tipList(d.tips)}${d.tips2&&d.tips2.length?`<div style="margin-top:24px">${kick(d.tips2H)}${tipList(d.tips2)}</div>`:`<img src="${ASSET}candle-wide.jpg" width="100%" style="display:block;width:100%;height:auto;margin-top:26px">`}`;
+
+ // 5b · Mind gym + tracker
+ const circ=n=>`<td align="center" style="padding:6px 0"><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 auto"><tr><td><div style="width:42px;height:42px;border:1.5px solid ${C.ta};border-radius:50%"></div></td></tr></table><p style="margin:5px 0 0;font:400 9px ${BF};letter-spacing:2px;color:${C.br}">${G.day} ${n}</p></td>`;
+ const gym=`${head(G.k)}${h2(G.h)}${lead(G.p)}${G.st.map((x,i)=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 10px"><tr>
+  <td width="62" valign="top" style="font:400 38px/1 ${HF};color:${C.ta}">${num(i+1)}</td>
+  <td valign="top" style="padding-top:2px"><p style="margin:0 0 3px;font:italic 500 21px/1.25 ${SF};color:${C.ch}">${x[0]} <span style="font:400 11px ${BF};letter-spacing:2px;color:${C.br}">&nbsp;${x[1]}</span></p><p style="margin:0;font:300 15px/1.65 ${BF};color:${C.ch}">${x[2]}</p></td></tr></table>`).join("")}
+  ${panel(`${kick(G.tk)}<p style="margin:0 0 12px;font:italic 400 18px/1.35 ${SF};color:${C.br}">${G.tp}</p><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${[0,1,2].map(r=>`<tr>${[1,2,3,4,5,6,7].map(c=>circ(r*7+c)).join("")}</tr>`).join("")}</table>`,C.cr,"20px 18px")}`;
+
+ // 6 · Plan
+ const p6=`${head(d.planK)}${h2(d.planH)}${lead(d.planP)}${d.weeks.map(w=>`<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px;page-break-inside:avoid"><tr>
+  <td width="120" valign="top" style="background:${C.ch};padding:20px 14px"><p style="margin:0;font:500 10px ${BF};letter-spacing:3px;text-transform:uppercase;color:${C.be}">${w[0]}</p><p style="margin:8px 0 0;font:italic 500 21px/1.25 ${SF};color:${C.cr}">${w[1]}</p></td>
+  <td valign="top" style="background:${C.cr};padding:16px 20px">
+   <p style="margin:0 0 8px;font:300 15px/1.65 ${BF};color:${C.ch}"><b style="font-weight:500;letter-spacing:1px;color:${C.br}">${d.amL}</b> ${w[2]}</p>
+   <p style="margin:0 0 8px;font:300 15px/1.65 ${BF};color:${C.ch}"><b style="font-weight:500;letter-spacing:1px;color:${C.br}">${d.pmL}</b> ${w[3]}</p>
+   <p style="margin:0;font:300 15px/1.65 ${BF};color:${C.ch}"><b style="font-weight:500;letter-spacing:1px;color:${C.br}">${d.ruleL}</b> ${w[4]}</p></td></tr></table>`).join("")}
+  ${panel(`${kick(d.extK)}${d.ext.map(para).join("")}`,C.be,"20px 22px")}`;
+
+ // 7 · Next step
+ const p7=`${head(L.next)}<img src="${ASSET}circle.jpg" width="100%" style="display:block;width:100%;height:auto;margin:0 0 22px">
+  ${panel(`<p style="margin:0 0 10px;font:italic 500 28px/1.2 ${SF};color:${C.be}">${d.cta.h}</p>
+   <p style="margin:0 0 16px;font:300 14px/1.65 ${BF};color:${C.cr}">${d.cta.p}</p>
+   <table cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="background:${C.be};padding:12px 22px"><a href="${d.cta.link}" style="font:500 13px ${BF};letter-spacing:2px;color:${C.ch};text-decoration:none">${d.cta.label}</a></td></tr></table>
+   ${d.cta.wa?`<p style="margin:14px 0 0;font:400 12px ${BF};letter-spacing:1px;color:${C.be}">${d.cta.wa}</p>`:""}`,C.ch,"30px 32px")}
+  <p style="margin:26px 0 22px;text-align:center;font:italic 400 22px ${SF};color:${C.br}">${L.tag}</p>
+  <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
+   <td valign="bottom" style="font:300 10px/1.55 ${BF};color:${C.dk};padding-right:30px">${d.note}</td>
+   <td width="150" align="center" valign="bottom"><img src="${ASSET}logo-taupe.png" width="64" height="64"><p style="margin:6px 0 0;font:500 11px ${BF};letter-spacing:5px;color:${C.ch}">CAREFULLY YOU</p><p style="margin:2px 0 0;font:400 10px ${BF};letter-spacing:2px;color:${C.dk}">@carefully_u</p></td></tr></table>`;
+
+ return `<!DOCTYPE html><html lang="${d.lang}"><head><meta charset="utf-8"><title>${d.title}</title>
+ <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&family=Hind:wght@300;400;500&display=swap" rel="stylesheet">
+ <style>@page{size:A4;margin:14mm 14mm 16mm}body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}b{font-weight:500}strong{font-weight:500}</style></head>
+ <body style="margin:0;font-family:${BF};color:${C.ch}">${cover}${brk}${p2}${brk}${p3}${brk}${p4}<div style="height:30px"></div>${p5}${brk}${gym}${brk}${p6}${brk}${p7}</body></html>`;
+}
+
+// Short summary for the branded email
+function mailSum(){
+ const hi=S.lang==="hi",x=hi?TX.hi:TX.en,s=score(),dr=drains(),T=typeOf(x),days=daysFor(s);
+ return {quiz:hi?"रेज़ोल्यूशन टेस्ट":"The Resolution Test",score:s,label:labelFor(s,x),big:x.U.sDays(days),bigL:x.U.sDaysL,type:T[0],typeP:T[1],
+  drain:dr.length?x.Q[dr[0][1]].d[0]:"",practice:dr.length?x.Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":""),asset:ASSET};
+}
+// The PDF that the Apps Script saves, emails and sends on WhatsApp: branded, built from the same content as the report
 function pdfHTML(){
- const hi=S.lang==="hi";
- return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><style>
- body{font-family:${hi?"'Noto Sans Devanagari','Mangal',":""}Georgia,serif;color:#2a1f1a;margin:28px;font-size:13px;line-height:1.6}
- h2{font-size:26px;margin:0 0 4px;font-weight:normal}h3{font-size:17px;margin:4px 0 6px;font-weight:normal}h4,h5{margin:0 0 4px}
- p{margin:0 0 6px;color:#4a3d35}.k{display:block;font:bold 11px Arial;text-transform:uppercase;color:#b5412f;margin:18px 0 6px}
- .stats .stat,.type,.dd div,.wk div,.ext,.two div{background:#f4ece3;border-radius:8px;padding:10px 12px;margin:0 0 8px}
- .stat b{display:block;font-size:22px}.nm{font-size:22px;font-style:italic;margin:0 0 6px}
- .two b,.wk h4{display:block;color:#b5412f;font:bold 11px Arial;text-transform:uppercase}
- .bar{margin:6px 0}.bar span{display:inline-block;width:170px}.bar i{display:inline-block;width:240px;height:8px;background:#e6dad0;vertical-align:middle}.bar i b{display:block;height:8px;background:#b5412f}
- .dt{display:inline-block;background:#b5412f;color:#fff;padding:4px 8px;border-radius:6px;margin-right:8px;font:bold 11px Arial}.dt b{font-size:16px;margin-left:4px}
- .ans div{border-left:3px solid #b9aaa0;padding:2px 0 2px 12px;margin:0 0 10px}.ans div.bad{border-color:#b5412f}.ans div.ok{border-color:#7a9a76}
- .ans small{display:block;color:#7a6a60}.ans q{display:block;font-weight:bold;quotes:none}.ans em{display:block;color:#8a4a3a;font-style:normal}
- .note{font-size:11px;color:#7a6a60}section{page-break-inside:avoid}
- </style></head><body>${reportHTML()}<p class="note">${hi?"अपनी पहली कंसल्टेशन बुक करें":"Book your first consultation"}: ${CFG.calendlyUrl?"":WA?"https://wa.me/"+WA:"instagram.com/carefully_u"} carefullyou.com</p></body></html>`;
+ const hi=S.lang==="hi",x=hi?TX.hi:TX.en,u=x.U,q=x.Q,strip=t=>String(t).replace(/^\d+\s*·\s*/,"");
+ const s=score(),ar=areaScores(),dr=drains(),R=resObj(x),days=daysFor(s),qd=dateFor(offsetFor(s)),T=typeOf(x);
+ const LC=hi?"hi-IN":"en-GB",f=(d,l)=>d.toLocaleDateString(LC,l?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"long"});
+ const rp=S.res&&S.res!=="none"?u.rpRes(R.p):u.rpNone;
+ const dd=[[firstWeekend(),u.fw,u.dd1(dr.length?esc(q[dr[0][1]].d[0].toLowerCase()):""),0],[new Date(YEAR,0,19),u.dd2T,u.dd2,0],[qd,u.dd3T,u.dd3(rp),1]].sort((a,b)=>a[0]-b[0]);
+ const order=[...dr.map(x=>x[1]),6,1,0,5,2,3,4].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+ const ni=improved(),nd=dateFor(offsetFor(ni)),gain=daysFor(ni)-days;
+ const band=v=>u.band[v>=75?0:v>=55?1:2];
+ const resume=location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":"");
+ return brandPDF({lang:hi?"hi":"en",quiz:hi?"रेज़ोल्यूशन टेस्ट":"The Resolution Test",title:u.rH(nm()),sub:`${u.sDays(days)} · ${labelFor(s,x)}`,
+  meta:u.rMeta(esc(R.t),esc(S.id||""),new Date().toLocaleDateString(LC,{day:"numeric",month:"long",year:"numeric"})),
+  stats:[[u.sDays(days),u.sDaysL],[f(qd),u.sEnd],[`${s}/100`,u.sScore(labelFor(s,x))]],
+  glanceH:labelFor(s,x),glanceP:(hi?"आपका संकल्प: ":"Your resolution: ")+esc(R.t),
+  typeK:strip(u.s1),type:T,strL:u.sStr,blindL:u.sBlind,areasK:u.sAreas,areas:ar.map((v,c)=>[x.AREAS[c],v,band(v)]),
+  momK:strip(u.s2),momH:u.s2H,momP:"",mom:dd.map(e=>[x.MON[e[0].getMonth()],e[0].getDate(),`${e[1]} · ${e[0].toLocaleDateString(LC,{weekday:"long"})}`,e[3],e[2]]),
+  ansK:strip(u.s3),ansH:u.s3H,ansP:"",ans:q.map((qq,n)=>{const r=S.a[n];return [esc(qq.q),`${u.youSaid} ${esc(qq.o[r])}`,qq.m[r],r>=1?`${u.yourFix} ${esc(qq.d[2])}.`:u.keep,r>=2?"bad":r===0?"ok":""]}),
+  lvlK:strip(u.s4(R.k==="none")),lvlH:esc(R.t),lvlP:R.w,tips:R.tips,
+  planK:strip(u.s5),planH:u.s5H,planP:u.s5P,weeks:order.map((n,w)=>{const P=q[n].p;return [`${u.wk} ${w+1}`,P.f,P.am,P.pm,P.r]}),amL:u.am,pmL:u.pm,ruleL:u.rule,
+  extK:strip(u.s6),ext:[gain>0?u.ext(rp,f(nd,true),gain):u.extNo,u.ext2],note:u.rNote,
+  cta:{h:u.cH(nm()),p:u.cP,link:resume,label:hi?"अपनी पहली कंसल्टेशन बुक करें":"BOOK MY FIRST CONSULTATION",wa:WA?"WhatsApp · wa.me/"+WA:""}});
 }
 
 // ===================== CONSULTATION (₹500 + Calendly) =====================
@@ -1145,7 +1262,7 @@ function rr(x,X0,Y,w,h,r,topOnly){x.beginPath();x.moveTo(X0+r,Y);x.lineTo(X0+w-r
 function send(status){
  if(!CFG.sheetUrl||!S.u)return;
  const s=score(),ar=areaScores(),dr=drains(),d=dateFor(offsetFor(s)),R=resObj(EN),E=EN.Q;
- const row={"Session ID":S.id,"Submitted":stamp(),"Quiz":"Resolution Test","Status":status,"Language":S.lang==="hi"?"Hindi":"English","Name":S.u.fullName,"Mobile":S.u.mobile,"Country":S.u.country||"","Region":region()==="india"?"India (₹)":region()==="uae"?"UAE (AED)":"Other (US$)","City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,
+ const row={"Session ID":S.id,"Submitted":stamp(),"Quiz":"Resolution Test","Status":status,"Language":S.lang==="hi"?"Hindi":"English","Name":S.u.fullName,"Mobile":S.u.mobile,"Email":S.u.email||S.email||"","Country":S.u.country||"","Region":region()==="india"?"India (₹)":region()==="uae"?"UAE (AED)":"Other (US$)","City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,
   "Resolution":R.t,"Consent":"Yes","Source":SOURCE,"Campaign / influencer":CAMPAIGN,"Page":location.href.split("#")[0]};
  if(status==="Completed"){
   Object.assign(row,{"Lasts (days)":daysFor(s),"Lasts until":fmt(d,true,"en-GB"),"Mind fitness /100":s,"Result":labelFor(s,EN),
@@ -1177,8 +1294,8 @@ function boot(d){
   (async()=>{
    if(S.id!==RID||!S.u||S.a.length!==7){if(!(await resume(RID)))return}
    setLangVars();applyLang();
-   if(ZP)await ziinaReturn();
-   finish(true);if(ZP||S.paid)setTimeout(()=>{try{(S.cPaid?$("consult"):$("full")).scrollIntoView({behavior:"smooth"})}catch(e){}},400);
+   if(CS)await stripeReturn();
+   finish(true);if(CS||S.paid)setTimeout(()=>{try{(S.cPaid?$("consult"):$("full")).scrollIntoView({behavior:"smooth"})}catch(e){}},400);
   })();
   return;
  }
