@@ -876,6 +876,12 @@ async function stripeReturn(){
  try{history.replaceState(null,"",location.pathname)}catch(e){}
 }
 // Load a saved check from the Sheet (link from WhatsApp/email, or a team member opening any report)
+// Short summary for the branded email (the "Book" button opens the page at the ₹499 consultation)
+function mailSum(){
+ const s=score(),dr=drains(),T=typeOf();
+ return {quiz:"Shooter Mind Check",score:s,label:labelFor(s),big:`${100-s}`,bigL:U.sLost,type:T[0],typeP:T[1],
+  drain:dr.length?Q[dr[0][1]].d[0]:"",practice:dr.length?Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id+"&go=consult",asset:ASSET};
+}
 async function resume(id){
  $("card").innerHTML=`<h2>${U.resuming}</h2>`;
  try{
@@ -1029,12 +1035,6 @@ function brandPDF(d){
  <body style="margin:0;font-family:${BF};color:${C.ch}">${cover}${brk}${p2}${brk}${p3}${brk}${p4}<div style="height:30px"></div>${p5}${brk}${gym}${brk}${p6}${brk}${p7}</body></html>`;
 }
 
-// Short summary for the branded email
-function mailSum(){
- const s=score(),dr=drains(),T=typeOf();
- return {quiz:"Shooter Mind Check",score:s,label:labelFor(s),big:`${100-s}`,bigL:U.sLost,type:T[0],typeP:T[1],
-  drain:dr.length?Q[dr[0][1]].d[0]:"",practice:dr.length?Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id,asset:ASSET};
-}
 // The PDF that the Apps Script saves, emails and sends on WhatsApp: branded, built from the same content as the report
 function pdfHTML(){
  const strip=t=>String(t).replace(/^\d+\s*·\s*/,"");
@@ -1044,7 +1044,7 @@ function pdfHTML(){
  const order=[...dr.map(x=>x[1]),...[...Array(N).keys()]].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
  const ni=improved(),gain=ni-s;
  const band=v=>U.band[v>=75?0:v>=55?1:2];
- const resume=location.href.split(/[?#]/)[0]+"?r="+S.id;
+ const resume=location.href.split(/[?#]/)[0]+"?r="+S.id+"&go=consult";
  return brandPDF({lang:"en",quiz:"Shooter Mind Check",title:U.rH(nm()),sub:`${s}/100 · ${labelFor(s)}`,
   meta:U.rMeta(esc(R.s),esc(S.id||""),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})),
   stats:[[`${s}/100`,U.sScoreL(labelFor(s))],[`${100-s}`,U.sLost],[esc(R.s),`${U.sLevel} · ${esc(R.t)}`]],
@@ -1151,7 +1151,7 @@ function boot(d){
   (async()=>{
    if(S.id!==RID||!S.u||S.a.length!==N){if(!(await resume(RID)))return}
    if(CS)await stripeReturn();
-   finish(true);if(CS&&S.cPaid&&SP==="consult")setTimeout(()=>{try{$("consult").scrollIntoView({behavior:"smooth"})}catch(e){}},400);else if(S.paid)setTimeout(()=>{try{$("full").scrollIntoView({behavior:"smooth"})}catch(e){}},400);
+   finish(true);if(params.get("go")==="consult"&&!CS)setTimeout(()=>{try{$("consult").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}},500);else if(CS&&S.cPaid&&SP==="consult")setTimeout(()=>{try{$("consult").scrollIntoView({behavior:"smooth"})}catch(e){}},400);else if(S.paid)setTimeout(()=>{try{$("full").scrollIntoView({behavior:"smooth"})}catch(e){}},400);
   })();
   return;
  }

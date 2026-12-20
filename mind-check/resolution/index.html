@@ -1018,6 +1018,12 @@ async function stripeReturn(){
  try{history.replaceState(null,"",location.pathname+(S.lang==="hi"?"?lang=hi":""))}catch(e){}
 }
 // Load a saved quiz from the Sheet (link from WhatsApp/email, or a team member opening any report)
+// Short summary for the branded email (the "Book" button opens the page at the ₹499 consultation)
+function mailSum(){
+ const hi=S.lang==="hi",x=hi?TX.hi:TX.en,s=score(),dr=drains(),T=typeOf(x),days=daysFor(s);
+ return {quiz:hi?"रेज़ोल्यूशन टेस्ट":"The Resolution Test",score:s,label:labelFor(s,x),big:x.U.sDays(days),bigL:x.U.sDaysL,type:T[0],typeP:T[1],
+  drain:dr.length?x.Q[dr[0][1]].d[0]:"",practice:dr.length?x.Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":"")+"&go=consult",asset:ASSET};
+}
 async function resume(id){
  $("card").innerHTML=`<h2>${U.resuming}</h2>`;
  try{
@@ -1168,12 +1174,6 @@ function brandPDF(d){
  <body style="margin:0;font-family:${BF};color:${C.ch}">${cover}${brk}${p2}${brk}${p3}${brk}${p4}<div style="height:30px"></div>${p5}${brk}${gym}${brk}${p6}${brk}${p7}</body></html>`;
 }
 
-// Short summary for the branded email
-function mailSum(){
- const hi=S.lang==="hi",x=hi?TX.hi:TX.en,s=score(),dr=drains(),T=typeOf(x),days=daysFor(s);
- return {quiz:hi?"रेज़ोल्यूशन टेस्ट":"The Resolution Test",score:s,label:labelFor(s,x),big:x.U.sDays(days),bigL:x.U.sDaysL,type:T[0],typeP:T[1],
-  drain:dr.length?x.Q[dr[0][1]].d[0]:"",practice:dr.length?x.Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":""),asset:ASSET};
-}
 // The PDF that the Apps Script saves, emails and sends on WhatsApp: branded, built from the same content as the report
 function pdfHTML(){
  const hi=S.lang==="hi",x=hi?TX.hi:TX.en,u=x.U,q=x.Q,strip=t=>String(t).replace(/^\d+\s*·\s*/,"");
@@ -1184,7 +1184,7 @@ function pdfHTML(){
  const order=[...dr.map(x=>x[1]),6,1,0,5,2,3,4].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
  const ni=improved(),nd=dateFor(offsetFor(ni)),gain=daysFor(ni)-days;
  const band=v=>u.band[v>=75?0:v>=55?1:2];
- const resume=location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":"");
+ const resume=location.href.split(/[?#]/)[0]+"?r="+S.id+(hi?"&lang=hi":"")+"&go=consult";
  return brandPDF({lang:hi?"hi":"en",quiz:hi?"रेज़ोल्यूशन टेस्ट":"The Resolution Test",title:u.rH(nm()),sub:`${u.sDays(days)} · ${labelFor(s,x)}`,
   meta:u.rMeta(esc(R.t),esc(S.id||""),new Date().toLocaleDateString(LC,{day:"numeric",month:"long",year:"numeric"})),
   stats:[[u.sDays(days),u.sDaysL],[f(qd),u.sEnd],[`${s}/100`,u.sScore(labelFor(s,x))]],
@@ -1299,7 +1299,7 @@ function boot(d){
    if(S.id!==RID||!S.u||S.a.length!==7){if(!(await resume(RID)))return}
    setLangVars();applyLang();
    if(CS)await stripeReturn();
-   finish(true);if(CS||S.paid)setTimeout(()=>{try{(S.cPaid?$("consult"):$("full")).scrollIntoView({behavior:"smooth"})}catch(e){}},400);
+   finish(true);if(params.get("go")==="consult"&&!CS)setTimeout(()=>{try{$("consult").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}},500);else if(CS||S.paid)setTimeout(()=>{try{(S.cPaid?$("consult"):$("full")).scrollIntoView({behavior:"smooth"})}catch(e){}},400);
   })();
   return;
  }
