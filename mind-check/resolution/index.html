@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long will your resolution last?</title>
+<meta name="description" content="8 quick taps. Find out how many days your New Year resolution will really last, what's draining it, and how to make it last longer. By Carefully You.">
+<meta name="claude:search" content="A dark, warm-toned New Year quiz by Carefully You that predicts how long a person's resolution will last. People pick their resolution and tap through 7 relatable questions about late-night scrolling, overthinking, 3 a.m. wake-ups, alarms, the afternoon crash, feeling tired but wired, and promises that fade, while a tear-off calendar flips to the date their resolution is likely to end, with Quitter's Day marked. The free result shows the number of days; a locked full report, like a paid astrology reading, unlocks after payment with their mind type, danger dates, every answer decoded and a 21-day plan, sent as a PDF. Ends with a gentle invitation to book a first consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@400;500;600&family=Oswald:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Matches carefullyou.com and the Shooter Mind Check: warm near-black, taupe, beige accent, Libre Baskerville + DM Sans, pill buttons. */
+.cy{--taupe:#877b70;--beige:#36312c;--sand:#23201d;--paper:#0f0c09;--ink:#f9f8f7;--mute:#a79e95;--red:#d0644c;--tan:#e2cbbb;--card:#1a1816;
+ --display:"Libre Baskerville",Georgia,serif;--body:"DM Sans",Helvetica,Arial,sans-serif;--num:Oswald,"Helvetica Neue",sans-serif;
+ color-scheme:dark;background:radial-gradient(120% 60% at 50% 0,#2b2825,#0f0c09 70%) var(--paper);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;min-height:100vh}
+.cy *{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f0c09}
+.cy button{font:italic 400 15px var(--display);cursor:pointer;border-radius:999px;min-height:44px}
+.cy button:focus-visible,.cy a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cy header{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cy .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.cy .brand svg{width:44px;height:44px}
+.cy .brand span{font:500 14px var(--num);letter-spacing:.16em}
+@media(max-width:440px){.cy .tag{display:none}}
+.cy .brand span{white-space:nowrap}
+.cy .tag{white-space:nowrap;font:12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--tan);border:1px solid #514943;border-radius:99px;padding:5px 12px}
+.cy .hero{max-width:1180px;margin:auto;padding:8px max(4vw,16px) 6px}
+.cy .hero h1{margin:0;font:400 clamp(28px,4vw,42px)/1.2 var(--display);letter-spacing:-.03em}
+.cy .hero p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+
+.cy main{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:820px){.cy main{grid-template-columns:minmax(0,1fr);padding-top:12px}}
+.cy .frame{padding:3px;border-radius:22px;background:linear-gradient(160deg,#514943,#1a1816)}
+.cy .panel{background:var(--card);border-radius:19px;padding:22px;display:grid;gap:18px;justify-items:center;text-align:center}
+@media(max-width:820px){.cy .frame{position:sticky;top:6px;z-index:5;box-shadow:0 10px 24px #000c}.cy .panel{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;padding:14px 16px 12px;gap:10px 16px;align-items:center}.cy .panel .wide{grid-column:1/-1;width:100%}.cy .dots{display:none!important}.cy .year{padding-top:22px}.cy .pin{top:15px}.cy .quit::after{top:14px;height:18px}.cy .card{scroll-margin-top:250px}}
+
+/* Tear-off calendar */
+.cy .cal{width:200px;border-radius:16px;background:#f4ece3;color:#2a1f1a;box-shadow:0 18px 40px #000a;perspective:600px;position:relative}
+.cy .cal::before,.cy .cal::after{content:"";position:absolute;top:-9px;width:12px;height:22px;border-radius:6px;background:#514943;box-shadow:inset 0 -3px 0 #2a1f1a}
+.cy .cal::before{left:44px}.cy .cal::after{right:44px}
+.cy .calTop{background:#b5412f;color:#f4ece3;border-radius:16px 16px 0 0;font:500 22px var(--num);letter-spacing:.22em;padding:12px 0 8px;text-align:center}
+.cy .calBody{padding:2px 0 16px;transform-origin:top;text-align:center}
+.cy .calBody .num{display:block;font:500 96px/1.05 var(--num);letter-spacing:-.02em}
+.cy .calBody small{display:block;font:italic 15px var(--display);color:#6b5a50}
+.cy .calBody.flip{animation:flip .32s ease-in-out}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-80deg);opacity:.4}100%{transform:rotateX(0)}}
+@media(max-width:820px){.cy .cal{width:118px;border-radius:12px}.cy .calTop{font-size:14px;padding:8px 0 5px;border-radius:12px 12px 0 0}.cy .calBody .num{font-size:54px}.cy .calBody small{font-size:12px}.cy .calBody{padding-bottom:9px}.cy .cal::before,.cy .cal::after{top:-7px;width:9px;height:16px}.cy .cal::before{left:26px}.cy .cal::after{right:26px}}
+.cy .cap{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.cy .cap b{display:block;color:var(--ink);font:400 clamp(18px,2.2vw,22px)/1.3 var(--display);margin-top:2px}
+
+/* Year bar */
+.cy .year{width:100%;max-width:400px;position:relative;padding-top:30px}
+.cy .months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.cy .months span{height:10px;border-radius:3px;background:var(--sand)}
+.cy .months span.on{background:var(--tan)}
+.cy .mlab{display:grid;grid-template-columns:repeat(12,1fr);font:11px var(--num);color:var(--mute);margin-top:5px;letter-spacing:.06em}
+.cy .pin{position:absolute;top:22px;width:3px;height:26px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .6s ease}
+.cy .quit{position:absolute;top:0;left:5%;font-size:11px;color:var(--red);white-space:nowrap;text-align:left}
+.cy .quit::after{content:"";position:absolute;left:0;top:17px;width:1px;height:20px;background:var(--red)}
+.cy .dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+@media(max-width:820px){.cy .dots{justify-content:flex-start}}
+.cy .dots span{width:26px;height:6px;border-radius:3px;background:var(--sand)}
+.cy .dots span.on{background:var(--tan)}
+.cy .dots span.now{background:var(--taupe)}
+
+/* Question card */
+.cy .card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.cy .card h2{margin:0;font:400 clamp(22px,2.6vw,29px)/1.3 var(--display);letter-spacing:-.02em}
+.cy .card p{margin:0;color:var(--mute);max-width:62ch}
+.cy .status{font-size:14px;color:var(--mute)}
+.cy .status b{color:var(--ink);font:500 16px var(--num)}
+.cy .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
+.cy .opts{display:grid;gap:10px}
+.cy .opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.cy .opts.grid{grid-template-columns:minmax(0,1fr)}}
+.cy .opts button{text-align:left;background:#0f0c09;color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;line-height:1.4;font:400 16px var(--body);transition:border-color .2s,background .2s,transform .15s}
+@media(hover:hover){.cy .opts button:hover:not(:disabled){border-color:var(--tan);background:#23201d}}
+.cy .opts button:active:not(:disabled){transform:scale(.985)}
+.cy .opts button.pick{border-color:var(--tan);background:#36312c}
+.cy .opts button:disabled{cursor:default}
+.cy .opts button:disabled:not(.pick){opacity:.45}
+.cy .go{background:var(--tan);color:#0f0c09;border:1px solid var(--tan);padding:11px 26px}
+@media(hover:hover){.cy .go:hover{background:var(--ink)}}
+.cy .ghost{background:none;color:var(--ink);border:1px solid rgba(255,255,255,.45);padding:11px 20px}
+.cy .link{background:none;border:0;color:var(--tan);padding:6px 2px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.cy .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cy .note{font-size:13px;color:var(--mute)}
+.cy .react{font:italic 15px var(--display);color:var(--tan);min-height:24px;margin:0}
+
+/* Form */
+.cy .who{display:grid;gap:14px}
+.cy .who label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .who input,.cy .who select{font:16px var(--body);color:var(--ink);background:#0f0c09;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .who input:focus,.cy .who select:focus{outline:2px solid var(--tan);outline-offset:1px;border-color:var(--tan)}
+.cy .who .tel{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
+.cy .who .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.cy .who .two{grid-template-columns:minmax(0,1fr)}}
+.cy .who .chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.5}
+.cy .who .chk input{min-height:0;width:20px;height:20px;padding:0;margin-top:1px;accent-color:#e2cbbb}
+.cy .err{margin:0;color:#e8957f;font-size:14px;min-height:20px}
+
+/* Results */
+.cy .res{max-width:1180px;margin:auto;padding:0 max(4vw,16px) 30px;display:none}
+.cy .res.show{display:block}
+.cy .resgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cy .resgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .box{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px}
+.cy .box h3{margin:0 0 8px;font:400 19px/1.35 var(--display);letter-spacing:-.01em}
+.cy .box p{margin:0;color:var(--mute)}
+.cy .bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.cy .bar i{display:block;height:10px;border-radius:5px;background:var(--sand);overflow:hidden}
+.cy .bar i b{display:block;height:100%;background:var(--tan);border-radius:5px;transition:width 1s ease}
+.cy .bar span:last-child{text-align:right;font:500 16px var(--num)}
+.cy .rep{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--sand);color:var(--ink);font-size:15px}
+.cy .rep em{color:var(--tan);font-style:normal;font-weight:600}
+.cy .leak{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--sand)}
+.cy .leak:first-child{border-top:0}
+.cy .leak i{width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:8px}
+.cy .leak b{display:block;font-weight:600}
+.cy .leak p{margin:2px 0 0;font-size:15px}
+.cy .big{font:500 clamp(54px,8vw,72px)/1 var(--num);color:var(--ink)}
+.cy .cta{margin-top:16px;background:linear-gradient(160deg,#23201d,#514943);border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.cy .cta h3{margin:0;font:400 clamp(22px,2.6vw,28px)/1.25 var(--display);letter-spacing:-.02em}
+.cy .cta p{margin:6px 0 0;color:#e2dfdc;max-width:60ch}
+.cy .cta a{background:var(--tan);color:#0f0c09;text-decoration:none;font:italic 400 15px var(--display);padding:12px 24px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+
+.cy .legal{max-width:1180px;margin:auto;padding:6px max(4vw,16px) 40px}
+.cy .legal div{border-top:1px solid var(--beige);padding-top:18px;font-size:13px;line-height:1.6;color:var(--mute);max-width:90ch}
+.cy .legal b{color:var(--ink);font-weight:600}
+</style>
+<style>
+/* Free result */
+.cy .days{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cy .days .big{font:500 clamp(64px,9vw,88px)/.95 var(--num)}
+.cy .days span:last-child{font:500 24px var(--num);color:var(--mute);padding-bottom:8px;letter-spacing:.04em}
+.cy .teaser{padding:12px 14px;border-radius:12px;background:var(--sand);font-size:15px;color:var(--ink)}
+.cy .teaser b{color:var(--tan)}
+
+/* Free insights */
+.cy .free{margin-bottom:16px}
+.cy .free>.k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin:0 0 10px}
+.cy .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cy .fgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .fgrid .box p{margin:0 0 8px}
+.cy .box .tname,.cy .tname{font:italic 400 clamp(24px,3vw,30px)/1.2 var(--display);color:var(--ink);margin:2px 0 8px}
+.cy .locked{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:#0f0c09;border:1px dashed rgba(226,203,187,.35);font-size:14px;color:var(--mute)}
+.cy .locked svg{width:18px;height:18px;flex:none}
+.cy .locked .blur{filter:blur(4px);color:var(--tan)}
+.cy .said{color:var(--ink);font-weight:600}
+.cy .mini{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center}
+.cy .mini .dt{background:#f4ece3;color:#2a1f1a;border-radius:10px;text-align:center;padding:4px 0 6px;font:500 12px var(--num);letter-spacing:.14em}
+.cy .mini .dt b{display:block;font:500 28px/1 var(--num);letter-spacing:0}
+/* Analysing screen */
+.cy .steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.cy .steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;color:var(--mute);transition:color .3s}
+.cy .steps li i{width:22px;height:22px;border-radius:50%;border:2px solid #514943;display:grid;place-items:center;font:600 12px var(--body);font-style:normal}
+.cy .steps li.on{color:var(--ink)}
+.cy .steps li.on i{border-color:var(--tan);border-top-color:transparent;animation:spin .8s linear infinite}
+.cy .steps li.done{color:var(--ink)}
+.cy .steps li.done i{background:var(--tan);border-color:var(--tan);color:#0f0c09;animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cy .meter{height:6px;border-radius:3px;background:var(--sand);overflow:hidden;margin-top:4px}
+.cy .meter b{display:block;height:100%;background:var(--tan);transition:width .5s}
+/* Progress + peek */
+.cy .seen{margin-top:14px;display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .seen b{color:var(--ink)}
+.cy .peek .blur{filter:blur(4px)}
+.cy .peek{position:relative;max-height:310px;overflow:hidden;margin-top:18px;padding:16px 18px;border-radius:16px;background:#0f0c09;border:1px solid rgba(255,255,255,.08)}
+.cy .peek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#0f0c09 85%)}
+.cy .peek .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);display:block;margin-bottom:8px}
+.cy .peek .ans div{margin-bottom:12px}
+.cy .peekcta{position:relative;margin-top:-52px;z-index:2;display:flex;justify-content:center}
+.cy .peekcta button{background:#36312c;color:var(--ink);border:1px solid var(--tan);padding:9px 18px;font-size:14px;min-height:40px}
+.cy .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cy .chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--ink)}
+.cy .per{font-size:14px;color:var(--tan);margin-top:-4px}
+.cy .gainline{font-size:15px;color:var(--mute)}
+.cy .gainline a{color:var(--tan);text-underline-offset:3px}
+/* Sticky unlock bar */
+.cy .stick{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:20;width:min(560px,calc(100% - 24px));display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-radius:999px;background:#23201d;border:1px solid rgba(226,203,187,.45);box-shadow:0 12px 30px #000c;transition:transform .35s ease}
+.cy .stick.up{transform:translate(-50%,0)}
+.cy .stick span{font-size:14px;color:var(--ink);line-height:1.3}
+.cy .stick span small{display:block;color:var(--mute);font-size:12px}
+.cy .stick .go{padding:9px 18px;white-space:nowrap}
+/* Locked report */
+.cy .lockbox{position:relative;background:var(--card);border:1px solid rgba(226,203,187,.35);border-radius:22px;padding:clamp(20px,3vw,32px);overflow:hidden}
+.cy .lockbox::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 0,rgba(181,65,47,.18),transparent 70%);pointer-events:none}
+.cy .lockgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);position:relative}
+@media(max-width:820px){.cy .lockgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .lockbox h3{margin:0;font:400 clamp(22px,2.6vw,30px)/1.25 var(--display);letter-spacing:-.02em}
+.cy .lockbox h3+p{margin:8px 0 0;color:var(--mute)}
+.cy .ls{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.cy .ls li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#0f0c09;border:1px solid rgba(255,255,255,.08)}
+.cy .ls svg{width:22px;height:22px;justify-self:center}
+.cy .ls b{display:block;font-weight:600;font-size:15px}
+.cy .ls span{display:block;font-size:14px;color:var(--mute)}
+.cy .ls .blur{display:inline;filter:blur(5px);user-select:none;color:var(--tan)}
+.cy .pay{background:#0f0c09;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;gap:12px;align-self:start}
+.cy .price{font:500 46px/1 var(--num)}
+.cy .price small{font:14px var(--body);color:var(--mute);margin-left:6px}
+.cy .pay .go{width:100%;font-size:17px;min-height:52px}
+.cy .pay label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .pay input{font:16px var(--body);color:var(--ink);background:#1a1816;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .pay input:focus{outline:2px solid var(--tan);border-color:var(--tan)}
+.cy .ticks{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.cy .ticks li::before{content:"✓  ";color:var(--tan)}
+
+/* Full report */
+.cy .rep-wrap{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3.4vw,40px)}
+.cy .rpt{display:grid;gap:30px;max-width:900px}
+.cy .rpt h2{margin:0;font:400 clamp(26px,3.2vw,36px)/1.2 var(--display);letter-spacing:-.02em}
+.cy .rpt h3{margin:0 0 10px;font:400 21px/1.3 var(--display);color:var(--ink)}
+.cy .rpt p{margin:0 0 8px;color:var(--mute)}
+.cy .rpt .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin-bottom:6px;display:block}
+.cy .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cy .stats{grid-template-columns:minmax(0,1fr)}}
+.cy .stat{background:var(--sand);border-radius:14px;padding:14px 16px}
+.cy .stat b{display:block;font:500 34px/1.1 var(--num);color:var(--ink)}
+.cy .stat span{font-size:14px;color:var(--mute)}
+.cy .type{background:linear-gradient(160deg,#36312c,#1a1816);border-radius:18px;padding:22px}
+.cy .type .nm{font:italic 400 clamp(24px,3vw,32px)/1.2 var(--display);color:var(--ink);margin:0 0 8px}
+.cy .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:560px){.cy .two{grid-template-columns:minmax(0,1fr)}}
+.cy .two div{background:#0f0c09;border-radius:12px;padding:12px 14px;font-size:15px}
+.cy .two b{display:block;color:var(--tan);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.cy .dd{display:grid;gap:10px}
+.cy .dd div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;background:var(--sand);border-radius:14px;padding:12px 14px}
+.cy .dd .dt{background:#f4ece3;color:#2a1f1a;border-radius:10px;text-align:center;padding:4px 0 6px;font:500 13px var(--num);letter-spacing:.14em}
+.cy .dd .dt b{display:block;font:500 30px/1 var(--num);letter-spacing:0}
+.cy .dd .red .dt{background:#b5412f;color:#f4ece3}
+.cy .dd p{margin:0;font-size:15px}
+.cy .dd strong{color:var(--ink);font-weight:600}
+.cy .ans{display:grid;gap:10px}
+.cy .ans div{border-left:3px solid var(--taupe);padding:4px 0 4px 16px}
+.cy .ans div.bad{border-color:var(--red)}
+.cy .ans div.ok{border-color:#8fae8b}
+.cy .ans q{display:block;color:var(--ink);font-weight:600;quotes:none}
+.cy .ans small{display:block;color:var(--mute);font-size:13px}
+.cy .ans p{margin:4px 0 0;font-size:15px}
+.cy .ans em{display:block;font-style:normal;color:var(--tan);font-size:14px;margin-top:4px}
+.cy .tips{margin:0;padding-left:20px;color:var(--mute)}
+.cy .tips li{margin:4px 0}
+.cy .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.cy .wk{grid-template-columns:minmax(0,1fr)}}
+.cy .wk div{background:var(--sand);border-radius:14px;padding:16px}
+.cy .wk h4{margin:0 0 2px;font:500 15px var(--num);letter-spacing:.12em;color:var(--tan)}
+.cy .wk h5{margin:0 0 10px;font:400 18px/1.3 var(--display);color:var(--ink)}
+.cy .wk p{font-size:14px;margin:0 0 8px}
+.cy .wk b{color:var(--ink);font-weight:600}
+.cy .ext{background:linear-gradient(160deg,#514943,#23201d);border-radius:18px;padding:22px}
+.cy .ext b{color:var(--ink)}
+.cy .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.cy .tools a{color:var(--ink);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:10px 18px;text-decoration:none;font:italic 15px var(--display);min-height:44px;display:inline-flex;align-items:center}
+.cy .tools a.go{background:var(--tan);color:#0f0c09;border-color:var(--tan)}
+.cy .demo{font-size:13px;color:#e8957f}
+.cy .cta .cta-a{display:grid;gap:8px;justify-items:start}
+@media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0}}
+</style>
+<style>
+/* Language switch */
+.cy .hright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.cy .langs{display:flex;border:1px solid #514943;border-radius:999px;padding:3px}
+.cy .langs button{background:none;border:0;color:var(--mute);font:500 14px var(--body);padding:6px 14px;min-height:36px;font-style:normal}
+.cy .langs button[aria-pressed=true]{background:var(--tan);color:#0f0c09}
+.cy .langs button[lang=hi]{font-family:Hind,sans-serif}
+@media(max-width:440px){.cy header{padding-top:18px}.cy .brand span{display:none}}
+/* Hindi type: Devanagari fonts, no letter-spacing, no italics */
+.cy[lang=hi]{--display:"Tiro Devanagari Hindi","Libre Baskerville",serif;--body:Hind,"DM Sans",sans-serif}
+.cy[lang=hi] button{font-family:Hind,sans-serif;font-style:normal;font-weight:500}
+.cy[lang=hi] em{font-style:normal;color:var(--tan)}
+.cy[lang=hi] .calTop{letter-spacing:0;font-family:Hind,sans-serif;font-size:19px}
+.cy[lang=hi] .calBody small,.cy[lang=hi] .react,.cy[lang=hi] .tname,.cy[lang=hi] .type .nm{font-style:normal}
+.cy[lang=hi] .mlab{letter-spacing:0;font-size:10px}
+.cy[lang=hi] .k,.cy[lang=hi] .free>.k,.cy[lang=hi] .peek .k,.cy[lang=hi] .rpt .k,.cy[lang=hi] .two b{letter-spacing:0;text-transform:none;font-size:13px}
+.cy[lang=hi] .mini .dt,.cy[lang=hi] .dd .dt{letter-spacing:0;font-family:Hind,sans-serif}
+.cy[lang=hi] .days span:last-child{font-family:Hind,sans-serif}
+.cy[lang=hi] p,.cy[lang=hi] li{line-height:1.75}
+/* Consultation */
+.cy .cmail{display:grid;gap:6px;font-size:14px;color:#e2dfdc;width:100%}
+.cy .cmail input{font:16px var(--body);color:var(--ink);background:#1a1816;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .cta .go{font-size:16px;min-height:50px;padding:12px 24px}
+.cy .cta .err{color:#ffb4a0}
+.cy .clink{color:#e2dfdc;font-size:14px;text-underline-offset:3px}
+.cy .cta-a{max-width:340px}
+.cy .calbox{flex-basis:100%;background:#f9f8f7;border-radius:16px;overflow:hidden;min-height:120px}
+.cy .legal [data-l]{border:0;padding:0}
+.cy .calph{padding:40px 20px;text-align:center;color:#2a1f1a;font-size:15px}
+</style>
+</head>
+<body>
+<div class="cy" id="cy" lang="en">
+
+<header>
+  <a class="brand" href="https://www.carefullyou.com" aria-label="Carefully You">
+    <svg viewBox="60 70 380 360" aria-hidden="true"><path d="M248 96 A148 148 0 1 0 262 389" fill="none" stroke="#f9f8f7" stroke-width="22"/><circle cx="277" cy="105" r="17" fill="#f9f8f7"/><circle cx="318" cy="124" r="21" fill="#f9f8f7"/><circle cx="360" cy="161" r="28" fill="#f9f8f7"/><circle cx="372" cy="245" r="44" fill="#f9f8f7"/><circle cx="314" cy="342" r="59" fill="#f9f8f7"/></svg>
+    <span>CAREFULLY YOU</span>
+  </a>
+  <div class="hright"><span class="tag" id="tag">Gym for your mind</span>
+   <div class="langs" role="group" aria-label="Language"><button id="lEn" aria-pressed="true">English</button><button id="lHi" aria-pressed="false" lang="hi">हिंदी</button></div></div>
+</header>
+<section class="hero">
+  <h1 id="hello"></h1>
+  <p id="heroP"></p>
+</section>
+
+<main>
+<div class="frame">
+<section class="panel" aria-label="Your resolution calendar">
+  <div class="cal" aria-hidden="true">
+    <div class="calTop" id="calMon">JAN</div>
+    <div class="calBody" id="calBody"><span class="num" id="calDay">1</span><small id="calWk"></small></div>
+  </div>
+  <p class="cap" aria-live="polite"><span id="capLead"></span><b id="capDate"></b></p>
+  <div class="year wide" aria-hidden="true">
+    <span class="quit" id="quit"></span>
+    <div class="months" id="months"></div>
+    <div class="mlab" id="mlab"></div>
+    <span class="pin" id="pin" style="left:0"></span>
+  </div>
+  <div class="dots wide" id="dots" aria-hidden="true"></div>
+</section>
+</div>
+<section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<section class="res" id="res" aria-label="Your full report">
+  <div id="free" class="free"></div>
+  <div id="lock"></div>
+  <div id="full" hidden></div>
+  <div class="stick" id="stick" aria-hidden="true"><span id="stickT"></span><button class="go" id="stickB" tabindex="-1"></button></div>
+  <div class="cta" id="consult"></div>
+</section>
+
+<section class="legal" aria-label="Disclaimer"><div>
+<div data-l="en">
+<p><b>Disclaimer.</b> The Resolution Test is a self-reflection tool for general wellness awareness only. It is not a medical, psychological or clinical assessment, and it does not diagnose, treat, cure or prevent any condition, including insomnia or sleep apnoea. It is not a substitute for advice from a doctor or other qualified professional.</p>
+<p>Your result, report and dates are based only on your own answers. They are indicative and meant to be fun and motivating; they do not predict what you will actually do. If you snore loudly, stop breathing or gasp at night, feel very sleepy during the day, or have had trouble sleeping for several weeks, please see a doctor.</p>
+<p>Breathing and meditation practices named here should be learned with guidance and practised within your comfort. Stop if you feel dizzy, breathless or unwell. If you have a medical condition (for example a heart, blood pressure or respiratory condition), are pregnant, or are unsure, speak to your doctor before starting.</p>
+<p>The full report is a one-time digital purchase, delivered instantly on this page and by email. The consultation fee is for one 30-minute 1:1 call. Payments are processed securely by Razorpay; Carefully You never sees your card or UPI details. For any problem with a payment, message @carefully_u.</p>
+<p>The details you enter and your results are stored securely by Carefully You, used only to share your results and contact you about our programs, and never sold. You can ask us to delete them at any time by messaging @carefully_u. If you are going through a difficult time, please reach out to a qualified professional or someone you trust.</p>
+</div>
+<div data-l="hi" lang="hi" hidden>
+<p><b>अस्वीकरण।</b> संकल्प टेस्ट सिर्फ़ सामान्य वेलनेस जागरूकता के लिए आत्म-चिंतन का एक साधन है। यह कोई मेडिकल, मनोवैज्ञानिक या क्लिनिकल जाँच नहीं है, और यह अनिद्रा या स्लीप एपनिया समेत किसी भी स्थिति का निदान, इलाज या रोकथाम नहीं करता। यह डॉक्टर या किसी योग्य विशेषज्ञ की सलाह का विकल्प नहीं है।</p>
+<p>आपका नतीजा, रिपोर्ट और तारीख़ें सिर्फ़ आपके अपने जवाबों पर आधारित हैं। ये अंदाज़े हैं, जो मज़ेदार और प्रेरक होने के लिए बनाए गए हैं; ये नहीं बताते कि आप असल में क्या करेंगे। अगर आप ज़ोर से खर्राटे लेते हैं, रात में साँस रुकती या घुटती है, दिन में बहुत नींद आती है, या कई हफ़्तों से सोने में दिक्कत है, तो कृपया डॉक्टर से मिलें।</p>
+<p>यहाँ बताए गए साँस और मेडिटेशन के अभ्यास किसी के मार्गदर्शन में सीखें और अपनी सहजता में ही करें। चक्कर, साँस फूलना या बेचैनी लगे तो तुरंत रुकें। अगर आपको कोई बीमारी है (जैसे दिल, ब्लड प्रेशर या साँस की), आप गर्भवती हैं, या कोई शंका है, तो शुरू करने से पहले डॉक्टर से बात करें।</p>
+<p>पूरी रिपोर्ट एक बार की डिजिटल ख़रीद है, जो इसी पेज पर तुरंत और ईमेल पर मिलती है। कंसल्टेशन की फ़ीस 30 मिनट की एक 1:1 कॉल के लिए है। सभी भुगतान Razorpay द्वारा सुरक्षित रूप से होते हैं; Carefully You आपके कार्ड या UPI की जानकारी कभी नहीं देखता। भुगतान से जुड़ी किसी भी समस्या के लिए @carefully_u को मैसेज करें।</p>
+<p>आपकी दी गई जानकारी और नतीजे Carefully You के पास सुरक्षित रहते हैं, सिर्फ़ आपके नतीजे भेजने और हमारे प्रोग्राम के बारे में संपर्क करने के लिए इस्तेमाल होते हैं, और कभी बेचे नहीं जाते। आप कभी भी @carefully_u को मैसेज करके इन्हें हटाने को कह सकते हैं। अगर आप किसी मुश्किल दौर से गुज़र रहे हैं, तो कृपया किसी योग्य विशेषज्ञ या भरोसेमंद व्यक्ति से बात करें।</p>
+</div>
+<p>&copy; Carefully You. All rights reserved.</p>
+</div></section>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+// ===================== ALL TEXT (English + Hindi) =====================
+// Answers run from the healthy habit (rank 0) to the costly one (rank 3). The page shuffles them; points are never shown.
+// Q: q = question, o = options, d = [drain, why, practice], m = what each answer says, t = [mind type, description, strength, blind spot], p = 21-day plan block
+const TX={
+en:{
+ MON:["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],
+ MLAB:["J","F","M","A","M","J","J","A","S","O","N","D"],
+ AREAS:["Switching off","Sleep","Energy & willpower"],
+ REACT:["Your future self says thanks.","Very common. A small leak.","This is where resolutions start slipping.","This one costs you the most."],
+ LABEL:["Built to last","Good base, slow leak","Running on willpower","Tired mind, fragile resolution","Running on empty"],
+ BLURB:["Your mind rests well and it shows. Protect this.","Your sleep mostly works, but a few habits quietly drain you.","You're getting through the days on willpower, not rest. Willpower runs out.","Your mind isn't getting the rest it needs, and resolutions are the first thing to go.","Your mind is running on fumes. The good news: this is where small changes help fastest."],
+ RES:[
+  {k:"fit",t:"Get fit or lose weight",p:"get-fit resolution",w:"Early workouts need a rested body and a mind that doesn't negotiate. A tired mind is the first to hit snooze on the gym.",
+   tips:["Schedule workouts for when your energy is highest, not when you think you should.","Lay out your gym clothes the night before, so your tired morning self has nothing to decide.","Count rest as training. A rested body sticks to the plan for longer."]},
+  {k:"food",t:"Eat healthier",p:"eat-healthier resolution",w:"A tired brain tends to reach for sugar and quick comfort. When you rest better, better choices take far less willpower.",
+   tips:["Most food slips happen when you're tired. Watch the 4 p.m. and late-night windows.","Eat dinner a little earlier and lighter, so sleep comes easier.","Plan tomorrow's meals the evening before, not when you're already hungry."]},
+  {k:"money",t:"Grow my career or money",p:"career and money goals",w:"Focus, patience and good decisions are what a tired mind loses first, and those are exactly what your goals run on.",
+   tips:["Do your hardest thinking in your first two focused hours.","Make big decisions rested, never late at night.","Protect one phone-free hour a day for deep work."]},
+  {k:"phone",t:"Less phone, more focus",p:"less-phone resolution",w:"Late nights and screens feed each other. Breaking the scroll starts with an evening your mind can actually switch off in.",
+   tips:["Charge your phone outside the bedroom. This one change does most of the work.","Replace the first scroll of the day with 5 minutes of breathing.","Turn off every notification that isn't a real person."]},
+  {k:"calm",t:"Less stress, more calm",p:"less-stress resolution",w:"Calm is a skill you train. A mind that never switches off at night struggles to stay calm through the day.",
+   tips:["Calm is built in small daily reps, not big weekends away.","Use slow exhales, longer out than in, whenever stress spikes.","Give your evenings a clear end: a short ritual that tells your body the day is done."]},
+  {k:"sleep",t:"Sleep better",p:"sleep-better resolution",w:"You picked the right one. Sleep improves fastest when the mind learns to switch off, and that is trainable.",
+   tips:["The same wake-up time every day matters more than when you go to bed.","Your last 30 minutes decide the night: dim lights, no screens, slow breathing.","Don't chase perfect sleep. Consistent beats perfect."]},
+  {k:"none",t:"I don't do resolutions",p:"resolution",w:"No resolution? Make this the one: a mind that works in your favour. Everything else gets easier from there.",
+   tips:["Pick one small daily habit instead of a big resolution.","Attach it to something you already do every day.","Do it for 21 days, then decide whether it's worth keeping."]}
+ ],
+ Q:[
+  {c:0,q:"It's 11:45 pm. You're exhausted. You…",
+   o:["Put the phone down and sleep","Open Instagram \"for 2 minutes\"","Finally get some me-time: one more episode, one more reel","Lights off, phone on, scrolling till my eyes give up"],
+   d:["Late-night scrolling","That midnight me-time feels like a reward, but it's borrowed from tomorrow's energy and focus. It's so common it has a name: revenge bedtime procrastination.","A 10-minute phone-free wind-down with abdominal breathing"],
+   m:["You protect your sleep from your phone. That one habit quietly keeps your evenings, and your resolution, intact.","The \"2 minutes\" rarely stays 2 minutes. It's a small nightly leak that pushes your sleep later than you plan.","Your day doesn't feel like your own, so you take time back at night. It feels like freedom, but tomorrow's energy pays for it.","Your phone has become the way you switch off, and it's doing the opposite. Your brain stays lit up long after the lights go out."],
+   t:["The Midnight Reclaimer","Your days belong to everyone else, so you claim your nights. The scroll feels like freedom, but it's the first thing standing between you and the energy your resolution needs.","You know you need time that's yours.","You take that time from your sleep."],
+   p:{f:"Reclaim your evenings",am:"No phone for the first 10 minutes after waking. 5 minutes of abdominal breathing instead.",pm:"Phone on charge outside the bedroom, then 10 minutes of slow breathing in bed.",r:"Screens off 30 minutes before you want to sleep."}},
+  {c:0,q:"Head on the pillow. Your mind…",
+   o:["Goes quiet. I'm out","Plans tomorrow, then settles","Replays today, and what I should have said","Opens every worry at once"],
+   d:["Overthinking at bedtime","A busy mind keeps the body on alert, so sleep comes late and stays light.","Bhramari (humming bee breath) before bed to quiet the noise"],
+   m:["Your mind lets go at night. That's a real strength: most people's don't.","You sort out tomorrow before you sleep. Harmless if it settles quickly; worth watching if it grows.","Your mind is still at work after you've clocked out. The replay keeps your body on alert and your sleep light.","Your mind treats bedtime as worry time. Sleep comes late, and you wake up already tired from thinking."],
+   t:["The Replayer","You care, you prepare and you remember everything, including at 11 p.m. Your mind hasn't learned where the off switch is, so it keeps working the night shift.","You're thoughtful and you plan ahead.","Your thinking doesn't stop when your day does."],
+   p:{f:"Quiet the replay",am:"3 minutes of Buddha breath meditation before checking messages.",pm:"Write tomorrow's top 3 tasks on paper, then 7 minutes of Bhramari (humming bee breath).",r:"Once the list is written, tomorrow's thinking waits until morning."}},
+  {c:1,q:"You wake up at 3 a.m. Then…",
+   o:["That rarely happens","I turn over and drift back off","I check the time, then my phone, and now I'm awake","I lie there for an hour, thinking"],
+   d:["Broken sleep","Waking up and staying up cuts into your deepest, most repairing sleep, even when your hours look fine. If it happens most nights for weeks, check with a doctor.","Yog Nidra to sink back into rest without reaching for a screen"],
+   m:["Your sleep holds through the night. That's deep, repairing rest working for you.","You wake briefly but drift back off. That's normal and nothing to worry about.","The phone turns a 2-minute wake-up into an hour awake. The light and the scrolling tell your brain it's morning.","Your mind wakes up with you at 3 a.m. That's broken sleep, and it costs you the deepest rest of the night."],
+   t:["The 3 a.m. Thinker","You fall asleep, but your mind clocks back in at night. Broken sleep leaves you running on less than you think, even on nights that look long enough.","You can fall asleep.","Your mind wakes up before your body has finished resting."],
+   p:{f:"Sleep through the night",am:"5 minutes of morning daylight with slow nose breathing.",pm:"15 minutes of Yog Nidra before sleep.",r:"If you wake at night, no phone: slow breathing until you drift off."}},
+  {c:1,q:"Your alarm rings. First thought?",
+   o:["\"Okay, let's go.\"","\"Five more minutes.\"","\"How am I this tired? I slept.\"","Snooze, snooze, snooze… and I'm already late"],
+   d:["Waking up tired","Tired after a full night usually means the sleep wasn't deep, not that it wasn't long. A wired mind doesn't rest properly.","Yog Nidra at night, and 3 minutes of morning breathwork before your phone"],
+   m:["You wake up ready. Your sleep is doing its job.","A little slow to start, like most people. Nothing to fix here.","You slept, but you didn't rest. Your sleep isn't deep enough, and that usually starts with a wired mind at bedtime.","Every snooze is a small fight you lose before the day begins, and resolutions need you to win the morning."],
+   t:["The Snooze Negotiator","Your mornings start with a negotiation, and your resolution loses it. You're not lazy; your sleep just isn't deep enough to wake you up rested.","You keep showing up, even tired.","Your mornings start on the back foot."],
+   p:{f:"Win the morning",am:"Alarm across the room, then water and 3 minutes of energising breaths.",pm:"10 minutes of Yog Nidra to deepen your sleep.",r:"Same wake-up time every day, weekends included."}},
+  {c:2,q:"4 p.m. on a workday. You're…",
+   o:["Still steady","Ready for my chai or coffee","Foggy, reading the same line twice","Running on sugar and caffeine, and snapping at people"],
+   d:["The afternoon crash","On low rest, focus and patience go first, and sugar and caffeine only borrow more energy from tonight.","A 5-minute Buddha breath reset in place of the 4 p.m. cup"],
+   m:["Your energy holds through the day. That's what being rested looks like.","The 4 p.m. cup is a habit, and usually a sign your energy is borrowed, not earned.","Your focus is running out by afternoon. Low rest shows up first in concentration.","You're running on sugar and caffeine, and your patience goes with your energy. This crash is where evening plans, and gym plans, die."],
+   t:["The 4 p.m. Crasher","You start strong and fade by afternoon. By evening, when your resolution needs you most, there's nothing left in the tank.","You start your days with real intent.","You have nothing left by evening, when resolutions need you."],
+   p:{f:"Steady your energy",am:"5 minutes of Buddha breath meditation before work.",pm:"10 minutes of slow breathing to come down from the day.",r:"Swap the 4 p.m. cup for a 5-minute breathing break and water."}},
+  {c:0,q:"Most days, your body feels…",
+   o:["Rested and calm","A little tense, but okay","Tired all day, wide awake at night","On edge. I can't relax, even on holiday"],
+   d:["Stuck in \"on\" mode","Exhausted but unable to switch off: your body stays in alert mode long after the day has ended.","Ujjayi breathing and root chakra meditation to help the body come down"],
+   m:["Your body knows how to rest. Keep protecting that.","A little tension is normal, but it builds quietly if it's never released.","Tired all day and wide awake at night: your body is stuck in alert mode and can't come down when it should.","Your body is on edge all the time, and that constant alertness burns the energy your resolution needs."],
+   t:["The Wired Achiever","You keep going and you get things done, but your body never gets the signal that the day is over. You're tired and switched on at the same time.","You're driven and you deliver.","Your body doesn't know when to stop."],
+   p:{f:"Switch the body off",am:"5 minutes of Ujjayi breathing before the day starts.",pm:"10 minutes of root chakra meditation with slow exhales.",r:"A 2-minute breathing pause between work and home, every day."}},
+  {c:2,q:"The last time you said \"from Monday, every day\"…",
+   o:["I'm still doing it","It lasted a few weeks","It lasted about a week","Monday came. I didn't start"],
+   d:["Promises that fade","Showing up daily needs a rested, steady mind. When the mind is tired, \"I'll start tomorrow\" wins.","A daily 10-minute mind-gym habit: Buddha breath meditation at the same time each day"],
+   m:["You follow through. That's rare, and it's your biggest asset this year.","A few weeks is a real start. Your habits fade when life gets busy, not because you don't care.","A week is the classic pattern: big start, quick fade. Motivation runs out before the habit takes hold.","Starting is the hardest part for you. That's usually a tired mind, not a lack of will."],
+   t:["The Monday Starter","You're full of good intentions and great first weeks. Then tiredness wins, and the plan becomes \"from next Monday\".","You keep wanting to grow.","Your plans start bigger than your energy."],
+   p:{f:"Make it stick",am:"10 minutes of Buddha breath meditation, at the same time every day.",pm:"2 minutes to tick off today and set tomorrow's 15 minutes.",r:"Never miss twice. One missed day is fine; two in a row isn't."}}
+ ],
+ STEADY:["The Steady One","Your mind rests well, and it shows in how you sleep, wake and follow through. Your job this year is to protect that when life gets busy.","You rest, recover and follow through.","Busy seasons can wear down even good habits."],
+ U:{
+  tag:"Gym for your mind",
+  hero:y=>`How long will your ${y} resolution <em>really last?</em>`,
+  heroP:"8 quick taps. Find out the date your mind is likely to quit on you, and what's quietly draining it.",
+  capRes:p=>`Your ${p} lasts until`, capNone:"Your resolution lasts until", capFind:"Let's find out", capDate:d=>d,
+  quit:"Quitter's Day · 19 Jan",
+  introK:y=>`The Resolution Test · ${y}`, introH:"8 taps. About a minute. Be honest.",
+  introP1:"Pick what's actually true, not what should be. You'll see how many days your resolution will really last, and what's draining it.",
+  introP2:"Most resolutions are dropped within weeks, often around 19 January, nicknamed Quitter's Day. The reason usually isn't willpower. It's a tired mind.",
+  start:"Start the test", free:"Free. No sign-up needed to start.",
+  firstK:"First things first", resH:y=>`What's your ${y} resolution?`, resNote:"Pick the one that matters most.",
+  qK:(i,n,a)=>`Question <b>${i}</b> of ${n} · ${a}`, back:"Back",
+  fCountry:"Country", later:"Not ready yet? Your full report is saved. You can unlock it anytime from the link we send you on WhatsApp.", secureS:"Secure card payment by Stripe. Apple Pay and Google Pay work too.", resuming:"Opening your saved report…", eResume:"We couldn't find that report. Please take the test again.",
+  fName:"Your name", fWa:"WhatsApp number", fCity:"City", fGender:"Gender", fAge:"Age group", sel:"Select",
+  countries:["India","United Arab Emirates","Saudi Arabia","Qatar","Oman","Kuwait","Bahrain","United Kingdom","United States","Canada","Australia","Singapore","Other"],
+  genders:["Female","Male","Non-binary","Prefer not to say"], ages:["Under 18","18–24","25–34","35–44","45–54","55 and above"],
+  consent:"I agree that Carefully You may store these details, my answers (including about sleep and lifestyle) and my results, and contact me by phone or WhatsApp about my results and programs. If I'm under 18, my parent or guardian agrees too.",
+  eCountry:"Please choose your country.", eName:"Please add your name.", ePhone:"Please add a valid mobile number (digits only).", eCity:"Please add your city.", eGender:"Please choose a gender option.", eAge:"Please choose your age group.", eConsent:"Please tick the consent box to continue.",
+  gateK:"Your result is ready", gateH:"Who should we make this for?", gateP:"Your resolution's life span and your biggest drain are one step away.", gateBtn:"Show my result",
+  anK:n=>n?`${n}, one moment`:"One moment", anH:"Reading your 7 answers…",
+  anSteps:["Reading your night-time pattern","Matching your mind type","Finding your danger dates","Calculating your resolution's life span","Building your 21-day plan"],
+  helloRes:n=>`${n}, here's how long your resolution <em>will last</em>`,
+  leadNone:"If you made a resolution, it would last", leadRes:p=>`Your ${p} will last`, DAYS:"DAYS",
+  rate:(rp,d)=>`At this rate, ${rp} gives up on <b style="color:var(--ink)">${d}</b>.`,
+  rpNone:"your resolution", rpRes:p=>"your "+p,
+  teaser:x=>`Your biggest drain: <b>${x}</b>. Your full report shows why, and what to do about it.`,
+  gain:g=>`Your answers also show how to add <b style="color:var(--ink)">${g} more days</b> to it.`, gainA:"See what changes it",
+  seeRep:"See my full report", openRep:"Open my full report", share:"Share my result", retake:"Retake",
+  dateNote:"Your date is just for fun, based on your answers. Change the habits and you change the date.",
+  freeK:"Your free insights", mtK:"Your mind type", strength:"Your strength:", blind:"Your blind spot:",
+  areasK:"Your mind fitness by area", weak:a=>`<b style="color:var(--ink)">${a}</b> is your weakest area, so this is where your resolution leaks first.`,
+  lockAreas:"What each score means for you, and how to raise it",
+  drainK:"Your biggest drain, decoded", said:"You said:", fix:"Your fix:",
+  dangerK:"Your first danger date", fw:"The first weekend", fwText:"Late nights come back and the routine slips.", trap:x=>`For you, the trap is <b style="color:var(--ink)">${x}</b>.`, steady:"Keep your bedtime steady.",
+  lockDates:"2 more danger dates, including the day you're most likely to quit",
+  seen:`You've unlocked <b>4 of 15</b> insights from your answers.`,
+  lockK:"Your full Resolution Report is ready", lockH:n=>`${n}, there's a lot more <em>in your answers</em>`,
+  lockP:"You've seen a glimpse. The full report goes through all 7 of your answers, in 6 parts. Delivered here instantly, as a PDF to your email, and on WhatsApp.",
+  items:(gain,R,none)=>[["Your mind type, in full","Your blind spot, and what your type means for this year"],["2 more danger dates","Including the exact day you're most likely to quit"],["All 7 answers decoded","What every answer says about you, with a fix for each"],[none?"Your habit playbook":"Your resolution playbook",none?"3 moves made for building a new habit":`3 moves made for ${R.t.toLowerCase()}`],["Your 21-day baby-steps plan","15 to 20 minutes a day, built around your drains"],[gain>0?`How to add ${gain} more days`:"How to keep it all year","Exactly what changes your date, and by how much"]],
+  peekK:"A peek inside · Your answers, decoded", peekB:"Keep reading my report", keep:"Keep this. It's protecting your resolution.",
+  chips:["6 sections","7 answers decoded","3 danger dates","21-day plan"], once:"one-time", perDay:x=>`That's under ${x} a day for your 21-day plan.`,
+  ticks:["Full report, unlocked instantly","PDF to your email and WhatsApp","Yours to keep"], email:"Email for your PDF", unlock:"Unlock my full report",
+  secure:"Secure payment by Razorpay: UPI, cards, net banking and wallets.", secureIntl:"Secure card payment by Razorpay (Visa, Mastercard, Amex).",
+  eEmail:"Please add a valid email, so we can send it to you.", eOff:"Payments aren't switched on yet. Please message @carefully_u.",
+  opening:"Opening secure payment…", confirming:"Confirming your payment…",
+  eVerify:id=>`We received your payment but couldn't confirm it here. Don't worry: message us on WhatsApp with your ID ${id} and we'll sort it out.`,
+  eFailed:"The payment didn't go through. If any money was deducted, your bank will return it automatically. Please try again.",
+  eOpen:"Couldn't open the payment. Please check your connection and try again.",
+  stickT:"Your full report", stickD:(t,n)=>`${t} · ${n} drains found`, stickF:"Mind type · danger dates · 21-day plan", stickB:p=>`Unlock · ${p}`,
+  rK:y=>`Carefully You · Resolution Report ${y}`, rH:n=>`${n}'s Resolution Report`, rMeta:(t,id,d)=>`Resolution: ${t} · Report ID ${id} · ${d}`,
+  sDays:d=>`${d} days`, sDaysL:"How long your resolution lasts", sEnd:"Predicted end date", sScore:l=>`Mind fitness score · ${l}`,
+  s1:"1 · Your mind type", sStr:"Your strength", sBlind:"Your blind spot", sAreas:"Your mind fitness by area",
+  band:["A strength. Keep protecting it.","Some leaks. Small changes help here.","Your weakest area. Start here."],
+  s2:"2 · Your 3 danger dates", s2H:"Mark these in your calendar",
+  dd1:x=>`Late nights return and the routine slips. ${x?`For you, watch out for <strong>${x}</strong>.`:"Keep your bedtime steady."}`,
+  dd2T:"Quitter's Day", dd2:"The day most people give up. Motivation is gone and the habit isn't built yet.",
+  dd3T:"Your predicted date", dd3:rp=>`Based on your answers, this is when ${rp} is most likely to stop. Change the habits and you move this date.`,
+  s3:"3 · Your 7 answers, decoded", s3H:"What your answers say about you", youSaid:"You said:", yourFix:"Your fix:",
+  s4:none=>none?"4 · Your habit playbook":"4 · Your resolution playbook",
+  s5:"5 · Your 21-day baby-steps plan", s5H:"15 to 20 minutes a day. That's it.", s5P:"One focus a week, built from your biggest drains. Keep each week's practice going as you add the next.",
+  wk:"WEEK", am:"Morning (5 min):", pm:"Evening (10–15 min):", rule:"One rule:",
+  s6:"6 · Make it last longer",
+  ext:(rp,d,g)=>`If you follow this plan for 21 days and move each habit just one small step, ${rp} could last until <b>${d}</b>. That's <b>${g} more days</b>, from 15 to 20 minutes a day.`,
+  extNo:"Your habits already support a resolution that lasts. The plan above helps you keep it that way when life gets busy.",
+  ext2:"Want help with it? Your first consultation with Carefully You turns this plan into a routine that fits your day, with breathwork and meditation guided 1:1.",
+  rNote:"This report is for general wellness and self-reflection. It is not medical advice. Learn breathing practices with guidance and stop if you feel unwell.",
+  pdfB:"Download my PDF", printB:"Save as PDF", waB:"Get it on WhatsApp",
+  demo:"Preview mode: unlocked without payment.", sent:(e,wa)=>`Your PDF is on its way to ${e}${wa?" and your WhatsApp":""}. Check your spam folder too.`,
+  waMsg:id=>`Hi Carefully You! I've unlocked my Resolution Report (ID ${id}). Please send my PDF to this number.`,
+  cH:n=>`${n}, take a baby step <em>with us</em>`,
+  cP:"You don't need a new you. You need 15 to 20 minutes a day. Let's make your resolution live a little longer: book your first consultation, and we'll build those minutes around your drains, gently and at your pace.",
+  cHPaid:n=>`${n}, you've already taken the first step <em>by reading this</em>`,
+  cPPaid:"Most people never stop to look at what's really draining them. You did. Now let's walk the next few steps together: one relaxed 30-minute call, where we turn your plan into a routine that fits your day. No pressure, no big promises, just a good start.",
+  cBtn:p=>`Book my first consultation · ${p}`, cSub:"A 30-minute 1:1 call · you pick the time", cAsk:"Have a question first? Message us on WhatsApp",
+  cEmail:"Your email, for the booking confirmation",
+  cPaidH:"Payment received. Now pick a time that suits you.", cPaidP:"Choose a slot below. You'll get a confirmation by email, and the time is blocked in our calendar for you.",
+  cBookedH:"You're booked! See you soon.", cBookedP:"The details are in your email. If you need to change the time, use the link in that email.",
+  cNoCal:"We'll message you on WhatsApp to fix a time that suits you.", cPreview:"Preview: on the website, your Calendly calendar appears here.",
+  cWa:(d,top)=>`Hi Carefully You! I took the Resolution Test. My resolution lasts ${d} days${top?` and my biggest drain is ${top}`:""}. I have a question before booking.`,
+  shTop:y=>`My ${y} resolution will last`, shDays:"DAYS", shQuit:d=>`It quits on ${d} 😬`, shAsk:"How long will yours last?", shTake:"Take the test · @carefully_u",
+  shTxt:(y,days,d,u)=>`My ${y} resolution will last ${days} days 😬 (until ${d}). How long will yours last? ${u}`,
+  shDl:"Your story card has downloaded. Post it and tag @carefully_u."
+ }
+},
+hi:{
+ MON:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+ MLAB:["1","2","3","4","5","6","7","8","9","10","11","12"],
+ AREAS:["मन को शांत करना","नींद","ऊर्जा और इच्छाशक्ति"],
+ REACT:["आपका आने वाला कल शुक्रिया कहेगा।","बहुत आम है। एक छोटा सा रिसाव।","यहीं से संकल्प फिसलने लगते हैं।","यह आपको सबसे ज़्यादा भारी पड़ता है।"],
+ LABEL:["टिकने वाला संकल्प","अच्छी नींव, धीमा रिसाव","इच्छाशक्ति के भरोसे","थका मन, कमज़ोर संकल्प","ख़ाली टंकी"],
+ BLURB:["आपका मन अच्छे से आराम करता है और यह दिखता है। इसे बचाए रखिए।","आपकी नींद ज़्यादातर ठीक है, पर कुछ आदतें चुपचाप आपको थका रही हैं।","आप दिन तो निकाल रहे हैं, पर आराम से नहीं, इच्छाशक्ति से। और इच्छाशक्ति ख़त्म हो जाती है।","आपके मन को ज़रूरी आराम नहीं मिल रहा, और संकल्प सबसे पहले छूटते हैं।","आपका मन ख़ाली टंकी पर चल रहा है। अच्छी बात यह है कि यहीं छोटे बदलाव सबसे तेज़ असर करते हैं।"],
+ RES:[
+  {k:"fit",t:"फ़िट होना या वज़न घटाना",p:"फ़िट होने का संकल्प",w:"सुबह की वर्कआउट के लिए आराम पाया शरीर और मोलभाव न करने वाला मन चाहिए। थका मन सबसे पहले जिम पर स्नूज़ दबाता है।",
+   tips:["वर्कआउट उस समय रखें जब आपकी ऊर्जा सबसे ज़्यादा हो, न कि जब 'होना चाहिए'।","जिम के कपड़े रात को ही निकालकर रखें, ताकि थकी सुबह में कुछ तय न करना पड़े।","आराम को भी ट्रेनिंग मानें। आराम पाया शरीर प्लान पर ज़्यादा दिन टिकता है।"]},
+  {k:"food",t:"हेल्दी खाना",p:"हेल्दी खाने का संकल्प",w:"थका दिमाग़ मीठे और जल्दी मिलने वाले आराम की तरफ़ भागता है। अच्छा आराम मिले, तो सही खाना चुनने में बहुत कम इच्छाशक्ति लगती है।",
+   tips:["खाने की ज़्यादातर गलतियाँ थकान में होती हैं। शाम 4 बजे और देर रात का समय पहचानें।","रात का खाना थोड़ा जल्दी और हल्का लें, ताकि नींद आसानी से आए।","कल का खाना शाम को ही तय कर लें, भूख लगने पर नहीं।"]},
+  {k:"money",t:"करियर या पैसे में तरक्की",p:"करियर और पैसे का लक्ष्य",w:"फ़ोकस, धैर्य और अच्छे फ़ैसले थके मन से सबसे पहले जाते हैं, और आपके लक्ष्य इन्हीं पर चलते हैं।",
+   tips:["सबसे मुश्किल सोच वाला काम अपने पहले दो फ़ोकस वाले घंटों में करें।","बड़े फ़ैसले आराम की हालत में लें, देर रात कभी नहीं।","रोज़ एक घंटा बिना फ़ोन के गहरे काम के लिए बचाएँ।"]},
+  {k:"phone",t:"कम फ़ोन, ज़्यादा फ़ोकस",p:"कम फ़ोन का संकल्प",w:"देर रातें और स्क्रीन एक-दूसरे को बढ़ाते हैं। स्क्रॉल की आदत तोड़ने की शुरुआत ऐसी शाम से होती है जिसमें मन सच में शांत हो सके।",
+   tips:["फ़ोन बेडरूम के बाहर चार्ज करें। अकेला यही बदलाव सबसे ज़्यादा काम करता है।","दिन के पहले स्क्रॉल की जगह 5 मिनट साँसों पर ध्यान दें।","असली लोगों के मैसेज छोड़कर बाकी सारे नोटिफ़िकेशन बंद कर दें।"]},
+  {k:"calm",t:"कम तनाव, ज़्यादा सुकून",p:"कम तनाव का संकल्प",w:"सुकून एक हुनर है जो अभ्यास से आता है। जो मन रात को बंद नहीं होता, वह दिन भर शांत रहने में जूझता है।",
+   tips:["सुकून रोज़ के छोटे अभ्यास से बनता है, बड़ी छुट्टियों से नहीं।","तनाव बढ़े तो धीरे साँस छोड़ें, अंदर लेने से ज़्यादा लंबी।","शाम का एक साफ़ अंत रखें: एक छोटी रस्म जो शरीर को बताए कि दिन पूरा हुआ।"]},
+  {k:"sleep",t:"अच्छी नींद",p:"अच्छी नींद का संकल्प",w:"आपने सही संकल्प चुना है। जब मन स्विच ऑफ़ करना सीखता है, तो नींद सबसे तेज़ी से सुधरती है, और यह सीखा जा सकता है।",
+   tips:["रोज़ एक ही समय पर उठना, सोने के समय से ज़्यादा ज़रूरी है।","आपके आख़िरी 30 मिनट पूरी रात तय करते हैं: धीमी रोशनी, स्क्रीन नहीं, धीमी साँसें।","परफ़ेक्ट नींद के पीछे मत भागिए। नियमित होना परफ़ेक्ट से बेहतर है।"]},
+  {k:"none",t:"मैं संकल्प नहीं लेता/लेती",p:"संकल्प",w:"कोई संकल्प नहीं? तो यही बना लीजिए: एक ऐसा मन जो आपके साथ काम करे। उसके बाद बाकी सब आसान हो जाता है।",
+   tips:["बड़े संकल्प की जगह एक छोटी रोज़ की आदत चुनें।","उसे किसी ऐसे काम से जोड़ें जो आप रोज़ करते ही हैं।","21 दिन करें, फिर तय करें कि इसे रखना है या नहीं।"]}
+ ],
+ Q:[
+  {c:0,q:"रात के 11:45 बजे हैं। आप बहुत थके हैं। आप…",
+   o:["फ़ोन रखकर सो जाते हैं","'बस 2 मिनट' के लिए Instagram खोलते हैं","आख़िरकार थोड़ा 'मी-टाइम': एक और एपिसोड, एक और रील","लाइट बंद, फ़ोन चालू, आँखें बंद होने तक स्क्रॉल"],
+   d:["देर रात तक स्क्रॉलिंग","आधी रात का 'मी-टाइम' इनाम जैसा लगता है, पर यह कल की ऊर्जा और फ़ोकस से उधार लिया जाता है। यह इतना आम है कि इसका नाम भी है: रिवेंज बेडटाइम प्रोक्रैस्टिनेशन।","सोने से पहले 10 मिनट बिना फ़ोन के, पेट से गहरी साँस (एब्डॉमिनल ब्रीदिंग) के साथ"],
+   m:["आप अपनी नींद को फ़ोन से बचाते हैं। यही एक आदत चुपचाप आपकी शामों और आपके संकल्प को सुरक्षित रखती है।","'2 मिनट' कभी 2 मिनट नहीं रहते। यह रोज़ रात का छोटा रिसाव है, जो आपकी नींद को सोचे से ज़्यादा देर तक खिसका देता है।","आपका दिन आपका अपना नहीं लगता, इसलिए आप रात में अपना समय वापस लेते हैं। यह आज़ादी जैसा लगता है, पर इसकी क़ीमत कल की ऊर्जा चुकाती है।","फ़ोन आपके लिए 'स्विच ऑफ़' करने का तरीका बन गया है, पर यह उल्टा काम कर रहा है। लाइट बंद होने के बाद भी आपका दिमाग़ जगा रहता है।"],
+   t:["द मिडनाइट रिक्लेमर","आपके दिन सबके लिए होते हैं, इसलिए आप अपनी रातें अपने लिए रख लेते हैं। स्क्रॉल आज़ादी जैसा लगता है, पर यही आपके और उस ऊर्जा के बीच खड़ा है जिसकी आपके संकल्प को ज़रूरत है।","आप जानते हैं कि आपको अपने लिए समय चाहिए।","वह समय आप अपनी नींद से लेते हैं।"],
+   p:{f:"अपनी शामें वापस लें",am:"उठने के बाद पहले 10 मिनट फ़ोन नहीं। उसकी जगह 5 मिनट पेट से गहरी साँस।",pm:"फ़ोन बेडरूम के बाहर चार्ज पर, फिर बिस्तर में 10 मिनट धीमी साँसें।",r:"सोने से 30 मिनट पहले स्क्रीन बंद।"}},
+  {c:0,q:"तकिये पर सिर रखते ही, आपका मन…",
+   o:["शांत हो जाता है। नींद आ जाती है","कल की प्लानिंग करता है, फिर शांत होता है","आज का दिन दोहराता है, और जो कहना चाहिए था वो भी","एक साथ सारी चिंताएँ खोल देता है"],
+   d:["सोते समय ज़्यादा सोचना","व्यस्त मन शरीर को अलर्ट मोड में रखता है, इसलिए नींद देर से आती है और हल्की रहती है।","सोने से पहले भ्रामरी (भँवरे जैसी गुनगुनाती साँस), ताकि मन का शोर शांत हो"],
+   m:["रात को आपका मन छोड़ देना जानता है। यह सच में एक ताक़त है, ज़्यादातर लोगों का मन ऐसा नहीं करता।","आप सोने से पहले कल की तैयारी कर लेते हैं। अगर जल्दी शांत हो जाए तो कोई बात नहीं; बढ़ने लगे तो ध्यान देने लायक है।","काम ख़त्म करने के बाद भी आपका मन काम पर है। यह दोहराव शरीर को अलर्ट रखता है और नींद को हल्का।","आपका मन सोने के समय को चिंता का समय बना देता है। नींद देर से आती है, और आप सोचते-सोचते थककर उठते हैं।"],
+   t:["द रिप्लेयर","आप परवाह करते हैं, तैयारी करते हैं और सब याद रखते हैं, रात 11 बजे भी। आपके मन ने अभी 'ऑफ़' बटन ढूँढना नहीं सीखा, इसलिए वह नाइट शिफ़्ट करता रहता है।","आप सोच-समझकर चलते हैं और आगे की प्लानिंग करते हैं।","आपकी सोच दिन ख़त्म होने पर भी नहीं रुकती।"],
+   p:{f:"दोहराव को शांत करें",am:"मैसेज देखने से पहले 3 मिनट बुद्ध ब्रीद मेडिटेशन।",pm:"कल के 3 ज़रूरी काम काग़ज़ पर लिखें, फिर 7 मिनट भ्रामरी।",r:"लिस्ट लिखने के बाद, कल की सोच सुबह तक इंतज़ार करेगी।"}},
+  {c:1,q:"रात 3 बजे नींद खुलती है। फिर…",
+   o:["ऐसा कम ही होता है","करवट बदली, फिर नींद आ गई","टाइम देखा, फिर फ़ोन, और अब नींद गायब","एक घंटे तक लेटे-लेटे सोचते रहना"],
+   d:["टूटी नींद","रात में उठकर जागे रहना आपकी सबसे गहरी, शरीर की मरम्मत करने वाली नींद काट देता है, भले ही घंटे पूरे लगें। अगर हफ़्तों तक ज़्यादातर रातें ऐसा हो, तो डॉक्टर से ज़रूर मिलें।","योग निद्रा, ताकि बिना स्क्रीन के फिर से आराम में लौट सकें"],
+   m:["आपकी नींद पूरी रात टिकी रहती है। यह गहरा, मरम्मत करने वाला आराम आपके लिए काम कर रहा है।","आप थोड़ी देर के लिए उठते हैं पर फिर सो जाते हैं। यह सामान्य है, चिंता की बात नहीं।","फ़ोन 2 मिनट की जाग को एक घंटे में बदल देता है। उसकी रोशनी और स्क्रॉलिंग दिमाग़ को बताते हैं कि सुबह हो गई।","रात 3 बजे आपका मन भी आपके साथ जाग जाता है। यह टूटी नींद है, और इसकी क़ीमत रात का सबसे गहरा आराम है।"],
+   t:["द 3 AM थिंकर","आप सो तो जाते हैं, पर रात में आपका मन फिर काम पर लौट आता है। टूटी नींद आपको सोचे से कम आराम देती है, उन रातों में भी जो काफ़ी लंबी लगती हैं।","आपको नींद आ जाती है।","आपका मन शरीर का आराम पूरा होने से पहले जाग जाता है।"],
+   p:{f:"पूरी रात की नींद",am:"सुबह 5 मिनट धूप में, नाक से धीमी साँसें।",pm:"सोने से पहले 15 मिनट योग निद्रा।",r:"रात में नींद खुले तो फ़ोन नहीं: धीमी साँसें, जब तक नींद न आ जाए।"}},
+  {c:1,q:"अलार्म बजता है। पहला ख़याल?",
+   o:["'चलो, शुरू करते हैं।'","'बस पाँच मिनट और।'","'इतनी थकान क्यों? नींद तो पूरी ली थी।'","स्नूज़, स्नूज़, स्नूज़… और देर हो चुकी है"],
+   d:["थककर उठना","पूरी रात के बाद भी थकान का मतलब अक्सर यह होता है कि नींद गहरी नहीं थी, यह नहीं कि कम थी। बेचैन मन ठीक से आराम नहीं करता।","रात में योग निद्रा, और फ़ोन से पहले 3 मिनट सुबह का ब्रीदवर्क"],
+   m:["आप तैयार होकर उठते हैं। आपकी नींद अपना काम कर रही है।","शुरू होने में थोड़ा समय, ज़्यादातर लोगों की तरह। यहाँ कुछ ठीक करने की ज़रूरत नहीं।","आप सोए, पर आराम नहीं हुआ। नींद गहरी नहीं है, और यह अक्सर सोते समय बेचैन मन से शुरू होता है।","हर स्नूज़ दिन शुरू होने से पहले की एक छोटी हार है, और संकल्प के लिए सुबह जीतना ज़रूरी है।"],
+   t:["द स्नूज़ नेगोशिएटर","आपकी सुबह एक मोलभाव से शुरू होती है, और आपका संकल्प उसमें हार जाता है। आप आलसी नहीं हैं; बस आपकी नींद इतनी गहरी नहीं कि आप तरोताज़ा उठें।","आप थककर भी हाज़िर रहते हैं।","आपकी सुबह पिछड़कर शुरू होती है।"],
+   p:{f:"सुबह जीतिए",am:"अलार्म कमरे के दूसरी ओर, फिर पानी और 3 मिनट ऊर्जा देने वाली साँसें।",pm:"नींद गहरी करने के लिए 10 मिनट योग निद्रा।",r:"रोज़ एक ही समय पर उठना, वीकेंड पर भी।"}},
+  {c:2,q:"वर्किंग डे पर शाम 4 बजे, आप…",
+   o:["अब भी ठीक-ठाक","चाय या कॉफ़ी के लिए तैयार","धुँधले से, एक ही लाइन दो बार पढ़ते हुए","शुगर और कैफ़ीन के भरोसे, और लोगों पर झुँझलाते हुए"],
+   d:["दोपहर की गिरावट","कम आराम में सबसे पहले फ़ोकस और धैर्य जाते हैं, और शुगर-कैफ़ीन बस आज रात से और ऊर्जा उधार लेते हैं।","4 बजे वाले कप की जगह 5 मिनट बुद्ध ब्रीद"],
+   m:["आपकी ऊर्जा पूरे दिन टिकी रहती है। आराम ऐसा ही दिखता है।","4 बजे का कप एक आदत है, और अक्सर संकेत कि ऊर्जा उधार की है, अपनी नहीं।","दोपहर तक आपका फ़ोकस ख़त्म होने लगता है। कम आराम सबसे पहले ध्यान लगाने में दिखता है।","आप शुगर और कैफ़ीन पर चल रहे हैं, और ऊर्जा के साथ धैर्य भी जा रहा है। इसी गिरावट में शाम के प्लान, और जिम के प्लान, ख़त्म हो जाते हैं।"],
+   t:["द 4 PM क्रैशर","आप जोश से शुरू करते हैं और दोपहर तक ढल जाते हैं। शाम तक, जब संकल्प को आपकी सबसे ज़्यादा ज़रूरत होती है, टंकी ख़ाली हो चुकी होती है।","आप हर दिन अच्छे इरादे से शुरू करते हैं।","शाम तक आपके पास कुछ नहीं बचता, जब संकल्प को आपकी ज़रूरत होती है।"],
+   p:{f:"ऊर्जा को स्थिर करें",am:"काम से पहले 5 मिनट बुद्ध ब्रीद मेडिटेशन।",pm:"दिन की थकान उतारने के लिए 10 मिनट धीमी साँसें।",r:"4 बजे के कप की जगह 5 मिनट का साँस-ब्रेक और पानी।"}},
+  {c:0,q:"ज़्यादातर दिनों में आपका शरीर…",
+   o:["आराम में और शांत","थोड़ा तना हुआ, पर ठीक","दिन भर थका, रात को पूरा जगा","हमेशा बेचैन। छुट्टी में भी आराम नहीं"],
+   d:["'ऑन' मोड में अटके","थके हुए, फिर भी स्विच ऑफ़ नहीं कर पाते: दिन ख़त्म होने के बहुत बाद तक आपका शरीर अलर्ट मोड में रहता है।","शरीर को शांत करने के लिए उज्जायी साँस और मूलाधार (रूट चक्र) मेडिटेशन"],
+   m:["आपका शरीर आराम करना जानता है। इसे बचाए रखिए।","थोड़ा तनाव सामान्य है, पर अगर कभी छोड़ा न जाए तो चुपचाप बढ़ता है।","दिन भर थकान और रात को जागना: आपका शरीर अलर्ट मोड में अटका है और सही समय पर शांत नहीं हो पाता।","आपका शरीर हर समय तनाव में है, और यह लगातार चौकसी वही ऊर्जा जलाती है जिसकी आपके संकल्प को ज़रूरत है।"],
+   t:["द वायर्ड अचीवर","आप चलते रहते हैं और काम पूरे करते हैं, पर आपके शरीर को कभी यह संकेत नहीं मिलता कि दिन ख़त्म हो गया। आप एक साथ थके हुए भी हैं और चालू भी।","आप मेहनती हैं और काम करके दिखाते हैं।","आपका शरीर नहीं जानता कि कब रुकना है।"],
+   p:{f:"शरीर को स्विच ऑफ़ करें",am:"दिन शुरू करने से पहले 5 मिनट उज्जायी साँस।",pm:"लंबी साँस छोड़ते हुए 10 मिनट मूलाधार मेडिटेशन।",r:"काम और घर के बीच रोज़ 2 मिनट का साँस-ब्रेक।"}},
+  {c:2,q:"पिछली बार जब आपने कहा था 'सोमवार से, रोज़'…",
+   o:["अब भी जारी है","कुछ हफ़्ते चला","करीब एक हफ़्ता चला","सोमवार आया। शुरू ही नहीं हुआ"],
+   d:["छूटते वादे","रोज़ हाज़िर होने के लिए आराम पाया, स्थिर मन चाहिए। जब मन थका हो, तो 'कल से' जीत जाता है।","रोज़ 10 मिनट की माइंड-जिम आदत: हर दिन एक ही समय पर बुद्ध ब्रीद मेडिटेशन"],
+   m:["आप वादे निभाते हैं। यह कम देखने को मिलता है, और इस साल यही आपकी सबसे बड़ी पूँजी है।","कुछ हफ़्ते एक असली शुरुआत है। आपकी आदतें तब छूटती हैं जब ज़िंदगी व्यस्त होती है, इसलिए नहीं कि आपको परवाह नहीं।","एक हफ़्ता सबसे आम पैटर्न है: बड़ी शुरुआत, जल्दी ढलान। आदत बनने से पहले जोश ख़त्म हो जाता है।","आपके लिए शुरू करना सबसे मुश्किल हिस्सा है। यह आमतौर पर थका हुआ मन होता है, इच्छाशक्ति की कमी नहीं।"],
+   t:["द मंडे स्टार्टर","आपके इरादे अच्छे होते हैं और पहले हफ़्ते शानदार। फिर थकान जीत जाती है, और प्लान बन जाता है 'अगले सोमवार से'।","आप लगातार आगे बढ़ना चाहते हैं।","आपके प्लान आपकी ऊर्जा से बड़े शुरू होते हैं।"],
+   p:{f:"इसे टिकाइए",am:"रोज़ एक ही समय पर 10 मिनट बुद्ध ब्रीद मेडिटेशन।",pm:"2 मिनट: आज का काम टिक करें और कल के 15 मिनट तय करें।",r:"लगातार दो दिन मत छोड़िए। एक दिन छूटे तो ठीक, दो दिन लगातार नहीं।"}}
+ ],
+ STEADY:["द स्टेडी वन","आपका मन अच्छे से आराम करता है, और यह आपकी नींद, सुबह और वादे निभाने में दिखता है। इस साल आपका काम है, ज़िंदगी व्यस्त होने पर भी इसे बचाए रखना।","आप आराम करते हैं, संभलते हैं और वादे निभाते हैं।","व्यस्त समय अच्छी आदतों को भी घिस सकता है।"],
+ U:{
+  tag:"मन का जिम",
+  hero:y=>`आपका ${y} का संकल्प <em>सच में कितने दिन चलेगा?</em>`,
+  heroP:"बस 8 टैप। जानिए आपका मन किस तारीख़ को हार मान सकता है, और चुपचाप आपकी ऊर्जा कौन खींच रहा है।",
+  capRes:p=>`आपका ${p} चलेगा`, capNone:"आपका संकल्प चलेगा", capFind:"चलिए पता करते हैं", capDate:d=>d+" तक",
+  quit:"हार मानने का दिन · 19 जन",
+  introK:y=>`संकल्प टेस्ट · ${y}`, introH:"8 टैप। करीब एक मिनट। बस सच बताइए।",
+  introP1:"वही चुनिए जो सच में होता है, जो होना चाहिए वो नहीं। आप देखेंगे कि आपका संकल्प असल में कितने दिन चलेगा, और उसे क्या कमज़ोर कर रहा है।",
+  introP2:"ज़्यादातर संकल्प कुछ ही हफ़्तों में छूट जाते हैं, अक्सर 19 जनवरी के आसपास, जिसे 'हार मानने का दिन' (Quitter's Day) कहा जाता है। वजह आमतौर पर इच्छाशक्ति की कमी नहीं, बल्कि थका हुआ मन होता है।",
+  start:"टेस्ट शुरू करें", free:"मुफ़्त। शुरू करने के लिए साइन-अप की ज़रूरत नहीं।",
+  firstK:"सबसे पहले", resH:y=>`आपका ${y} का संकल्प क्या है?`, resNote:"जो सबसे ज़रूरी हो, वही चुनिए।",
+  qK:(i,n,a)=>`सवाल <b>${i}</b> / ${n} · ${a}`, back:"पीछे",
+  fCountry:"देश", later:"अभी नहीं? आपकी पूरी रिपोर्ट सेव है। WhatsApp पर भेजे गए लिंक से आप इसे कभी भी खोल सकते हैं।", secureS:"Stripe से सुरक्षित कार्ड भुगतान। Apple Pay और Google Pay भी चलते हैं।", resuming:"आपकी सेव की हुई रिपोर्ट खुल रही है…", eResume:"यह रिपोर्ट नहीं मिली। कृपया टेस्ट फिर से दें।",
+  fName:"आपका नाम", fWa:"WhatsApp नंबर", fCity:"शहर", fGender:"जेंडर", fAge:"उम्र", sel:"चुनें",
+  countries:["भारत","यूएई (UAE)","सऊदी अरब","क़तर","ओमान","कुवैत","बहरीन","यूके","अमेरिका","कनाडा","ऑस्ट्रेलिया","सिंगापुर","अन्य"],
+  genders:["महिला","पुरुष","नॉन-बाइनरी","बताना नहीं चाहते"], ages:["18 से कम","18–24","25–34","35–44","45–54","55 और ऊपर"],
+  consent:"मैं सहमत हूँ कि Carefully You मेरी ये जानकारी, मेरे जवाब (नींद और जीवनशैली से जुड़े भी) और मेरे नतीजे सुरक्षित रखे, और मेरे नतीजों व प्रोग्राम के बारे में फ़ोन या WhatsApp पर मुझसे संपर्क करे। अगर मेरी उम्र 18 से कम है, तो मेरे माता-पिता या अभिभावक भी सहमत हैं।",
+  eCountry:"कृपया अपना देश चुनें।", eName:"कृपया अपना नाम लिखें।", ePhone:"कृपया सही मोबाइल नंबर लिखें (सिर्फ़ अंक)।", eCity:"कृपया अपना शहर लिखें।", eGender:"कृपया जेंडर चुनें।", eAge:"कृपया अपनी उम्र चुनें।", eConsent:"आगे बढ़ने के लिए सहमति वाले बॉक्स पर टिक करें।",
+  gateK:"आपका नतीजा तैयार है", gateH:"यह रिपोर्ट किसके लिए बनाएँ?", gateP:"आपके संकल्प की उम्र और आपकी सबसे बड़ी कमज़ोरी, बस एक कदम दूर है।", gateBtn:"मेरा नतीजा दिखाएँ",
+  anK:n=>n?`${n}, बस एक पल`:"बस एक पल", anH:"आपके 7 जवाब पढ़े जा रहे हैं…",
+  anSteps:["रात का पैटर्न समझ रहे हैं","आपका माइंड टाइप ढूँढ रहे हैं","ख़तरे की तारीख़ें निकाल रहे हैं","संकल्प की उम्र गिन रहे हैं","आपका 21 दिन का प्लान बना रहे हैं"],
+  helloRes:n=>`${n}, आपका संकल्प <em>इतने दिन चलेगा</em>`,
+  leadNone:"अगर आप संकल्प लेते, तो वह चलता", leadRes:p=>`आपका ${p} चलेगा`, DAYS:"दिन",
+  rate:(rp,d)=>`इसी रफ़्तार से, ${rp} <b style="color:var(--ink)">${d}</b> को छूट सकता है।`,
+  rpNone:"आपका संकल्प", rpRes:p=>"आपका "+p,
+  teaser:x=>`आपकी सबसे बड़ी कमज़ोरी: <b>${x}</b>। पूरी रिपोर्ट बताती है क्यों, और इसका क्या करें।`,
+  gain:g=>`आपके जवाब यह भी बताते हैं कि इसमें <b style="color:var(--ink)">${g} दिन और</b> कैसे जोड़ें।`, gainA:"देखिए क्या बदलेगा",
+  seeRep:"मेरी पूरी रिपोर्ट देखें", openRep:"मेरी पूरी रिपोर्ट खोलें", share:"नतीजा शेयर करें", retake:"दोबारा करें",
+  dateNote:"यह तारीख़ बस आपके जवाबों पर आधारित एक अंदाज़ा है। आदतें बदलिए, तारीख़ बदल जाएगी।",
+  freeK:"आपकी मुफ़्त जानकारियाँ", mtK:"आपका माइंड टाइप", strength:"आपकी ताक़त:", blind:"आपकी अनदेखी कमी:",
+  areasK:"हर हिस्से में आपकी माइंड फ़िटनेस", weak:a=>`<b style="color:var(--ink)">${a}</b> आपका सबसे कमज़ोर हिस्सा है, यहीं से आपका संकल्प सबसे पहले रिसता है।`,
+  lockAreas:"हर स्कोर का आपके लिए मतलब, और उसे कैसे बढ़ाएँ",
+  drainK:"आपकी सबसे बड़ी कमज़ोरी, खुलकर", said:"आपने कहा:", fix:"आपका उपाय:",
+  dangerK:"आपकी पहली ख़तरे की तारीख़", fw:"पहला वीकेंड", fwText:"देर रातें लौट आती हैं और रूटीन छूटने लगता है।", trap:x=>`आपके लिए सबसे बड़ा जाल: <b style="color:var(--ink)">${x}</b>।`, steady:"सोने का समय एक जैसा रखिए।",
+  lockDates:"2 और ख़तरे की तारीख़ें, जिनमें वह दिन भी है जब आप सबसे ज़्यादा हार मान सकते हैं",
+  seen:`आपने अपने जवाबों से <b>15 में से 4</b> जानकारियाँ खोली हैं।`,
+  lockK:"आपकी पूरी संकल्प रिपोर्ट तैयार है", lockH:n=>`${n}, आपके जवाबों में <em>और भी बहुत कुछ है</em>`,
+  lockP:"आपने एक झलक देखी है। पूरी रिपोर्ट आपके सभी 7 जवाबों को 6 हिस्सों में समझाती है। यह यहीं तुरंत खुलती है, और इसकी PDF आपके ईमेल और WhatsApp पर आती है।",
+  items:(gain,R,none)=>[["आपका पूरा माइंड टाइप","आपकी अनदेखी कमी, और इस साल के लिए आपके टाइप का मतलब"],["2 और ख़तरे की तारीख़ें","वह दिन भी, जब आप सबसे ज़्यादा हार मान सकते हैं"],["सभी 7 जवाबों का मतलब","हर जवाब आपके बारे में क्या कहता है, और हर एक का उपाय"],[none?"आपकी आदत की प्लेबुक":"आपके संकल्प की प्लेबुक",none?"नई आदत बनाने के लिए 3 ख़ास कदम":`'${R.t}' के लिए 3 ख़ास कदम`],["आपका 21 दिन का छोटे कदमों वाला प्लान","रोज़ 15 से 20 मिनट, आपकी कमज़ोरियों के हिसाब से"],[gain>0?`${gain} दिन और कैसे जोड़ें`:"पूरे साल कैसे टिकाएँ","ठीक-ठीक क्या बदलेगा, और कितना"]],
+  peekK:"एक झलक · आपके जवाबों का मतलब", peekB:"आगे पढ़ें", keep:"इसे बनाए रखिए। यह आपके संकल्प को बचा रहा है।",
+  chips:["6 हिस्से","7 जवाबों का मतलब","3 ख़तरे की तारीख़ें","21 दिन का प्लान"], once:"एक बार", perDay:x=>`आपके 21 दिन के प्लान के लिए रोज़ ${x} से भी कम।`,
+  ticks:["पूरी रिपोर्ट, तुरंत","PDF ईमेल और WhatsApp पर","हमेशा आपके पास"], email:"PDF के लिए आपका ईमेल", unlock:"पूरी रिपोर्ट खोलें",
+  secure:"Razorpay से सुरक्षित भुगतान: UPI, कार्ड, नेट बैंकिंग और वॉलेट।", secureIntl:"Razorpay से सुरक्षित कार्ड भुगतान (Visa, Mastercard, Amex)।",
+  eEmail:"कृपया सही ईमेल लिखें, ताकि हम इसे आपको भेज सकें।", eOff:"भुगतान अभी चालू नहीं है। कृपया @carefully_u को मैसेज करें।",
+  opening:"सुरक्षित भुगतान खुल रहा है…", confirming:"आपका भुगतान कन्फ़र्म हो रहा है…",
+  eVerify:id=>`आपका भुगतान हमें मिल गया है, पर यहाँ कन्फ़र्म नहीं हो पाया। चिंता न करें: अपनी ID ${id} के साथ हमें WhatsApp करें, हम सब ठीक कर देंगे।`,
+  eFailed:"भुगतान पूरा नहीं हुआ। अगर पैसे कटे हैं, तो बैंक उन्हें अपने आप लौटा देगा। कृपया फिर से कोशिश करें।",
+  eOpen:"भुगतान नहीं खुल पाया। कृपया इंटरनेट जाँचकर फिर से कोशिश करें।",
+  stickT:"आपकी पूरी रिपोर्ट", stickD:(t,n)=>`${t} · ${n} कमज़ोरियाँ मिलीं`, stickF:"माइंड टाइप · ख़तरे की तारीख़ें · 21 दिन का प्लान", stickB:p=>`खोलें · ${p}`,
+  rK:y=>`Carefully You · संकल्प रिपोर्ट ${y}`, rH:n=>`${n} की संकल्प रिपोर्ट`, rMeta:(t,id,d)=>`संकल्प: ${t} · रिपोर्ट ID ${id} · ${d}`,
+  sDays:d=>`${d} दिन`, sDaysL:"आपका संकल्प कितने दिन चलेगा", sEnd:"अनुमानित आख़िरी तारीख़", sScore:l=>`माइंड फ़िटनेस स्कोर · ${l}`,
+  s1:"1 · आपका माइंड टाइप", sStr:"आपकी ताक़त", sBlind:"आपकी अनदेखी कमी", sAreas:"हर हिस्से में आपकी माइंड फ़िटनेस",
+  band:["यह आपकी ताक़त है। इसे बनाए रखिए।","कुछ रिसाव है। छोटे बदलाव यहाँ मदद करेंगे।","आपका सबसे कमज़ोर हिस्सा। यहीं से शुरू करें।"],
+  s2:"2 · आपकी 3 ख़तरे की तारीख़ें", s2H:"इन्हें अपने कैलेंडर में लिख लीजिए",
+  dd1:x=>`देर रातें लौटती हैं और रूटीन छूटता है। ${x?`आपके लिए ध्यान रखें: <strong>${x}</strong>।`:"सोने का समय एक जैसा रखिए।"}`,
+  dd2T:"हार मानने का दिन", dd2:"वह दिन जब ज़्यादातर लोग हार मान लेते हैं। जोश ख़त्म हो चुका होता है और आदत अभी बनी नहीं होती।",
+  dd3T:"आपकी अनुमानित तारीख़", dd3:rp=>`आपके जवाबों के हिसाब से, इस दिन ${rp} छूटने की सबसे ज़्यादा संभावना है। आदतें बदलिए, यह तारीख़ आगे खिसक जाएगी।`,
+  s3:"3 · आपके 7 जवाबों का मतलब", s3H:"आपके जवाब आपके बारे में क्या कहते हैं", youSaid:"आपने कहा:", yourFix:"आपका उपाय:",
+  s4:none=>none?"4 · आपकी आदत की प्लेबुक":"4 · आपके संकल्प की प्लेबुक",
+  s5:"5 · आपका 21 दिन का छोटे कदमों वाला प्लान", s5H:"रोज़ 15 से 20 मिनट। बस इतना।", s5P:"हर हफ़्ते एक फ़ोकस, आपकी सबसे बड़ी कमज़ोरियों के हिसाब से। अगला हफ़्ता जोड़ते समय पिछले हफ़्ते का अभ्यास भी जारी रखें।",
+  wk:"हफ़्ता", am:"सुबह (5 मिनट):", pm:"शाम (10–15 मिनट):", rule:"एक नियम:",
+  s6:"6 · इसे लंबा चलाइए",
+  ext:(rp,d,g)=>`अगर आप 21 दिन यह प्लान अपनाएँ और हर आदत को बस एक छोटा कदम आगे बढ़ाएँ, तो ${rp} <b>${d}</b> तक चल सकता है। यानी <b>${g} दिन और</b>, रोज़ सिर्फ़ 15 से 20 मिनट में।`,
+  extNo:"आपकी आदतें पहले से ही एक टिकाऊ संकल्प का साथ देती हैं। ऊपर का प्लान ज़िंदगी व्यस्त होने पर भी इसे ऐसा ही बनाए रखने में मदद करता है।",
+  ext2:"इसमें मदद चाहिए? Carefully You के साथ आपकी पहली कंसल्टेशन इस प्लान को आपके दिन के हिसाब से एक रूटीन में बदल देती है, जिसमें ब्रीदवर्क और मेडिटेशन 1:1 सिखाए जाते हैं।",
+  rNote:"यह रिपोर्ट सामान्य वेलनेस और आत्म-चिंतन के लिए है। यह मेडिकल सलाह नहीं है। साँस के अभ्यास किसी के मार्गदर्शन में सीखें और तबीयत ठीक न लगे तो रुक जाएँ।",
+  pdfB:"मेरी PDF डाउनलोड करें", printB:"PDF के रूप में सेव करें", waB:"WhatsApp पर पाएँ",
+  demo:"प्रीव्यू मोड: बिना भुगतान खोला गया।", sent:(e,wa)=>`आपकी PDF ${e}${wa?" और आपके WhatsApp":""} पर भेजी जा रही है। स्पैम फ़ोल्डर भी देख लें।`,
+  waMsg:id=>`नमस्ते Carefully You! मैंने अपनी संकल्प रिपोर्ट खोल ली है (ID ${id})। कृपया मेरी PDF इस नंबर पर भेज दें।`,
+  cH:n=>`${n}, हमारे साथ <em>एक छोटा कदम</em> उठाइए`,
+  cP:"आपको नया इंसान बनने की ज़रूरत नहीं। बस रोज़ 15 से 20 मिनट चाहिए। चलिए आपके संकल्प की उम्र थोड़ी और बढ़ाते हैं: अपनी पहली कंसल्टेशन बुक कीजिए, और हम ये मिनट आपकी कमज़ोरियों के हिसाब से, आराम से और आपकी रफ़्तार से बनाएँगे।",
+  cHPaid:n=>`${n}, यह रिपोर्ट पढ़कर आपने <em>पहला कदम उठा लिया है</em>`,
+  cPPaid:"ज़्यादातर लोग कभी रुककर यह नहीं देखते कि उन्हें असल में क्या थका रहा है। आपने देखा। अब अगले कुछ कदम साथ चलते हैं: 30 मिनट की एक आरामदायक कॉल, जिसमें हम आपके प्लान को आपके दिन के हिसाब से एक रूटीन में बदलेंगे। कोई दबाव नहीं, कोई बड़े वादे नहीं, बस एक अच्छी शुरुआत।",
+  cBtn:p=>`पहली कंसल्टेशन बुक करें · ${p}`, cSub:"30 मिनट की 1:1 कॉल · समय आप चुनें", cAsk:"पहले कुछ पूछना है? हमें WhatsApp करें",
+  cEmail:"बुकिंग कन्फ़र्मेशन के लिए आपका ईमेल",
+  cPaidH:"भुगतान मिल गया। अब अपनी सुविधा का समय चुनिए।", cPaidP:"नीचे से एक समय चुनिए। आपको ईमेल पर कन्फ़र्मेशन मिलेगा, और वह समय हमारे कैलेंडर में आपके लिए रिज़र्व हो जाएगा।",
+  cBookedH:"आपकी बुकिंग हो गई! जल्द मिलते हैं।", cBookedP:"पूरी जानकारी आपके ईमेल पर है। समय बदलना हो तो उसी ईमेल के लिंक का इस्तेमाल करें।",
+  cNoCal:"आपकी सुविधा का समय तय करने के लिए हम आपको WhatsApp करेंगे।", cPreview:"प्रीव्यू: वेबसाइट पर यहाँ आपका Calendly कैलेंडर दिखेगा।",
+  cWa:(d,top)=>`नमस्ते Carefully You! मैंने संकल्प टेस्ट दिया। मेरा संकल्प ${d} दिन चलेगा${top?` और मेरी सबसे बड़ी कमज़ोरी है: ${top}`:""}। बुक करने से पहले मेरा एक सवाल है।`,
+  shTop:y=>`मेरा ${y} का संकल्प चलेगा`, shDays:"दिन", shQuit:d=>`${d} को छूट जाएगा 😬`, shAsk:"आपका कितने दिन चलेगा?", shTake:"टेस्ट दीजिए · @carefully_u",
+  shTxt:(y,days,d,u)=>`मेरा ${y} का संकल्प ${days} दिन चलेगा 😬 (${d} तक)। आपका कितने दिन चलेगा? ${u}`,
+  shDl:"आपका स्टोरी कार्ड डाउनलोड हो गया। पोस्ट करें और @carefully_u को टैग करें।"
+ }
+}
+};
+
+// ===================== SETUP =====================
+const PTS=[10,6.5,4.5,2.5];
+const CFG=window.CY_CONFIG||{};
+const PROGRAM=CFG.programName||"4-week Mind Gym";
+// Prices by country. India: ₹ through Razorpay. UAE: AED, everywhere else: US$, through Stripe
+// (or Ziina if outsideIndiaGateway is "ziina"). With pricingByCountry false, everyone pays ₹ through Razorpay.
+const GW=CFG.outsideIndiaGateway==="ziina"?"ziina":"stripe";
+const PRICES=Object.assign({india:{currency:"INR",report:99,consult:499},uae:{currency:"AED",report:11,consult:75},other:{currency:"USD",report:9,consult:25}},CFG.prices||{});
+const region=()=>{if(!CFG.pricingByCountry||!S.u||!S.u.country||S.u.country==="India")return "india";return S.u.country==="United Arab Emirates"?"uae":"other"};
+const P=()=>PRICES[region()];
+const money=n=>{const c=P().currency;return c==="INR"?"₹"+n:c==="USD"?"$"+n:c+" "+n};
+const WA=(CFG.whatsappNumber||"").replace(/\D/g,"");
+const now=new Date();
+const YEAR=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear();
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params=new URLSearchParams(location.search);
+const CAMPAIGN=params.get("utm_campaign")||params.get("c")||params.get("ref")||"";
+const RID=params.get("r"),ZP=params.get("zp")||params.get("cs"),SP=params.get("sp");
+const SOURCE=params.get("utm_source")||params.get("src")||(document.referrer?(()=>{try{return new URL(document.referrer).hostname}catch(e){return"referral"}})():"direct");
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#e2cbbb" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+
+let S={step:-1,res:null,a:[],ord:[],u:null,id:null,draft:{},paid:false,pdf:"",wa:false,demo:false,email:"",lang:"en",cPaid:false,booked:false};
+let busy=false,shownOff=0,anim=null,started=false,stick=()=>{};
+// Text in the current language
+let X=TX.en,U=X.U,Q=X.Q;
+const EN=TX.en; // the Sheet always gets English answers
+function setLangVars(){X=TX[S.lang]||TX.en;U=X.U;Q=X.Q}
+const LOC=()=>S.lang==="hi"?"hi-IN":"en-GB";
+
+// ===================== SCORING (hidden) =====================
+const avg=v=>v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10):0;
+const scoreOf=a=>avg(a.map(r=>PTS[r]));
+const score=()=>scoreOf(S.a);
+function areaScores(){return [0,1,2].map(c=>avg(Q.map((q,n)=>q.c===c&&S.a[n]!=null?PTS[S.a[n]]:null).filter(x=>x!=null)))}
+// Score -> days after 1 Jan. Steep curve: most honest answers land in late January to February, the real-world quitting window.
+function offsetFor(s){return Math.max(1,Math.min(364,Math.round(1+363*Math.pow(s/100,3.3))))}
+const daysFor=s=>offsetFor(s)+1;
+function dateFor(off){return new Date(YEAR,0,1+off)}
+function fmt(d,long,lang){return d.toLocaleDateString(lang||LOC(),long?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"long"})}
+function drains(){return S.a.map((r,n)=>[r,n]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]||a[1]-b[1])}
+const bandIdx=s=>s>=85?0:s>=70?1:s>=55?2:s>=40?3:4;
+const labelFor=(s,x)=>(x||X).LABEL[bandIdx(s)];
+const blurbFor=s=>X.BLURB[bandIdx(s)];
+function resObj(x){x=x||X;return x.RES.find(r=>r.k===S.res)||x.RES[6]}
+const resPhrase=()=>S.res&&S.res!=="none"?U.rpRes(resObj().p):U.rpNone;
+function improved(){return scoreOf(S.a.map(r=>Math.max(0,r-1)))}
+function typeOf(x){x=x||X;const dr=drains();return dr.length?x.Q[dr[0][1]].t:x.STEADY}
+function firstWeekend(){let f=new Date(YEAR,0,4);while(f.getDay()!==5)f.setDate(f.getDate()+1);return f}
+
+// ===================== CALENDAR =====================
+function paintCal(off){
+ const d=dateFor(off);
+ $("calMon").textContent=X.MON[d.getMonth()];$("calDay").textContent=d.getDate();
+ $("calWk").textContent=d.toLocaleDateString(LOC(),{weekday:"long"});
+ $("pin").style.left=(off/364*100)+"%";
+ [...$("months").children].forEach((m,i)=>m.classList.toggle("on",i<=d.getMonth()&&S.a.length>0));
+}
+function moveCal(to){
+ cancelAnimationFrame(anim);
+ const from=shownOff,t0=performance.now(),dur=Math.min(900,250+Math.abs(to-from)*6);
+ const body=$("calBody");body.classList.remove("flip");void body.offsetWidth;body.classList.add("flip");
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);paintCal(Math.round(from+(to-from)*e));if(k<1)anim=requestAnimationFrame(step);else{shownOff=to;paintCal(to)}};
+ anim=requestAnimationFrame(step);
+ $("capLead").textContent=S.res&&S.res!=="none"?U.capRes(resObj().p):U.capNone;
+ $("capDate").textContent=S.a.length?U.capDate(fmt(dateFor(to),true)):U.capFind;
+}
+function toCard(){if(window.innerWidth<=820){try{$("card").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}
+function dots(){[...$("dots").children].forEach((d,i)=>{d.className=i<S.a.length?"on":(i===S.step?"now":"")})}
+function refresh(){moveCal(S.a.length?offsetFor(score()):0);dots()}
+
+// ===================== LANGUAGE =====================
+function applyLang(){
+ setLangVars();
+ const root=$("cy");root.lang=S.lang;document.documentElement.lang=S.lang;
+ $("lEn").setAttribute("aria-pressed",S.lang==="en");$("lHi").setAttribute("aria-pressed",S.lang==="hi");
+ $("tag").textContent=U.tag;$("heroP").textContent=U.heroP;$("quit").textContent=U.quit;
+ $("mlab").innerHTML=X.MLAB.map(m=>`<span>${m}</span>`).join("");
+ document.querySelectorAll(".legal [data-l]").forEach(e=>e.hidden=e.dataset.l!==S.lang);
+ heroTitle();
+}
+function heroTitle(){$("hello").innerHTML=S.step>Q.length&&S.u?U.helloRes(nm()):U.hero(YEAR)}
+function switchLang(l){
+ if(S.lang===l)return;S.lang=l;save();applyLang();
+ // re-draw whatever is on screen
+ if(S.step>Q.length&&S.u&&S.a.length===Q.length){finish(true)}
+ else if(S.step===Q.length&&S.a.length===Q.length){gate()}
+ else if(S.step>=0&&S.step<Q.length){ask(S.step)}
+ else if(started)askRes();else intro();
+ refresh();
+}
+
+// ===================== FLOW =====================
+const FORM_FIRST=!!CFG.askDetailsFirst;
+const nm=()=>S.u?esc(S.u.name):"";
+function newId(){const a=new Uint8Array(9);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<9;i++)a[i]=Math.random()*256|0}return "CY"+Array.from(a,b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("")}
+function stamp(){return new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
+function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}try{localStorage.setItem("cyResolutionTest",JSON.stringify(S))}catch(e){}}
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function intro(){
+ S.step=-1;$("res").classList.remove("show");
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.introK(YEAR)}</p>
+ <h2>${U.introH}</h2><p>${U.introP1}</p><p style="color:var(--ink)">${U.introP2}</p>
+ ${FORM_FIRST?formHTML(U.start):`<button class="go" id="go" style="justify-self:start">${U.start}</button><p class="note">${U.free}</p>`}`;
+ if(FORM_FIRST)bindForm(()=>{send("Started");askRes()});else $("go").onclick=askRes;
+ refresh();save();
+}
+
+function askRes(){
+ S.step=-1;busy=false;started=true;
+ $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${U.firstK}</p></div>
+ <h2>${U.resH(YEAR)}</h2>
+ <div class="opts grid" id="opts">${X.RES.map(r=>`<button data-k="${r.k}" class="${S.res===r.k?'pick':''}">${r.t}</button>`).join("")}</div>
+ <p class="note">${U.resNote}</p>`;
+ toCard();
+ $("opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;S.res=b.dataset.k;b.classList.add("pick");refresh();setTimeout(()=>ask(0),380)};
+ save();
+}
+
+function ask(i){
+ busy=false;S.step=i;const q=Q[i];
+ if(!S.ord[i])S.ord[i]=shuffle(4);
+ $("res").classList.remove("show");
+ $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${U.qK(i+1,Q.length,X.AREAS[q.c])}</p><button class="link" id="back">${U.back}</button></div>
+ <h2>${q.q}</h2>
+ <div class="opts" id="opts">${S.ord[i].map(k=>`<button data-k="${k}" class="${S.a[i]===k?'pick':''}">${q.o[k]}</button>`).join("")}</div>
+ <p class="react" id="react"></p>`;
+ toCard();
+ $("back").onclick=()=>{if(i===0)askRes();else ask(i-1)};
+ $("opts").onclick=e=>{
+  const b=e.target.closest("button");if(!b||busy)return;busy=true;
+  const k=+b.dataset.k;
+  document.querySelectorAll("#opts button").forEach(x=>{x.disabled=true;x.classList.remove("pick")});b.classList.add("pick");
+  S.a[i]=k;refresh();$("react").textContent=X.REACT[k];save();
+  setTimeout(()=>{if(i<Q.length-1)ask(i+1);else if(S.u){analysing(()=>{finish();send("Completed")})}else gate()},1150);
+ };
+ dots();save();
+}
+
+function formHTML(btn){
+ const gv=EN.U.genders,av=EN.U.ages;
+ return `<form id="who" class="who" novalidate>
+ <label>${U.fName}<input id="fName" autocomplete="given-name" maxlength="40" required></label>
+ <label>${U.fWa}<span class="tel"><select id="fCode" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option><option>Other</option></select><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required></span></label>
+ <label>${U.fCountry}<select id="fCountry" required><option value="">${U.sel}</option>${EN.U.countries.map((v,i)=>`<option value="${v}">${U.countries[i]}</option>`).join("")}</select></label>
+ <label>${U.fCity}<input id="fCity" autocomplete="address-level2" maxlength="60" required></label>
+ <div class="two">
+  <label>${U.fGender}<select id="fGender" required><option value="">${U.sel}</option>${gv.map((v,i)=>`<option value="${v}">${U.genders[i]}</option>`).join("")}</select></label>
+  <label>${U.fAge}<select id="fAge" required><option value="">${U.sel}</option>${av.map((v,i)=>`<option value="${v}">${U.ages[i]}</option>`).join("")}</select></label>
+ </div>
+ <label class="chk"><input type="checkbox" id="fConsent" required><span>${U.consent}</span></label>
+ <p class="err" id="err" role="alert"></p>
+ <button class="go" type="submit" style="justify-self:start">${btn}</button>
+</form>`}
+
+function bindForm(done){
+ ["fName","fCode","fPhone","fCountry","fCity","fGender","fAge","fConsent"].forEach(id=>{const e=$(id),d=S.draft[id];if(e&&d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
+ const keep=e=>{const t=e.target;if(t.id){S.draft[t.id]=t.type==="checkbox"?t.checked:t.value;save()}};
+ $("who").addEventListener("input",keep);$("who").addEventListener("change",keep);
+ // pick the country from the phone code, if not chosen yet
+ const byCode={"+91":"India","+971":"United Arab Emirates","+1":"United States","+44":"United Kingdom","+61":"Australia","+65":"Singapore"};
+ const autoC=()=>{if(!$("fCountry").dataset.touched&&byCode[$("fCode").value]){$("fCountry").value=byCode[$("fCode").value];S.draft.fCountry=$("fCountry").value}};
+ $("fCode").addEventListener("change",autoC);$("fCountry").addEventListener("change",()=>$("fCountry").dataset.touched=1);if(!S.draft.fCountry)autoC();
+ $("who").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
+  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!$("fCountry").value?U.eCountry:!city?U.eCity:!$("fGender").value?U.eGender:!$("fAge").value?U.eAge:!$("fConsent").checked?U.eConsent:"";
+  if(err){$("err").textContent=err;return}
+  let first=name.split(/\s+/)[0].slice(0,24);first=first.charAt(0).toUpperCase()+first.slice(1);
+  const code=$("fCode").value==="Other"?"":$("fCode").value;
+  S.u={name:first,fullName:name,mobile:(code?code+" ":"")+digits,digits,waTo:(code.replace(/\D/g,"")+digits),country:$("fCountry").value,city,gender:$("fGender").value,age:$("fAge").value};
+  S.id=newId();S.draft={};save();done();
+ });
+}
+
+function gate(){
+ S.step=Q.length;dots();
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.gateK}</p><h2>${U.gateH}</h2><p>${U.gateP}</p>${formHTML(U.gateBtn)}`;
+ bindForm(()=>{analysing(()=>{finish();send("Completed")})});
+ toCard();save();
+}
+
+function analysing(done){
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.anK(nm())}</p><h2>${U.anH}</h2>
+ <ul class="steps" id="steps">${U.anSteps.map(t=>`<li><i></i><span>${t}</span></li>`).join("")}</ul>
+ <div class="meter"><b id="meter" style="width:0"></b></div>`;
+ toCard();
+ const li=[...$("steps").children];let k=0;
+ const tick=()=>{if(k>0){li[k-1].className="done";li[k-1].querySelector("i").textContent="✓"}
+  if(k<li.length){li[k].className="on";$("meter").style.width=((k+1)/li.length*100)+"%";k++;setTimeout(tick,520)}else setTimeout(done,350)};
+ tick();
+}
+
+// ===================== FREE RESULT =====================
+function finish(quiet){
+ S.step=Q.length+1;save();dots();
+ const s=score(),dr=drains(),off=offsetFor(s),d=dateFor(off),days=daysFor(s);
+ moveCal(off);heroTitle();
+ const top=dr.length?Q[dr[0][1]].d[0]:null,g=daysFor(improved())-days;
+ $("card").innerHTML=`<p class="status" style="margin:0">${S.res==="none"?U.leadNone:U.leadRes(esc(resObj().p))}</p>
+ <div class="days"><span class="big">${days}</span><span>${U.DAYS}</span></div>
+ <h2>${labelFor(s)}</h2>
+ <p>${blurbFor(s)} ${U.rate(resPhrase(),fmt(d,true))}</p>
+ ${top?`<div class="teaser">${U.teaser(esc(top.toLowerCase()))}</div>`:""}
+ ${g>0&&!S.paid?`<p class="gainline">${U.gain(g)} <a href="#lock" id="gainA">${U.gainA}</a></p>`:""}
+ <div class="row"><button class="go" id="seeRep">${S.paid?U.openRep:U.seeRep}</button><button class="ghost" id="share">${U.share}</button><button class="link" id="again">${U.retake}</button></div>
+ <p class="status" id="copied"></p>
+ <p class="note">${U.dateNote}</p>`;
+ $("seeRep").onclick=()=>{try{(S.paid?$("full"):$("lock")).scrollIntoView({behavior:"smooth"})}catch(e){}};
+ $("share").onclick=()=>shareCard(s,d,days);
+ $("again").onclick=retake;
+ if($("gainA"))$("gainA").onclick=e=>{e.preventDefault();try{$("lock").scrollIntoView({behavior:"smooth"})}catch(x){}};
+ renderFree();renderLock();renderConsult();
+ $("res").classList.add("show");if(!quiet)toCard();
+ $("stickT").innerHTML=`<b>${U.stickT}</b><small>${dr.length?U.stickD(esc(typeOf()[0]),dr.length):U.stickF}</small>`;
+ $("stickB").textContent=U.stickB(money(P().report));setTimeout(()=>stick(),50);
+}
+function retake(){Object.assign(S,{a:[],ord:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false});shownOff=0;$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
+
+function lockLine(t){return `<div class="locked">${LOCK}<span>${t}</span></div>`}
+function renderFree(){
+ if(S.paid){$("free").hidden=true;return}
+ $("free").hidden=false;
+ const ar=areaScores(),dr=drains(),T=typeOf(),fw=firstWeekend();
+ const low=ar.indexOf(Math.min(...ar));
+ const first=T[1].split(/(?<=[.।])\s/)[0];
+ const top=dr.length?dr[0][1]:null,r=top!=null?S.a[top]:0;
+ $("free").innerHTML=`<span class="k">${U.freeK}</span><div class="fgrid">
+  <div class="box"><span class="status">${U.mtK}</span><p class="tname">${T[0]}</p><p>${first}</p>
+   <p><b style="color:var(--ink)">${U.strength}</b> ${T[2]}</p>${lockLine(`${U.blind} <span class="blur">${esc(T[3])}</span>`)}</div>
+  <div class="box"><span class="status">${U.areasK}</span>
+   ${ar.map((v,c)=>`<div class="bar"><span>${X.AREAS[c]}</span><i><b style="width:${Math.max(4,v)}%"></b></i><span>${v}</span></div>`).join("")}
+   <p style="margin-top:6px">${U.weak(X.AREAS[low])}</p>${lockLine(U.lockAreas)}</div>
+  ${top!=null?`<div class="box"><span class="status">${U.drainK}</span><h3 style="margin:4px 0 8px">${Q[top].d[0]}</h3>
+   <p>${U.said} <span class="said">${esc(Q[top].o[r])}</span></p><p>${Q[top].m[r]}</p>${lockLine(`${U.fix} <span class="blur">${esc(Q[top].d[2])}</span>`)}</div>`:""}
+  <div class="box"><span class="status">${U.dangerK}</span>
+   <div class="mini" style="margin-top:8px"><span class="dt">${X.MON[0].slice(0,S.lang==="hi"?5:3)}<b>${fw.getDate()}</b></span><p style="margin:0"><b style="color:var(--ink)">${U.fw}</b> · ${fw.toLocaleDateString(LOC(),{weekday:"long"})}<br>${U.fwText} ${dr.length?U.trap(esc(Q[dr[0][1]].d[0].toLowerCase())):U.steady}</p></div>
+   ${lockLine(U.lockDates)}</div>
+ </div>
+ <div class="seen"><span>${U.seen}</span><div class="meter"><b style="width:27%"></b></div></div>`;
+}
+
+// ===================== LOCKED REPORT =====================
+function renderLock(){
+ if(S.paid){showFull();return}
+ const s=score(),gain=daysFor(improved())-daysFor(s),R=resObj(),none=R.k==="none";
+ $("lock").hidden=false;$("full").hidden=true;
+ $("lock").innerHTML=`<div class="lockbox"><div class="lockgrid">
+  <div><span class="status" style="color:var(--tan)">${U.lockK}</span>
+  <h3 style="margin-top:6px">${U.lockH(nm())}</h3><p>${U.lockP}</p>
+  ${peekHTML()}
+  <ul class="ls">${U.items(gain,R,none).map(i=>`<li>${LOCK}<div><b>${i[0]}</b><span>${i[1]}</span></div></li>`).join("")}</ul></div>
+  <div class="pay">
+   <div class="chips">${U.chips.map(c=>`<span>${c}</span>`).join("")}</div>
+   <div class="price">${money(P().report)}<small>${U.once}</small></div>
+   <p class="per">${U.perDay(money(Math.max(1,Math.ceil(P().report/21))))}</p>
+   <ul class="ticks">${U.ticks.map(t=>`<li>${t}</li>`).join("")}</ul>
+   <label>${U.email}<input id="pEmail" type="email" autocomplete="email" inputmode="email" maxlength="80" value="${esc(S.email||"")}"></label>
+   <button class="go" id="payBtn">${U.unlock}</button>
+   <p class="err" id="payErr" role="alert"></p>
+   <p class="note">${region()==="india"?U.secure:U.secureS}</p>
+  </div></div></div>
+  <p class="note" style="margin-top:10px">${U.later}</p>`;
+ $("pEmail").oninput=e=>{S.email=e.target.value;save()};
+ $("payBtn").onclick=()=>pay("report");
+ $("peekB").onclick=()=>{try{$("pEmail").focus({preventScroll:true});document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
+}
+// A real excerpt of their report (their 2nd and 3rd drains), fading out
+function peekHTML(){
+ const dr=drains().map(x=>x[1]);
+ const pick=[...dr.slice(1),...[0,1,2,3,4,5,6].filter(n=>!dr.includes(n))].slice(0,2);
+ return `<div class="peek" aria-hidden="true"><span class="k">${U.peekK}</span><div class="ans">${pick.map(n=>{const r=S.a[n],q=Q[n];
+  return `<div class="${r>=2?'bad':r===0?'ok':''}"><small>${esc(q.q)}</small><q>${U.youSaid} ${esc(q.o[r])}</q><p>${q.m[r]}</p>${r>=1?`<em>${U.yourFix} <span class="blur">${esc(q.d[2])}</span></em>`:`<em>${U.keep}</em>`}</div>`}).join("")}</div></div>
+  <div class="peekcta"><button id="peekB">${U.peekB}</button></div>`;
+}
+// Sticky unlock bar: shows while they read the free insights; hides at the payment box and after paying
+function stickyBar(){
+ const bar=$("stick");
+ const show=()=>{
+  if(S.paid||!$("res").classList.contains("show")){bar.classList.remove("up");return}
+  const pay=document.querySelector(".pay"),fr=$("free").getBoundingClientRect(),vh=innerHeight;
+  const payIn=pay&&(()=>{const r=pay.getBoundingClientRect();return r.top<vh&&r.bottom>0})();
+  bar.classList.toggle("up",fr.top<vh*0.7&&!payIn);
+ };
+ addEventListener("scroll",show,{passive:true});addEventListener("resize",show);
+ $("stickB").onclick=()=>{try{document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
+ stick=show;
+}
+
+// ===================== PAYMENTS (report ₹99 and consultation ₹500) =====================
+async function post(body){
+ const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+ return r.json();
+}
+function loadScript(src,test){return new Promise((ok,no)=>{if(test())return ok();const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+async function pay(product){
+ const isR=product==="report";
+ const emailEl=$(isR?"pEmail":"cEmail"),err=$(isR?"payErr":"cErr"),btn=$(isR?"payBtn":"cBtn");
+ const email=(emailEl?emailEl.value:S.email||"").trim();
+ if(!validEmail(email)){err.textContent=U.eEmail;if(emailEl)emailEl.focus();return}
+ S.email=email;err.textContent="";save();
+ const done=v=>{if(isR){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else{S.cPaid=true}save();if(isR){renderFree();showFull()}renderConsult();
+  try{(isR?$("full"):$("consult")).scrollIntoView({behavior:"smooth"})}catch(e){}};
+ if(CFG.demoUnlock){S.demo=true;done({});return}
+ if(!CFG.sheetUrl){err.textContent=U.eOff;return}
+ const label=btn.textContent;btn.disabled=true;btn.textContent=U.opening;
+ if(region()!=="india"){ // Stripe (or Ziina): leave the page for their payment page, come back with ?r=…&cs=… (or &zp=…)
+  try{const o=await post({action:GW,region:region(),quiz:"Resolution Test",product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:S.lang,returnUrl:location.href.split(/[?#]/)[0]});
+   if(!o.ok||!o.url)throw new Error(o.error||GW);save();location.href=o.url}
+  catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+  return;
+ }
+ try{
+  await loadScript("https://checkout.razorpay.com/v1/checkout.js",()=>window.Razorpay);
+  const o=await post({action:"order",region:region(),quiz:"Resolution Test",product,sessionId:S.id,name:S.u.fullName,mobile:S.u.mobile,email});
+  if(!o.ok)throw new Error(o.error||"order");
+  const rzp=new Razorpay({key:o.keyId,amount:o.amount,currency:"INR",order_id:o.orderId,name:"Carefully You",
+   description:isR?"Full Resolution Report":"First consultation (30 min)",
+   prefill:{name:S.u.fullName,email,contact:S.u.digits},notes:{session:S.id,product},theme:{color:"#b5412f"},
+   handler:async r=>{
+    btn.textContent=U.confirming;
+    try{
+     const v=await post(Object.assign({action:"verify",region:region(),quiz:"Resolution Test",product,lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email,
+      bookingUrl:CFG.calendlyUrl||"",reportHtml:isR?pdfHTML():""},r));
+     if(!v.ok)throw new Error(v.error||"verify");
+     done(v);
+    }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eVerify(S.id)}
+   },
+   modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=label}}});
+  rzp.on("payment.failed",()=>{err.textContent=U.eFailed});
+  rzp.open();
+ }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+}
+
+async function ziinaReturn(){
+ const product=SP==="consult"?"consult":"report";
+ try{
+  const v=await post({action:params.get("cs")?"verifyStripe":"verifyZiina",region:region(),quiz:"Resolution Test",product,zp:ZP,cs:ZP,lang:S.lang,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email:S.email,
+   bookingUrl:CFG.calendlyUrl||"",reportHtml:product==="report"?pdfHTML():""});
+  if(!v.ok)throw new Error(v.error);
+  if(product==="report"){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else S.cPaid=true;
+  save();
+ }catch(e){}
+ try{history.replaceState(null,"",location.pathname+(S.lang==="hi"?"?lang=hi":""))}catch(e){}
+}
+// Load a saved quiz from the Sheet (link from WhatsApp/email, or a team member opening any report)
+async function resume(id){
+ $("card").innerHTML=`<h2>${U.resuming}</h2>`;
+ try{
+  const v=await post({action:"load",sessionId:id});
+  if(!v.ok)throw new Error("not found");
+  const c=String(v.code||"").split("|");
+  Object.assign(S,{id,a:c[0].split("").map(Number),res:c[1]||"none",lang:params.get("lang")||c[2]||"en",step:Q.length+1,ord:[],
+   u:{name:v.first||"",fullName:v.name||"",mobile:v.mobile||"",digits:String(v.mobile||"").replace(/\D/g,"").slice(-10),waTo:String(v.mobile||"").replace(/\D/g,""),country:v.country||"India",city:v.city||"",gender:"",age:""},
+   email:v.email||"",paid:!!v.paid,pdf:v.pdf||"",cPaid:!!v.cPaid,booked:!!v.booked});
+  save();return true;
+ }catch(e){$("card").innerHTML=`<h2>${U.eResume}</h2>`;return false}
+}
+// ===================== FULL REPORT =====================
+function reportHTML(x){
+ x=x||X;const u=x.U,q=x.Q;
+ const s=score(),ar=areaScores(),dr=drains(),R=resObj(x),days=daysFor(s),qd=dateFor(offsetFor(s)),T=typeOf(x);
+ const L=x===TX.hi?"hi-IN":"en-GB",f=(d,l)=>d.toLocaleDateString(L,l?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"long"});
+ const rp=S.res&&S.res!=="none"?u.rpRes(R.p):u.rpNone;
+ const dd=[[firstWeekend(),u.fw,u.dd1(dr.length?esc(q[dr[0][1]].d[0].toLowerCase()):""),0],[new Date(YEAR,0,19),u.dd2T,u.dd2,0],[qd,u.dd3T,u.dd3(rp),1]].sort((a,b)=>a[0]-b[0]);
+ const order=[...dr.map(x=>x[1]),6,1,0,5,2,3,4].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+ const ni=improved(),nd=dateFor(offsetFor(ni)),gain=daysFor(ni)-days;
+ const band=v=>u.band[v>=75?0:v>=55?1:2];
+ return `<div class="rpt" id="report">
+ <div><span class="k">${u.rK(YEAR)}</span><h2>${u.rH(nm())}</h2><p>${u.rMeta(esc(R.t),esc(S.id||""),new Date().toLocaleDateString(L,{day:"numeric",month:"long",year:"numeric"}))}</p></div>
+ <div class="stats"><div class="stat"><b>${u.sDays(days)}</b><span>${u.sDaysL}</span></div><div class="stat"><b>${f(qd)}</b><span>${u.sEnd}</span></div><div class="stat"><b>${s}/100</b><span>${u.sScore(labelFor(s,x))}</span></div></div>
+ <section><span class="k">${u.s1}</span><div class="type"><p class="nm">${T[0]}</p><p>${T[1]}</p>
+  <div class="two"><div><b>${u.sStr}</b>${T[2]}</div><div><b>${u.sBlind}</b>${T[3]}</div></div></div></section>
+ <section><span class="k">${u.sAreas}</span>${ar.map((v,c)=>`<div class="bar"><span>${x.AREAS[c]}</span><i><b style="width:${Math.max(4,v)}%"></b></i><span>${v}</span></div><p style="font-size:14px;margin:-4px 0 6px">${band(v)}</p>`).join("")}</section>
+ <section><span class="k">${u.s2}</span><h3>${u.s2H}</h3><div class="dd">${dd.map(e=>`<div class="${e[3]?'red':''}"><span class="dt">${x.MON[e[0].getMonth()]}<b>${e[0].getDate()}</b></span><p><strong>${e[1]}</strong> · ${e[0].toLocaleDateString(L,{weekday:"long"})}<br>${e[2]}</p></div>`).join("")}</div></section>
+ <section><span class="k">${u.s3}</span><h3>${u.s3H}</h3><div class="ans">${q.map((qq,n)=>{const r=S.a[n];return `<div class="${r>=2?'bad':r===0?'ok':''}"><small>${esc(qq.q)}</small><q>${u.youSaid} ${esc(qq.o[r])}</q><p>${qq.m[r]}</p><em>${r>=1?`${u.yourFix} ${esc(qq.d[2])}.`:u.keep}</em></div>`}).join("")}</div></section>
+ <section><span class="k">${u.s4(R.k==="none")}</span><h3>${esc(R.t)}</h3><p>${R.w}</p><ol class="tips">${R.tips.map(t=>`<li>${t}</li>`).join("")}</ol></section>
+ <section><span class="k">${u.s5}</span><h3>${u.s5H}</h3><p>${u.s5P}</p>
+ <div class="wk">${order.map((n,w)=>{const P=q[n].p;return `<div><h4>${u.wk} ${w+1}</h4><h5>${P.f}</h5><p><b>${u.am}</b> ${P.am}</p><p><b>${u.pm}</b> ${P.pm}</p><p><b>${u.rule}</b> ${P.r}</p></div>`}).join("")}</div></section>
+ <section><span class="k">${u.s6}</span><div class="ext">${gain>0?`<p>${u.ext(rp,f(nd,true),gain)}</p>`:`<p>${u.extNo}</p>`}<p style="margin:0">${u.ext2}</p></div></section>
+ <p class="note">${u.rNote}</p></div>`;
+}
+function showFull(){
+ $("lock").hidden=true;$("free").hidden=true;$("stick").classList.remove("up");
+ const f=$("full");f.hidden=false;
+ f.innerHTML=`<div class="rep-wrap"><div class="tools">
+  ${S.pdf?`<a class="go" href="${esc(S.pdf)}" target="_blank" rel="noopener">${U.pdfB}</a>`:`<button class="go" id="printBtn">${U.printB}</button>`}
+  ${WA?`<a href="https://wa.me/${WA}?text=${encodeURIComponent(U.waMsg(S.id))}" target="_blank" rel="noopener">${U.waB}</a>`:""}
+  <span class="note">${S.demo?`<span class="demo">${U.demo}</span>`:U.sent(esc(S.email),S.wa)}</span></div>${reportHTML()}</div>`;
+ const pb=$("printBtn");if(pb)pb.onclick=()=>{try{window.print()}catch(e){}};
+}
+// Light, printable copy for the PDF that the Apps Script emails and sends on WhatsApp
+function pdfHTML(){
+ const hi=S.lang==="hi";
+ return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><style>
+ body{font-family:${hi?"'Noto Sans Devanagari','Mangal',":""}Georgia,serif;color:#2a1f1a;margin:28px;font-size:13px;line-height:1.6}
+ h2{font-size:26px;margin:0 0 4px;font-weight:normal}h3{font-size:17px;margin:4px 0 6px;font-weight:normal}h4,h5{margin:0 0 4px}
+ p{margin:0 0 6px;color:#4a3d35}.k{display:block;font:bold 11px Arial;text-transform:uppercase;color:#b5412f;margin:18px 0 6px}
+ .stats .stat,.type,.dd div,.wk div,.ext,.two div{background:#f4ece3;border-radius:8px;padding:10px 12px;margin:0 0 8px}
+ .stat b{display:block;font-size:22px}.nm{font-size:22px;font-style:italic;margin:0 0 6px}
+ .two b,.wk h4{display:block;color:#b5412f;font:bold 11px Arial;text-transform:uppercase}
+ .bar{margin:6px 0}.bar span{display:inline-block;width:170px}.bar i{display:inline-block;width:240px;height:8px;background:#e6dad0;vertical-align:middle}.bar i b{display:block;height:8px;background:#b5412f}
+ .dt{display:inline-block;background:#b5412f;color:#fff;padding:4px 8px;border-radius:6px;margin-right:8px;font:bold 11px Arial}.dt b{font-size:16px;margin-left:4px}
+ .ans div{border-left:3px solid #b9aaa0;padding:2px 0 2px 12px;margin:0 0 10px}.ans div.bad{border-color:#b5412f}.ans div.ok{border-color:#7a9a76}
+ .ans small{display:block;color:#7a6a60}.ans q{display:block;font-weight:bold;quotes:none}.ans em{display:block;color:#8a4a3a;font-style:normal}
+ .note{font-size:11px;color:#7a6a60}section{page-break-inside:avoid}
+ </style></head><body>${reportHTML()}<p class="note">${hi?"अपनी पहली कंसल्टेशन बुक करें":"Book your first consultation"}: ${CFG.calendlyUrl?"":WA?"https://wa.me/"+WA:"instagram.com/carefully_u"} carefullyou.com</p></body></html>`;
+}
+
+// ===================== CONSULTATION (₹500 + Calendly) =====================
+function renderConsult(){
+ const c=$("consult"),dr=drains(),days=daysFor(score());
+ const top=dr.length?Q[dr[0][1]].d[0].toLowerCase():"";
+ const waAsk=WA?`https://wa.me/${WA}?text=${encodeURIComponent(U.cWa(days,top))}`:(CFG.instagramUrl||"https://www.instagram.com/carefully_u/");
+ if(S.booked){c.innerHTML=`<div><h3>${U.cBookedH}</h3><p>${U.cBookedP}</p></div>`;return}
+ if(S.cPaid){
+  c.innerHTML=`<div style="flex-basis:100%"><h3>${U.cPaidH}</h3><p>${U.cPaidP}</p></div><div class="calbox" id="calbox"></div>`;
+  mountCalendly();return;
+ }
+ c.innerHTML=`<div><h3>${S.paid?U.cHPaid(nm()):U.cH(nm())}</h3><p>${S.paid?U.cPPaid:U.cP}</p></div>
+  <div class="cta-a">
+   ${validEmail(S.email||"")?"":`<label class="cmail">${U.cEmail}<input id="cEmail" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>`}
+   <button class="go" id="cBtn">${U.cBtn(money(P().consult))}</button>
+   <span class="note" style="color:#e2dfdc">${U.cSub}</span>
+   <p class="err" id="cErr" role="alert"></p>
+   <a class="clink" href="${waAsk}" target="_blank" rel="noopener">${U.cAsk}</a>
+  </div>`;
+ $("cBtn").onclick=()=>pay("consult");
+}
+function mountCalendly(){
+ const box=$("calbox");if(!box)return;
+ if(!CFG.calendlyUrl){box.innerHTML=`<p class="note" style="color:#e2dfdc">${U.cNoCal}</p>`;return}
+ if(CFG.demoUnlock){box.innerHTML=`<div class="calph">${U.cPreview}</div>`;return}
+ box.innerHTML=`<div id="calWidget" style="min-width:300px;height:700px"></div>`;
+ loadScript("https://assets.calendly.com/assets/external/widget.js",()=>window.Calendly).then(()=>{
+  Calendly.initInlineWidget({url:CFG.calendlyUrl+(CFG.calendlyUrl.includes("?")?"&":"?")+"hide_gdpr_banner=1",parentElement:$("calWidget"),
+   prefill:{name:S.u.fullName,email:S.email,customAnswers:{a1:S.u.mobile}},utm:{utmSource:"resolution-test",utmContent:S.id}});
+ }).catch(()=>{box.innerHTML=`<a class="go" href="${esc(CFG.calendlyUrl)}" target="_blank" rel="noopener">Calendly</a>`});
+}
+addEventListener("message",e=>{
+ if(e.origin!=="https://calendly.com"||!e.data||e.data.event!=="calendly.event_scheduled")return;
+ S.booked=true;save();renderConsult();
+ if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"booked",sessionId:S.id})})}catch(x){}
+});
+
+// ===================== SHARE CARD =====================
+async function shareCard(s,d,days){
+ const hi=S.lang==="hi",txt=U.shTxt(YEAR,days,fmt(d),location.href.split("?")[0]);
+ const SER=hi?"'Tiro Devanagari Hindi'":"'Libre Baskerville'",SAN=hi?"Hind":"'DM Sans'";
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createRadialGradient(540,0,100,540,300,1500);g.addColorStop(0,"#3a3430");g.addColorStop(1,"#0f0c09");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.textAlign="center";x.fillStyle="#f9f8f7";x.font="500 40px Oswald";x.fillText("CAREFULLY YOU",540,170);
+ x.fillStyle="#e2cbbb";x.font=`italic 48px ${SER}`;x.fillText(U.shTop(YEAR),540,360);
+ x.fillStyle="#f9f8f7";x.font="500 300px Oswald";x.fillText(String(days),540,660);
+ x.fillStyle="#a79e95";x.font=`500 60px ${hi?SAN:"Oswald"}`;x.fillText(U.shDays,540,750);
+ x.fillStyle="#f9f8f7";x.font=`52px ${SER}`;x.fillText(labelFor(s),540,880);
+ const cx=340,cy=1000,w=400,h=440;
+ x.fillStyle="#f4ece3";rr(x,cx,cy,w,h,36);x.fill();x.fillStyle="#b5412f";rr(x,cx,cy,w,110,36,true);x.fill();
+ x.fillStyle="#f4ece3";x.font=`500 56px ${hi?SAN:"Oswald"}`;x.fillText(X.MON[d.getMonth()],540,cy+78);
+ x.fillStyle="#2a1f1a";x.font="500 220px Oswald";x.fillText(String(d.getDate()),540,cy+330);
+ x.fillStyle="#6b5a50";x.font=`italic 40px ${SER}`;x.fillText(d.toLocaleDateString(LOC(),{weekday:"long"}),540,cy+400);
+ x.fillStyle="#e2dfdc";x.font=`44px ${SAN}`;x.fillText(U.shQuit(fmt(d)),540,1560);
+ x.fillStyle="#e2cbbb";x.font=`italic 52px ${SER}`;x.fillText(U.shAsk,540,1720);
+ x.fillStyle="#a79e95";x.font=`38px ${SAN}`;x.fillText(U.shTake,540,1800);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+ const file=new File([blob],"my-resolution.png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-resolution.png";document.body.appendChild(a);a.click();a.remove();$("copied").textContent=U.shDl}catch(e){}
+ try{await navigator.clipboard.writeText(txt)}catch(e){}
+}
+function rr(x,X0,Y,w,h,r,topOnly){x.beginPath();x.moveTo(X0+r,Y);x.lineTo(X0+w-r,Y);x.quadraticCurveTo(X0+w,Y,X0+w,Y+r);if(topOnly){x.lineTo(X0+w,Y+h);x.lineTo(X0,Y+h)}else{x.lineTo(X0+w,Y+h-r);x.quadraticCurveTo(X0+w,Y+h,X0+w-r,Y+h);x.lineTo(X0+r,Y+h);x.quadraticCurveTo(X0,Y+h,X0,Y+h-r)}x.lineTo(X0,Y+r);x.quadraticCurveTo(X0,Y,X0+r,Y);x.closePath()}
+
+// ===================== GOOGLE SHEET (always in English, so your team can read it) =====================
+function send(status){
+ if(!CFG.sheetUrl||!S.u)return;
+ const s=score(),ar=areaScores(),dr=drains(),d=dateFor(offsetFor(s)),R=resObj(EN),E=EN.Q;
+ const row={"Session ID":S.id,"Submitted":stamp(),"Quiz":"Resolution Test","Status":status,"Language":S.lang==="hi"?"Hindi":"English","Name":S.u.fullName,"Mobile":S.u.mobile,"Country":S.u.country||"","Region":region()==="india"?"India (₹)":region()==="uae"?"UAE (AED)":"Other (US$)","City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,
+  "Resolution":R.t,"Consent":"Yes","Source":SOURCE,"Campaign / influencer":CAMPAIGN,"Page":location.href.split("#")[0]};
+ if(status==="Completed"){
+  Object.assign(row,{"Lasts (days)":daysFor(s),"Lasts until":fmt(d,true,"en-GB"),"Mind fitness /100":s,"Result":labelFor(s,EN),
+   "Mind type":typeOf(EN)[0],"Switching off":ar[0],"Sleep":ar[1],"Energy & willpower":ar[2],
+   "Biggest drain":dr.length?E[dr[0][1]].d[0]:"None","Other drains":dr.slice(1,4).map(x=>E[x[1]].d[0]).join("; "),
+   "Suggested practice":dr.length?E[dr[0][1]].d[2]:"",
+   "Result summary":`Lasts ${daysFor(s)} days (until ${fmt(d,false,"en-GB")}) · ${labelFor(s,EN)} · ${s}/100. Resolution: ${R.t}. ${dr.length?`Biggest drain: ${E[dr[0][1]].d[0].toLowerCase()}. Suggested: ${E[dr[0][1]].d[2]}.`:"No big drains."}`,
+   "Paid":"No","Consult paid":"No",
+   "Answers code":S.a.join("")+"|"+S.res+"|"+S.lang,
+   "Resume link":location.href.split(/[?#]/)[0]+"?r="+S.id+(S.lang==="hi"?"&lang=hi":""),
+   "_reportHtml":pdfHTML()});
+ }
+ try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}
+}
+
+// ===================== BOOT =====================
+function resize(){try{parent!==window&&parent.postMessage({cyResolutionHeight:document.documentElement.scrollHeight},"*")}catch(e){}}
+try{new ResizeObserver(resize).observe(document.body)}catch(e){}
+$("months").innerHTML="<span></span>".repeat(12);
+$("dots").innerHTML="<span></span>".repeat(7);
+$("lEn").onclick=()=>switchLang("en");$("lHi").onclick=()=>switchLang("hi");
+function boot(d){
+ stickyBar();
+ if(!(d&&Array.isArray(d.a))){try{d=JSON.parse(localStorage.getItem("cyResolutionTest")||"null")}catch(e){d=null}}
+ if(d&&Array.isArray(d.a))S=Object.assign(S,d);
+ const pl=params.get("lang");if(pl==="hi"||pl==="en")S.lang=pl;
+ applyLang();paintCal(0);
+ if(RID){
+  (async()=>{
+   if(S.id!==RID||!S.u||S.a.length!==7){if(!(await resume(RID)))return}
+   setLangVars();applyLang();
+   if(ZP)await ziinaReturn();
+   finish(true);if(ZP||S.paid)setTimeout(()=>{try{(S.cPaid?$("consult"):$("full")).scrollIntoView({behavior:"smooth"})}catch(e){}},400);
+  })();
+  return;
+ }
+ if(S.step>Q.length&&S.u&&S.a.length===Q.length){finish(true);return}
+ if(S.step===Q.length&&S.a.length===Q.length){refresh();gate();return}
+ if(S.step>=0&&S.step<Q.length&&S.res&&(!FORM_FIRST||S.u)){refresh();ask(Math.min(S.step,S.a.length));return}
+ intro();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__cy={S:()=>S,score,pdfHTML,switchLang};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shooter mind check</title>
+<meta name="description" content="10 quick taps, built for your level. Find out your mind score as a shooter, and what's quietly costing you shots. By Carefully You.">
+<meta name="claude:search" content="A dark, warm-toned self-check for rifle, pistol and shotgun shooters by Carefully You, built in the same pattern as its Resolution Test. Shooters pick their experience level and tap through 10 level-specific questions on how they feel, sleep, body and diet, and routine, while each answer fires a shot onto a target. After entering their details they see a free mind score with insights; a locked full report with their mind type, pressure moments, every answer decoded and a 21-day plan unlocks after payment and is sent as a PDF. Ends with a gentle invitation to book a first consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Same design system as the Carefully You Resolution Test: warm near-black, taupe, beige accent, Libre Baskerville + DM Sans, pill buttons. */
+.cy{--taupe:#877b70;--beige:#36312c;--sand:#23201d;--paper:#0f0c09;--ink:#f9f8f7;--mute:#a79e95;--red:#d0644c;--tan:#e2cbbb;--card:#1a1816;
+ --display:"Libre Baskerville",Georgia,serif;--body:"DM Sans",Helvetica,Arial,sans-serif;--num:Oswald,"Helvetica Neue",sans-serif;
+ color-scheme:dark;background:radial-gradient(120% 60% at 50% 0,#2b2825,#0f0c09 70%) var(--paper);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;min-height:100vh}
+.cy *{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f0c09}
+.cy button{font:italic 400 15px var(--display);cursor:pointer;border-radius:999px;min-height:44px}
+.cy button:focus-visible,.cy a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cy header{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cy .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.cy .brand svg{width:44px;height:44px}
+.cy .brand span{font:500 14px var(--num);letter-spacing:.16em;white-space:nowrap}
+.cy .tag{white-space:nowrap;font:12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--tan);border:1px solid #514943;border-radius:99px;padding:5px 12px}
+@media(max-width:440px){.cy header{padding-top:18px}.cy .brand span{display:none}}
+.cy .hero{max-width:1180px;margin:auto;padding:8px max(4vw,16px) 6px}
+.cy .hero h1{margin:0;font:400 clamp(28px,4vw,42px)/1.2 var(--display);letter-spacing:-.03em}
+.cy .hero p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+
+.cy main{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:820px){.cy main{grid-template-columns:minmax(0,1fr);padding-top:12px}}
+.cy .frame{padding:3px;border-radius:22px;background:linear-gradient(160deg,#514943,#1a1816)}
+.cy .panel{background:var(--card);border-radius:19px;padding:22px;display:grid;gap:18px;justify-items:center;text-align:center}
+@media(max-width:820px){.cy .frame{position:sticky;top:6px;z-index:5;box-shadow:0 10px 24px #000c}.cy .panel{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;padding:14px 16px 12px;gap:10px 16px;align-items:center}.cy .panel .wide{grid-column:1/-1;width:100%}.cy .card{scroll-margin-top:250px}}
+
+/* Target */
+.cy .tgt{width:260px;aspect-ratio:1;display:block;background:#f4ece3;border-radius:16px;box-shadow:0 18px 40px #000a}
+@media(max-width:820px){.cy .tgt{width:118px;border-radius:12px}}
+.cy .aim #reticle{animation:wob 1.1s ease-in-out}
+@keyframes wob{0%{transform:translate(14px,-10px)}30%{transform:translate(-8px,6px)}60%{transform:translate(4px,-3px)}100%{transform:translate(0,0)}}
+.cy .rip{animation:rip .8s ease-out forwards}
+@keyframes rip{from{r:5;opacity:.9}to{r:28;opacity:0}}
+.cy .breath{fill:none;stroke:#877b70;stroke-width:2;opacity:0}
+.cy .aim .breath{animation:br 1.1s ease-in-out}
+@keyframes br{0%{r:40;opacity:0}40%{r:72;opacity:.8}100%{r:20;opacity:0}}
+.cy .cap{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.cy .cap b{display:block;color:var(--ink);font:400 clamp(18px,2.2vw,22px)/1.3 var(--display);margin-top:2px}
+.cy .series{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:100%;max-width:400px}
+.cy .series span{height:10px;border-radius:3px;background:var(--sand)}
+.cy .series span.on{background:var(--tan)}
+.cy .series span.now{background:var(--taupe)}
+
+/* Question card */
+.cy .card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.cy .card h2{margin:0;font:400 clamp(22px,2.6vw,29px)/1.3 var(--display);letter-spacing:-.02em}
+.cy .card p{margin:0;color:var(--mute);max-width:62ch}
+.cy .status{font-size:14px;color:var(--mute)}
+.cy .status b{color:var(--ink);font:500 16px var(--num)}
+.cy .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
+.cy .opts{display:grid;gap:10px}
+.cy .opts button{text-align:left;background:#0f0c09;color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;line-height:1.4;font:400 16px var(--body);transition:border-color .2s,background .2s,transform .15s}
+.cy .opts button small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+@media(hover:hover){.cy .opts button:hover:not(:disabled){border-color:var(--tan);background:#23201d}}
+.cy .opts button:active:not(:disabled){transform:scale(.985)}
+.cy .opts button.pick{border-color:var(--tan);background:#36312c}
+.cy .opts button:disabled{cursor:default}
+.cy .opts button:disabled:not(.pick){opacity:.45}
+.cy .go{background:var(--tan);color:#0f0c09;border:1px solid var(--tan);padding:11px 26px}
+@media(hover:hover){.cy .go:hover{background:var(--ink)}}
+.cy .ghost{background:none;color:var(--ink);border:1px solid rgba(255,255,255,.45);padding:11px 20px}
+.cy .link{background:none;border:0;color:var(--tan);padding:6px 2px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.cy .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cy .note{font-size:13px;color:var(--mute)}
+.cy .react{font:italic 15px var(--display);color:var(--tan);min-height:24px;margin:0}
+
+/* Form */
+.cy .who{display:grid;gap:14px}
+.cy .who label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .who input,.cy .who select{font:16px var(--body);color:var(--ink);background:#0f0c09;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .who input:focus,.cy .who select:focus{outline:2px solid var(--tan);outline-offset:1px;border-color:var(--tan)}
+.cy .who .tel{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
+.cy .who .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.cy .who .two{grid-template-columns:minmax(0,1fr)}}
+.cy .who .chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.5}
+.cy .who .chk input{min-height:0;width:20px;height:20px;padding:0;margin-top:1px;accent-color:#e2cbbb}
+.cy .err{margin:0;color:#e8957f;font-size:14px;min-height:20px}
+
+/* Results */
+.cy .res{max-width:1180px;margin:auto;padding:0 max(4vw,16px) 30px;display:none}
+.cy .res.show{display:block}
+.cy .box{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px}
+.cy .box h3{margin:0 0 8px;font:400 19px/1.35 var(--display);letter-spacing:-.01em}
+.cy .box p{margin:0;color:var(--mute)}
+.cy .bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.cy .bar i{display:block;height:10px;border-radius:5px;background:var(--sand);overflow:hidden}
+.cy .bar i b{display:block;height:100%;background:var(--tan);border-radius:5px;transition:width 1s ease}
+.cy .bar span:last-child{text-align:right;font:500 16px var(--num)}
+.cy .big{font:500 clamp(54px,8vw,72px)/1 var(--num);color:var(--ink)}
+.cy .cta{margin-top:16px;background:linear-gradient(160deg,#23201d,#514943);border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.cy .cta h3{margin:0;font:400 clamp(22px,2.6vw,28px)/1.25 var(--display);letter-spacing:-.02em}
+.cy .cta p{margin:6px 0 0;color:#e2dfdc;max-width:60ch}
+.cy .cta a{background:var(--tan);color:#0f0c09;text-decoration:none;font:italic 400 15px var(--display);padding:12px 24px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.cy .legal{max-width:1180px;margin:auto;padding:6px max(4vw,16px) 40px}
+.cy .legal div{border-top:1px solid var(--beige);padding-top:18px;font-size:13px;line-height:1.6;color:var(--mute);max-width:90ch}
+.cy .legal b{color:var(--ink);font-weight:600}
+</style>
+<style>
+/* Free result */
+.cy .days{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cy .days .big{font:500 clamp(64px,9vw,88px)/.95 var(--num)}
+.cy .days span:last-child{font:500 24px var(--num);color:var(--mute);padding-bottom:8px;letter-spacing:.04em}
+.cy .teaser{padding:12px 14px;border-radius:12px;background:var(--sand);font-size:15px;color:var(--ink)}
+.cy .teaser b{color:var(--tan)}
+.cy .free{margin-bottom:16px}
+.cy .free>.k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin:0 0 10px}
+.cy .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cy .fgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .fgrid .box p{margin:0 0 8px}
+.cy .tname{font:italic 400 clamp(24px,3vw,30px)/1.2 var(--display);color:var(--ink);margin:2px 0 8px}
+.cy .locked{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:#0f0c09;border:1px dashed rgba(226,203,187,.35);font-size:14px;color:var(--mute)}
+.cy .locked svg{width:18px;height:18px;flex:none}
+.cy .locked .blur{filter:blur(4px);color:var(--tan)}
+.cy .said{color:var(--ink);font-weight:600}
+.cy .mini{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.cy .mini .dt,.cy .dd .dt{background:#f4ece3;color:#2a1f1a;border-radius:10px;text-align:center;padding:5px 4px 7px;font:500 10px/1.2 var(--num);letter-spacing:.08em}
+.cy .mini .dt b,.cy .dd .dt b{display:block;font:500 28px/1 var(--num);letter-spacing:0}
+.cy .steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.cy .steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;color:var(--mute);transition:color .3s}
+.cy .steps li i{width:22px;height:22px;border-radius:50%;border:2px solid #514943;display:grid;place-items:center;font:600 12px var(--body);font-style:normal}
+.cy .steps li.on{color:var(--ink)}
+.cy .steps li.on i{border-color:var(--tan);border-top-color:transparent;animation:spin .8s linear infinite}
+.cy .steps li.done{color:var(--ink)}
+.cy .steps li.done i{background:var(--tan);border-color:var(--tan);color:#0f0c09;animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cy .meter{height:6px;border-radius:3px;background:var(--sand);overflow:hidden;margin-top:4px}
+.cy .meter b{display:block;height:100%;background:var(--tan);transition:width .5s}
+.cy .seen{margin-top:14px;display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .seen b{color:var(--ink)}
+.cy .peek .blur{filter:blur(4px)}
+.cy .peek{position:relative;max-height:310px;overflow:hidden;margin-top:18px;padding:16px 18px;border-radius:16px;background:#0f0c09;border:1px solid rgba(255,255,255,.08)}
+.cy .peek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#0f0c09 85%)}
+.cy .peek .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);display:block;margin-bottom:8px}
+.cy .peek .ans div{margin-bottom:12px}
+.cy .peekcta{position:relative;margin-top:-52px;z-index:2;display:flex;justify-content:center}
+.cy .peekcta button{background:#36312c;color:var(--ink);border:1px solid var(--tan);padding:9px 18px;font-size:14px;min-height:40px}
+.cy .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cy .chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--ink)}
+.cy .per{font-size:14px;color:var(--tan);margin-top:-4px}
+.cy .gainline{font-size:15px;color:var(--mute)}
+.cy .gainline a{color:var(--tan);text-underline-offset:3px}
+.cy .stick{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:20;width:min(560px,calc(100% - 24px));display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-radius:999px;background:#23201d;border:1px solid rgba(226,203,187,.45);box-shadow:0 12px 30px #000c;transition:transform .35s ease}
+.cy .stick.up{transform:translate(-50%,0)}
+.cy .stick span{font-size:14px;color:var(--ink);line-height:1.3}
+.cy .stick span small{display:block;color:var(--mute);font-size:12px}
+.cy .stick .go{padding:9px 18px;white-space:nowrap}
+.cy .lockbox{position:relative;background:var(--card);border:1px solid rgba(226,203,187,.35);border-radius:22px;padding:clamp(20px,3vw,32px);overflow:hidden}
+.cy .lockbox::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 0,rgba(181,65,47,.18),transparent 70%);pointer-events:none}
+.cy .lockgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);position:relative}
+@media(max-width:820px){.cy .lockgrid{grid-template-columns:minmax(0,1fr)}}
+.cy .lockbox h3{margin:0;font:400 clamp(22px,2.6vw,30px)/1.25 var(--display);letter-spacing:-.02em}
+.cy .lockbox h3+p{margin:8px 0 0;color:var(--mute)}
+.cy .ls{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.cy .ls li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#0f0c09;border:1px solid rgba(255,255,255,.08)}
+.cy .ls svg{width:22px;height:22px;justify-self:center}
+.cy .ls b{display:block;font-weight:600;font-size:15px}
+.cy .ls span{display:block;font-size:14px;color:var(--mute)}
+.cy .pay{background:#0f0c09;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;gap:12px;align-self:start}
+.cy .price{font:500 46px/1 var(--num)}
+.cy .price small{font:14px var(--body);color:var(--mute);margin-left:6px}
+.cy .pay .go{width:100%;font-size:17px;min-height:52px}
+.cy .pay label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cy .pay input{font:16px var(--body);color:var(--ink);background:#1a1816;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .pay input:focus{outline:2px solid var(--tan);border-color:var(--tan)}
+.cy .ticks{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.cy .ticks li::before{content:"✓  ";color:var(--tan)}
+/* Full report */
+.cy .rep-wrap{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3.4vw,40px)}
+.cy .rpt{display:grid;gap:30px;max-width:900px}
+.cy .rpt h2{margin:0;font:400 clamp(26px,3.2vw,36px)/1.2 var(--display);letter-spacing:-.02em}
+.cy .rpt h3{margin:0 0 10px;font:400 21px/1.3 var(--display);color:var(--ink)}
+.cy .rpt p{margin:0 0 8px;color:var(--mute)}
+.cy .rpt .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin-bottom:6px;display:block}
+.cy .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cy .stats{grid-template-columns:minmax(0,1fr)}}
+.cy .stat{background:var(--sand);border-radius:14px;padding:14px 16px}
+.cy .stat b{display:block;font:500 34px/1.1 var(--num);color:var(--ink)}
+.cy .stat span{font-size:14px;color:var(--mute)}
+.cy .type{background:linear-gradient(160deg,#36312c,#1a1816);border-radius:18px;padding:22px}
+.cy .type .nm{font:italic 400 clamp(24px,3vw,32px)/1.2 var(--display);color:var(--ink);margin:0 0 8px}
+.cy .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:560px){.cy .two{grid-template-columns:minmax(0,1fr)}}
+.cy .type .two div{background:#0f0c09;border-radius:12px;padding:12px 14px;font-size:15px}
+.cy .type .two b{display:block;color:var(--tan);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.cy .dd{display:grid;gap:10px}
+.cy .dd div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--sand);border-radius:14px;padding:12px 14px}
+.cy .dd .red .dt{background:#b5412f;color:#f4ece3}
+.cy .dd p{margin:0;font-size:15px}
+.cy .dd strong{color:var(--ink);font-weight:600}
+.cy .ans{display:grid;gap:10px}
+.cy .ans div{border-left:3px solid var(--taupe);padding:4px 0 4px 16px}
+.cy .ans div.bad{border-color:var(--red)}
+.cy .ans div.ok{border-color:#8fae8b}
+.cy .ans q{display:block;color:var(--ink);font-weight:600;quotes:none}
+.cy .ans small{display:block;color:var(--mute);font-size:13px}
+.cy .ans p{margin:4px 0 0;font-size:15px}
+.cy .ans em{display:block;font-style:normal;color:var(--tan);font-size:14px;margin-top:4px}
+.cy .tips{margin:0;padding-left:20px;color:var(--mute)}
+.cy .tips li{margin:4px 0}
+.cy .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.cy .wk{grid-template-columns:minmax(0,1fr)}}
+.cy .wk div{background:var(--sand);border-radius:14px;padding:16px}
+.cy .wk h4{margin:0 0 2px;font:500 15px var(--num);letter-spacing:.12em;color:var(--tan)}
+.cy .wk h5{margin:0 0 10px;font:400 18px/1.3 var(--display);color:var(--ink)}
+.cy .wk p{font-size:14px;margin:0 0 8px}
+.cy .wk b{color:var(--ink);font-weight:600}
+.cy .ext{background:linear-gradient(160deg,#514943,#23201d);border-radius:18px;padding:22px}
+.cy .ext b{color:var(--ink)}
+.cy .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.cy .tools a{color:var(--ink);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:10px 18px;text-decoration:none;font:italic 15px var(--display);min-height:44px;display:inline-flex;align-items:center}
+.cy .tools a.go{background:var(--tan);color:#0f0c09;border-color:var(--tan)}
+.cy .demo{font-size:13px;color:#e8957f}
+.cy .cta .cta-a{display:grid;gap:8px;justify-items:start;max-width:340px}
+.cy .cmail{display:grid;gap:6px;font-size:14px;color:#e2dfdc;width:100%}
+.cy .cmail input{font:16px var(--body);color:var(--ink);background:#1a1816;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.cy .cta .go{font-size:16px;min-height:50px;padding:12px 24px}
+.cy .cta .err{color:#ffb4a0}
+.cy .clink{color:#e2dfdc;font-size:14px;text-underline-offset:3px}
+.cy .calbox{flex-basis:100%;background:#f9f8f7;border-radius:16px;overflow:hidden;min-height:120px}
+.cy .calph{padding:40px 20px;text-align:center;color:#2a1f1a;font-size:15px}
+@media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0}}
+</style>
+</head>
+<body>
+<div class="cy" id="cy" lang="en">
+
+<header>
+  <a class="brand" href="https://www.carefullyou.com" aria-label="Carefully You">
+    <svg viewBox="60 70 380 360" aria-hidden="true"><path d="M248 96 A148 148 0 1 0 262 389" fill="none" stroke="#f9f8f7" stroke-width="22"/><circle cx="277" cy="105" r="17" fill="#f9f8f7"/><circle cx="318" cy="124" r="21" fill="#f9f8f7"/><circle cx="360" cy="161" r="28" fill="#f9f8f7"/><circle cx="372" cy="245" r="44" fill="#f9f8f7"/><circle cx="314" cy="342" r="59" fill="#f9f8f7"/></svg>
+    <span>CAREFULLY YOU</span>
+  </a>
+  <span class="tag" id="tag">Mind gym for shooters</span>
+</header>
+<section class="hero">
+  <h1 id="hello">Where does your mind <em>drop points?</em></h1>
+  <p id="heroP">10 quick taps, built for your level. Find out your mind score, and what's quietly costing you shots.</p>
+</section>
+
+<main>
+<div class="frame">
+<section class="panel" aria-label="Your target">
+  <svg class="tgt" id="tgt" viewBox="-110 -110 220 220" role="img" aria-label="Target with your shots">
+    <g id="rings"></g>
+    <circle class="breath" r="40"></circle>
+    <g id="holes"></g>
+    <g id="reticle" stroke="#877b70" stroke-width="1.6" fill="none"><circle r="24"/><path d="M-36 0h24M12 0h24M0-36v24M0 12v24"/></g>
+  </svg>
+  <p class="cap" aria-live="polite"><span id="capLead">Shots fired</span><b id="capDate">Let's find out</b></p>
+  <div class="series wide" id="series" aria-hidden="true"></div>
+</section>
+</div>
+<section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<section class="res" id="res" aria-label="Your full report">
+  <div id="free" class="free"></div>
+  <div id="lock"></div>
+  <div id="full" hidden></div>
+  <div class="stick" id="stick" aria-hidden="true"><span id="stickT"></span><button class="go" id="stickB" tabindex="-1"></button></div>
+  <div class="cta" id="consult"></div>
+</section>
+
+<section class="legal" aria-label="Disclaimer"><div>
+<p><b>Disclaimer.</b> The Shooter Mind Check is a self-reflection tool for general wellness and sports-performance awareness only. It is not a medical, psychological, psychiatric, nutritional or clinical assessment, and it does not diagnose, treat, cure or prevent any condition. It is not a substitute for advice from a doctor, psychologist, physiotherapist, nutritionist or other qualified professional.</p>
+<p>Your score and report are based only on your own answers. They are indicative and not a measure of ability, and they do not predict or guarantee any change in your shooting performance or results. For pain, injury, ongoing sleep problems or diet plans, please see a doctor, physiotherapist or qualified nutritionist.</p>
+<p>Breathing and meditation practices named here should be learned with guidance and practised within your comfort. Stop if you feel dizzy, breathless or unwell. If you have a medical condition (for example a heart, blood pressure or respiratory condition), are pregnant, or are unsure, speak to your doctor before starting. Shooters under 18 should take part with a parent, guardian or coach.</p>
+<p>The full report is a one-time digital purchase, delivered instantly on this page and by email. The consultation fee is for one 30-minute 1:1 call. Payments are processed securely by Razorpay; Carefully You never sees your card or UPI details. For any problem with a payment, message @carefully_u.</p>
+<p>The details you enter and your results are stored securely by Carefully You, used only to share your results and contact you about our programs, and never sold. You can ask us to delete them at any time by messaging @carefully_u. If you are going through a difficult time, please reach out to a qualified professional or someone you trust.</p>
+<p>&copy; Carefully You. All rights reserved.</p>
+</div></section>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+// ===================== ALL TEXT =====================
+// Each level has its own 10 questions. Answers run from the habit that works (rank 0) to the costly one (rank 3).
+// The page shuffles them; points are never shown.
+// q = question, o = options, d = [drain, why, practice], m = what each answer says, t = [mind type, description, strength, blind spot], p = 21-day plan block
+const TX={en:{
+ AREAS:["How you feel","Sleep","Body and diet","Routine and lifestyle"],
+ REACT:["A habit that's working for you.","Very common. A small leak.","This is where points start slipping.","This one costs you the most."],
+ LABEL:["Match-ready mind","Good base, slow leak","Shooting on willpower","Tired mind, shaky hold","Running on empty"],
+ BLURB:["Your mind supports your shooting, and it shows. Protect this.","Your mind mostly helps, but a few habits quietly cost you points.","You're getting through sessions on willpower, not calm. Willpower runs out in matches.","Your mind isn't getting the rest and training it needs, and the hold is the first to show it.","Your mind is running on empty. The good news: this is where small changes win back points fastest."],
+ MOMENTS:[["ON THE LINE","The last seconds before the shot, and the shot after a bad one."],["MATCH EVE","The night before a match, and nights away from home."],["LAST SERIES","Late in the match, when energy and the hold start to fade."],["BEFORE THE RELAY","The hour before you shoot, when your routine decides how you arrive."]],
+ RES:[
+  {k:"beginner",t:"Less than 1 year",s:"Beginner",w:"At your stage, the mind's job is to stay calm while the basics become automatic. Shooters who learn to breathe and focus early carry it through their whole career.",
+   tips:["Take one correction at a time. Note the rest for later.","Use the same short routine before every series, from day one.","Judge yourself against last month, never against the next lane."]},
+  {k:"intermediate",t:"1 to 4 years",s:"Intermediate",w:"Your technique is in place. What separates you from the next level is how your mind holds up in matches, selections and under pressure.",
+   tips:["Make one training session a week feel like a match.","Build one pre-match routine and use it everywhere.","Train your mind daily, even 10 minutes, the way you train your hold."]},
+  {k:"advanced",t:"More than 4 years",s:"Advanced",w:"At your level, technique differences are tiny. Finals, recovery and staying in love with the sport decide results.",
+   tips:["Rehearse finals pressure in training and in visualisation.","Plan recovery as seriously as training.","Protect a life outside shooting. It protects your shooting."]}
+ ],
+ LQ:{
+ beginner:[
+  {c:0,q:"At the range, you mostly feel…",o:["Calm and curious, enjoying learning","Excited, but a bit unsure of myself","Nervous that I'm doing it wrong","Overwhelmed by everything I need to remember"],
+   d:["Feeling overwhelmed on the range","With so much new to learn, the mind gets crowded and the shot suffers.","Abdominal breathing with Buddha breath meditation, 10 minutes before you start"],
+   m:["You enjoy learning without drowning in it. That calm makes every lesson stick faster.","A little unsure is normal at your stage. Confidence grows with each session, as long as nerves don't take over.","Worrying about doing it wrong pulls your attention off the shot and onto yourself.","Your head is so full of instructions that there's no space left for the shot itself."],
+   t:["The Overloaded Learner","You want to get everything right, so your head fills up with rules, corrections and worries. The shot gets lost in the noise.","You care about doing it properly.","You try to think through every shot."],
+   p:{f:"Clear the head",am:"5 minutes of abdominal breathing before training.",pm:"10 minutes of Buddha breath meditation: just watch the natural breath.",r:"One correction per session. Write the rest down for later."}},
+  {c:0,q:"When shooters around you score higher, you…",o:["Focus on my own progress","Notice, but it doesn't stay with me","Compare and feel behind","Feel I'm not made for this sport"],
+   d:["Comparing yourself with others","Every glance at someone else's score takes your attention off your own shot.","Buddha breath meditation to bring attention back to your own process"],
+   m:["You measure yourself against yesterday, not the shooter next to you. That's how steady progress happens.","You notice others, but you come back to yourself. A healthy balance.","Comparing makes you feel behind, and that feeling follows you into your next shot.","Other people's scores have started to decide how you feel about yourself as a shooter."],
+   t:["The Side-Glancer","Your eyes keep drifting to other lanes and other scores. Every glance costs you a little focus and a little confidence.","You're motivated by good shooters around you.","You judge your progress by their scores, not your own."],
+   p:{f:"Own lane, own shot",am:"5 minutes of Buddha breath meditation.",pm:"Write down one thing you did better than last week.",r:"No checking other scores until your session ends."}},
+  {c:0,q:"After a bad shot, you usually…",o:["Breathe and start the next shot fresh","Feel annoyed for a moment, then move on","Keep thinking about what went wrong","Get frustrated and want to stop"],
+   d:["Holding on to bad shots","The bad shot is gone. Carrying it costs you the next few as well.","A release breath (one long abdominal exhale) after every shot you don't like"],
+   m:["You let a bad shot go and start fresh. That's a skill many experienced shooters still lack.","A moment of annoyance, then you move on. Good. Keep that moment short.","The bad shot stays in your head and quietly shapes the next few.","Frustration takes over, and the session turns into a fight with yourself."],
+   t:["The Shot Carrier","One bad shot stays with you for the next five. You care about every point, so you can't let the bad ones go.","You hold high standards.","You carry bad shots instead of releasing them."],
+   p:{f:"Let the shot go",am:"5 minutes of abdominal breathing with long, slow exhales.",pm:"10 minutes of Buddha breath meditation: notice a thought, let it pass.",r:"After any shot you don't like: gun down, one long exhale, start fresh."}},
+  {c:0,q:"Before your first matches or trials, you feel…",o:["Excited and okay with whatever happens","Nervous, but it settles once I start","Very nervous for days before","So nervous I think about skipping it"],
+   d:["Early match nerves","Nerves are normal, but when they start days early they drain you before you reach the line.","Root chakra meditation with Ujjayi breathing for a grounded start"],
+   m:["You look forward to matches and accept whatever happens. That's the best mindset to learn from them.","Nerves that settle once you start are completely normal.","When nerves start days early, you arrive at the match already tired.","Nerves strong enough to make you want to skip matches are a sign to build calm before the next one."],
+   t:["The Early Worrier","Matches live in your head for days before they arrive. By the time you reach the line, you've already used up energy worrying.","You take every match seriously.","You start the match days before it begins."],
+   p:{f:"Calm before the match",am:"5 minutes of root chakra meditation: feel your feet on the ground.",pm:"10 minutes of slow, even Ujjayi breathing.",r:"In match week, picture the match only during practice, not in bed."}},
+  {c:1,q:"On most nights, you sleep…",o:["7 to 9 hours, at a regular time","Around 6 to 7 hours","Less than 6 hours, often late","It changes a lot from night to night"],
+   d:["Too little or irregular sleep","A tired brain holds focus for less time and reacts more to pressure.","Yog Nidra with Bhramari breathing at bedtime"],
+   m:["Regular, full sleep. Your brain gets the rest it needs to learn.","A bit short. Most young shooters need more than this to focus well.","Short, late sleep leaves your focus thin, especially in long sessions.","Your sleep keeps changing, so your body never knows when to rest."],
+   t:["The Night Owl","Late, short or irregular nights leave you training on a tired brain. Learning a new sport takes rest as much as practice.","You put in effort on and off the range.","You borrow from your sleep to fit everything in."],
+   p:{f:"Fix the sleep window",am:"Same wake-up time every day, then 3 minutes of abdominal breathing.",pm:"10 minutes of Yog Nidra in bed.",r:"Lights out at the same time every night this week."}},
+  {c:1,q:"In the last hour before bed, you're usually…",o:["Winding down, phone away","On the phone a little","Scrolling or gaming until I sleep","Studying, gaming or scrolling late and still wired"],
+   d:["Screens right before bed","Late screens keep the mind switched on and push sleep later.","Phone away 30 minutes before bed, then Bhramari breathing"],
+   m:["You switch off before sleep. That protects both your sleep and your focus.","A little phone time is fine if it stays little.","Scrolling until sleep keeps your mind lit up long after the lights go out.","Late screens are pushing your sleep later and making it lighter."],
+   t:["The Late Scroller","Your evenings end on a screen, so your mind is still switched on when you need it off. Your eyes and focus pay for it on the range.","You know how to unwind.","You unwind with the thing that keeps you awake."],
+   p:{f:"Screens off, mind off",am:"2 minutes of Tratak on a point to rest and steady the eyes.",pm:"Phone away 30 minutes before bed, then 5 rounds of Bhramari.",r:"Charge your phone outside your bedroom."}},
+  {c:2,q:"After a training session, your body feels…",o:["Fine, maybe a little tired","Some stiffness in shoulders or back","Sore or achy most times","Pain that stays for days"],
+   d:["Aches after training","Tension and pain pull at your position. Pain that lasts should be checked by a physio or doctor.","Root chakra meditation with Ujjayi breathing to release held tension"],
+   m:["Your body handles training well. Keep it that way.","Some stiffness is common at first. Stretch and breathe it out.","Regular soreness means your body is holding extra tension in your position.","Pain that lasts needs a physio or doctor. Don't train through it."],
+   t:["The Tense Holder","You hold the position with more effort than it needs, so tension builds up and stays in your body after training.","You work hard at your position.","You hold your body tighter than the shot needs."],
+   p:{f:"Release the tension",am:"5 minutes of Ujjayi breathing while you stretch.",pm:"8 minutes of root chakra meditation lying down.",r:"Before each series, drop your shoulders and take one slow exhale."}},
+  {c:2,q:"On training days, your meals and water are…",o:["Regular meals, and a water bottle with me","Mostly regular, sometimes I forget water","Often skipped or rushed, little water","Mostly snacks, tea or soft drinks"],
+   d:["Irregular food and water","Skipped meals and too little water leave you shaky and low on focus. A sports nutritionist can help with a plan.","A simple water-and-meal rhythm built into your training days"],
+   m:["Regular meals and water keep your energy and focus steady.","Mostly good. Just keep water with you every session.","Skipped meals and little water show up as shakiness and short focus.","Snacks and soft drinks give quick energy that drops just when you need it."],
+   t:["The Empty-Tank Rookie","You often train on an empty tank. Low energy and too little water make the hold harder than it needs to be.","You squeeze shooting into a busy day.","You skip the fuel your focus runs on."],
+   p:{f:"Fuel the focus",am:"A proper breakfast and a glass of water before anything else.",pm:"5 minutes of abdominal breathing after training.",r:"Water bottle in your kit bag, finished by the end of every session."}},
+  {c:3,q:"Your practice schedule is…",o:["The same days and times every week","Mostly regular","Different every week","Very irregular"],
+   d:["No regular practice rhythm","Irregular practice makes it hard for skills, and calm, to become automatic.","Buddha breath meditation at the same time each day as an anchor"],
+   m:["A steady schedule lets skills, and calm, become automatic.","Mostly regular. Good enough to build on.","Changing every week makes it hard for anything to become a habit.","Very irregular practice means you keep starting over."],
+   t:["The Stop-Start Shooter","Your practice comes and goes, so your progress does too. The basics never get the repetition they need to feel automatic.","You make time when you can.","Your rhythm depends on the week, not a plan."],
+   p:{f:"Build a rhythm",am:"10 minutes of Buddha breath meditation at the same time every day.",pm:"Write down your practice days for next week.",r:"Never miss two planned sessions in a row."}},
+  {c:3,q:"Balancing shooting with studies, work or family feels…",o:["Easy, I plan my week","Mostly okay, with some busy weeks","Stressful a lot of the time","Like shooting is one more pressure"],
+   d:["Juggling shooting with everything else","When the week feels like a juggle, that stress comes onto the range with you.","A short evening Yog Nidra to switch off from the day"],
+   m:["You plan your week well, so shooting feels like a joy, not a burden.","Busy weeks happen, and you handle them.","The juggle stresses you out, and that stress comes onto the range with you.","Shooting has started to feel like one more pressure, not a place to breathe."],
+   t:["The Juggler","Studies, work, family and shooting all pull at you. You arrive at the range with the whole day still in your head.","You're committed to a lot of things.","You bring all of them onto the range."],
+   p:{f:"Leave the day at the gate",am:"5 minutes of Buddha breath meditation before the day starts.",pm:"10 minutes of Yog Nidra to switch off from the day.",r:"At the range entrance: one long exhale and \"I'm here now.\""}}
+ ],
+ intermediate:[
+  {c:0,q:"Compared to training, your match scores are…",o:["About the same","A little lower","Clearly lower, and I don't know why","Much lower. I'm a different shooter in matches"],
+   d:["The training-to-match gap","Your technique is there in training. Under pressure, the mind changes how you shoot.","Root chakra meditation with Ujjayi breathing before every match"],
+   m:["Your match scores match your training. Your mind holds under pressure.","A small drop is normal. A trained routine can close it.","A clear gap means pressure changes how you shoot, not your technique.","You become a different shooter in matches. This is where your mind costs you the most."],
+   t:["The Training Champion","You shoot your best when nothing is at stake. In matches, pressure changes your rhythm, and the scores don't show what you can really do.","Your technique is solid.","Pressure changes how you shoot."],
+   p:{f:"Bring training into matches",am:"8 minutes of root chakra meditation with Ujjayi breathing.",pm:"10 minutes of breath-led visualisation: shoot a calm match in your mind.",r:"Run one training session a week as a full mock match."}},
+  {c:0,q:"In the last 3 to 4 seconds before the shot breaks, your head is…",o:["Quiet: only the sight picture and my one cue","Mostly on the shot, but a quick thought sneaks in","Running a checklist, talking myself through it","On the score, the result, or what happens if I miss"],
+   d:["A busy mind at the moment of the shot","The final seconds should be the quietest. Self-talk or thoughts of the result pull the shot.","Tratak on a point, then a candle, with third eye breathing"],
+   m:["A quiet head at the moment of the shot. That's what top shooters train for years to reach.","A small thought sneaking in is common, and it still pulls a few shots.","Talking yourself through the shot keeps your mind busy exactly when it should be quiet.","Thinking about the result at the moment of the shot is the fastest way to lose points."],
+   t:["The Shot Talker","Your mind keeps talking right up to the moment the shot breaks. Instructions and outcomes crowd out the one thing that matters: the sight picture.","You know your technique in detail.","You can't stop coaching yourself mid-shot."],
+   p:{f:"Quiet the last seconds",am:"5 minutes of Tratak on a point.",pm:"5 minutes of Tratak with a candle, then 5 minutes of third eye breathing.",r:"Pick one cue word for the shot and use only that."}},
+  {c:0,q:"During a match, the score monitor…",o:["Doesn't change my next shot, good or bad","I look after every shot, but stay mostly calm","I keep adding up my total and what I need","A good or bad number changes how I shoot the next one"],
+   d:["Shooting the score instead of the shot","When the number decides your next shot, your mind is in the result, not the process.","Tratak and Buddha breath to keep attention on one point at a time"],
+   m:["The number doesn't move you. You shoot the next shot, not the last one.","Looking is fine as long as you stay calm. Watch that it stays that way.","Adding up the total puts your mind in the result, not the process.","The monitor is deciding how you shoot. That's a big leak in matches."],
+   t:["The Score Watcher","Your eyes keep going to the monitor and your mind to the total. You end up shooting the score instead of the shot.","You always know where you stand.","You can't stop calculating where you'll finish."],
+   p:{f:"Shoot the shot, not the score",am:"5 minutes of Buddha breath meditation.",pm:"8 minutes of Tratak, then 2 minutes with eyes closed, holding the point.",r:"One series per session with no looking at the monitor."}},
+  {c:0,q:"With selections, rankings and expectations from family or coach, you feel…",o:["Motivated, not pressured","Some pressure, but manageable","Heavy pressure most of the time","Scared of letting people down"],
+   d:["Carrying other people's expectations","When you shoot for others' hopes, the shot carries extra weight it doesn't need.","Buddha breath meditation with abdominal breathing to come back to your own process"],
+   m:["Expectations motivate you without weighing you down.","Some pressure is normal at your level. Keep it manageable.","Heavy pressure means you're shooting for others, and it shows in your hold.","Fear of letting people down is loading every shot with extra weight."],
+   t:["The People-Pleaser","You carry your family's, your coach's and the selectors' hopes onto the line. Every shot feels like it's for someone else.","You don't want to let anyone down.","You shoot for others, not for yourself."],
+   p:{f:"Shoot for yourself",am:"5 minutes of abdominal breathing, then name one reason you love shooting.",pm:"10 minutes of Buddha breath meditation.",r:"Before each match, write a process goal for yourself, not a score."}},
+  {c:1,q:"The night before a big match, you…",o:["Sleep at my usual time and wake up fresh","Sleep, but late, or wake early already thinking about it","Lie awake replaying the match shot by shot","Barely sleep, or end up on my phone till late"],
+   d:["Restless match-eve nights","A wired night means a heavier body and a busier head on the line.","Yog Nidra with Bhramari breathing on match eves"],
+   m:["You sleep well before matches. That's a real advantage on match day.","Light sleep or early waking is common. A wind-down routine helps.","Replaying the match in bed means you play it twice, and the first time costs you sleep.","Barely sleeping before matches means you start them already tired."],
+   t:["The Match-Eve Replayer","The match starts in your head the night before. You lie awake rehearsing, and arrive on the line already tired.","You prepare thoroughly.","You prepare when you should be sleeping."],
+   p:{f:"Sleep before the match",am:"Morning daylight and 5 minutes of slow nose breathing.",pm:"7 rounds of Bhramari, then 15 minutes of Yog Nidra.",r:"No match thinking in bed. Write it down, then close the notebook."}},
+  {c:1,q:"When you travel for competitions, your sleep…",o:["Stays mostly normal","Is lighter, but I manage","Is poor for most of the trip","Almost disappears away from home"],
+   d:["Poor sleep while travelling","Competitions are often away from home. If sleep breaks there, it breaks on match day.","A travel bedtime routine: phone away, Bhramari, then Yog Nidra"],
+   m:["Your sleep travels well. That's rare and valuable.","Lighter sleep away from home is normal. A routine keeps it manageable.","Poor sleep on trips means you shoot tired when it matters most.","Your sleep breaks down away from home, and so does match day."],
+   t:["The Restless Traveller","Away from home, your sleep falls apart, and you shoot your biggest matches on your worst rest.","You travel and compete a lot.","Your rest doesn't travel with you."],
+   p:{f:"Take your sleep with you",am:"5 minutes of daylight and abdominal breathing on arrival.",pm:"Your home bedtime routine: Bhramari, then Yog Nidra.",r:"Same wind-down every night, home or away."}},
+  {c:2,q:"During long sessions, your hold…",o:["Stays steady to the end","Gets a little shaky late on","Shakes or tires in the second half","Tires early, I struggle to finish"],
+   d:["Fatigue in the hold","When the body tires, the mind starts fighting the hold instead of trusting it.","Ujjayi breathing and root chakra meditation for a grounded, steady position"],
+   m:["Your hold stays steady to the end. Your body supports your mind.","A little shake late on is normal. Breath work helps you finish strong.","A tiring hold makes the mind fight the shot in the second half.","Early fatigue means you finish matches on a body that's already given up."],
+   t:["The Late Fader","You start steady, but your hold tires as the match goes on, and your mind starts fighting the shot instead of trusting it.","You start matches strong.","Your body runs out before the match does."],
+   p:{f:"Hold steady to the end",am:"5 minutes of Ujjayi breathing in your shooting position.",pm:"8 minutes of root chakra meditation.",r:"Breathe out fully between every shot, and add endurance work your coach approves."}},
+  {c:2,q:"Tea, coffee or energy drinks before shooting…",o:["I avoid them before shooting","One cup, and it doesn't affect me","A few, and sometimes I feel jittery","Several, and my hands get shaky"],
+   d:["Caffeine before shooting","Caffeine can add jitters and raise your heart rate, and the hold feels it.","Three minutes of abdominal breathing in place of the pre-shooting cup"],
+   m:["You keep caffeine away from the line. Your hold thanks you.","One cup without effect is fine. Just know your limit.","Jitters from caffeine show up in your hold.","Shaky hands from caffeine are costing you points you've already trained for."],
+   t:["The Jittery Starter","You reach for caffeine to feel sharp, but it adds a buzz to your hold that no amount of training can fix.","You want to feel switched on.","Your switch-on comes from a cup, not your breath."],
+   p:{f:"Breath, not caffeine",am:"3 minutes of gentle Bhastrika well before shooting, then normal breathing.",pm:"5 minutes of abdominal breathing.",r:"No caffeine in the 2 hours before shooting."}},
+  {c:3,q:"In the hour before your relay, you…",o:["Follow the same warm-up and breathing routine every match","Have a rough routine that changes with my nerves","Chat, scroll or watch others to keep my mind off it","Keep thinking about my target score or selection"],
+   d:["No fixed pre-match routine","Without a set routine, nerves decide how you arrive on the line.","Buddha breath meditation with abdominal breathing as your pre-match routine"],
+   m:["A fixed routine before every match. That's how you arrive as the same shooter every time.","A rough routine is a start. Making it fixed makes it work under pressure.","Distracting yourself works until the line. Then the nerves arrive all at once.","Thinking about scores before the relay puts you on the line already in the result."],
+   t:["The Unanchored Competitor","You walk onto the line in whatever state the last hour left you. Without a set routine, nerves decide how you start.","You compete regularly.","You leave your arrival on the line to chance."],
+   p:{f:"Build your routine",am:"10 minutes of Buddha breath meditation with abdominal breathing.",pm:"Practise your 2-minute range routine at home.",r:"Use the same routine before every training session, not just matches."}},
+  {c:3,q:"Outside the range, you train your mind (breathing, meditation or similar)…",o:["Daily","Sometimes","Rarely","Never"],
+   d:["No regular mind training","You train your hold for hours a week. The mind that runs it gets no practice at all.","10 minutes of Buddha breath meditation a day"],
+   m:["You train your mind daily. That's the edge most shooters don't have.","Sometimes is a start. Daily makes it reliable.","Rarely training the mind leaves it untrained for the moments that matter most.","You train the hold for hours and the mind that runs it never. That's the gap."],
+   t:["The Hold-Only Trainer","You put hours into technique and none into the mind that runs it. Under pressure, the untrained part is the one that slips.","You work hard on your technique.","You leave your mind untrained."],
+   p:{f:"Train the mind daily",am:"10 minutes of Buddha breath meditation, same time every day.",pm:"5 minutes of Tratak.",r:"Never miss two days in a row."}}
+ ],
+ advanced:[
+  {c:0,q:"In finals or shoot-offs, you…",o:["Feel the pressure and still shoot my process","Feel tense but mostly hold it together","Shoot faster or slower than usual","Often lose shots I'd never lose in qualification"],
+   d:["Finals pressure","Finals change the rhythm and the stakes. The shooters who win there have trained the mind for it.","Root chakra meditation with Ujjayi breathing, and breath-led visualisation of finals"],
+   m:["You feel the pressure and shoot your process anyway. That's what wins finals.","Tense but holding is good. A trained routine turns it into calm.","Changing your rhythm in finals means the pressure is shooting for you.","Losing shots you'd never lose in qualification shows how much finals pressure costs you."],
+   t:["The Finals Fighter","You earn your place in finals, then the format changes your rhythm. The shots you'd never miss in qualification start slipping.","You perform well enough to reach finals.","Finals pressure changes how you shoot."],
+   p:{f:"Own the final",am:"8 minutes of root chakra meditation with Ujjayi breathing.",pm:"10 minutes of breath-led visualisation of a final, shot by shot.",r:"Train in finals format at least once a week."}},
+  {c:0,q:"When the hold looks good, the shot…",o:["Breaks in my rhythm. I trust it","Usually goes, but sometimes I wait too long","Often waits while I chase the perfect picture","Rarely goes first time. I put down and restart a lot"],
+   d:["Over-holding and hesitation","Waiting for the perfect picture is a trust problem more than a technique one.","Tratak with Bhastrika, then third eye breathing, for calm, decisive attention"],
+   m:["You trust the hold and let the shot go. That trust is your edge.","Waiting a little too long sometimes is common. It's about trust, not technique.","Chasing the perfect picture tires the arm and costs good shots.","Restarting again and again means the mind is holding the shot back."],
+   t:["The Perfectionist","You've trained so long that only the perfect picture feels good enough. Waiting for it costs you the good shots in between.","Your standards are high.","You wait for perfect instead of trusting good."],
+   p:{f:"Trust the release",am:"3 minutes of Bhastrika, then 5 minutes of Tratak.",pm:"5 minutes of third eye breathing, then 5 minutes of Buddha breath.",r:"In training, release on the first good picture, every time."}},
+  {c:0,q:"After a match that didn't go as expected, you…",o:["Review it, take one lesson and let it go the same day","Feel upset for the evening, then I'm fine","Replay it for days","Start doubting whether I'm good enough"],
+   d:["Replaying bad matches","Replaying eats into sleep, training and the next match.","Yog Nidra to switch off after hard days, with Bhramari to quiet the replay"],
+   m:["One lesson, then you let go. That's how you protect your next match.","Upset for an evening is human. Then you move on.","Replaying for days drains the energy you need for training.","Doubting yourself after a bad match is a heavy load. Talk it through with your coach or a professional."],
+   t:["The Replayer","Bad matches don't end when you leave the range. You keep shooting them in your head for days, and that costs you the next one.","You care deeply about your results.","You can't put a bad match down."],
+   p:{f:"Put the match down",am:"5 minutes of Buddha breath meditation.",pm:"5 rounds of Bhramari, then 15 minutes of Yog Nidra.",r:"After any match: write one lesson, then close the book on it."}},
+  {c:0,q:"How do you feel about shooting these days?",o:["I still love it and feel motivated","Mostly motivated, with some tired phases","It often feels like a duty","Drained. I'm running on empty"],
+   d:["Signs of burnout","Years of pressure can drain the joy. If this feeling lasts, talk to your coach or a professional.","Yog Nidra for deep rest, and a conversation about balance in your consultation"],
+   m:["You still love the sport. Protect that; it's your fuel.","Tired phases are normal over a long career.","When shooting feels like a duty, the joy that fuelled you is running low.","Feeling drained is a signal to take seriously. Talk to your coach or a professional."],
+   t:["The Tired Veteran","Years of training and pressure have worn down the joy that got you here. You keep showing up, but the tank is running low.","You're committed for the long run.","You keep going when you need to refuel."],
+   p:{f:"Refuel",am:"5 minutes of abdominal breathing outdoors.",pm:"15 minutes of Yog Nidra.",r:"One completely shooting-free day every week."}},
+  {c:1,q:"When you travel for competitions, especially across time zones…",o:["I have a plan and sleep well","I adjust within a day or two","It takes most of the trip to adjust","My sleep stays broken the whole time"],
+   d:["Travel and jet lag","At your level, competitions are often far away. If your sleep doesn't adjust, match day pays for it.","A fixed travel sleep routine with Yog Nidra and Bhramari breathing"],
+   m:["You have a travel sleep plan that works. That's an elite habit.","Adjusting in a day or two is fine with good planning.","Spending most of a trip adjusting means some matches are shot tired.","Broken sleep the whole trip is costing you on the days that matter most."],
+   t:["The Jet-Lagged Contender","Your biggest matches are far from home, and your sleep never catches up. You compete on borrowed energy.","You compete at the highest level.","Your body clock doesn't travel with you."],
+   p:{f:"Sleep on the road",am:"Morning daylight at your destination with 5 minutes of slow breathing.",pm:"Bhramari, then 15 minutes of Yog Nidra at local bedtime.",r:"Before long trips, shift your bedtime an hour a day towards the new time zone."}},
+  {c:1,q:"After a tough match day, you…",o:["Switch off and sleep well","Take a while to wind down","Replay the match in bed","Stay awake for hours replaying it"],
+   d:["Replaying matches at night","Replaying in bed steals the rest you need for the next day.","Yog Nidra to switch off, with Bhramari to quiet the replay"],
+   m:["You switch off after tough days. That's how you recover for the next one.","Winding down slowly is normal. A routine speeds it up.","Replaying in bed steals the recovery you need.","Hours of replaying at night means the match keeps costing you after it's over."],
+   t:["The Night Analyst","You review every match in bed, shot by shot. The analysis is valuable; doing it at night costs you the rest you need.","You learn from every match.","You analyse when you should be sleeping."],
+   p:{f:"Switch off at night",am:"Write your match notes in the morning, not at night.",pm:"7 rounds of Bhramari, then 15 minutes of Yog Nidra.",r:"No match analysis after dinner."}},
+  {c:2,q:"After years of shooting, your body…",o:["Feels well looked after","Has some stiffness I manage","Has recurring aches that affect training","Has ongoing pain or an injury"],
+   d:["Recurring pain","Long years in a fixed position take a toll. Ongoing pain needs a physio or doctor, and it also drains focus.","Root chakra meditation with Ujjayi breathing to release held tension"],
+   m:["You look after your body. That's what keeps a long career going.","Managed stiffness is part of a long career. Keep managing it.","Recurring aches affect training and quietly drain focus.","Ongoing pain or injury needs a physio or doctor. Don't push through it."],
+   t:["The Worn Body","Years in a fixed position have left their mark. Aches pull at your position and quietly take attention away from the shot.","You've put in years of work.","Your body has been carrying the cost."],
+   p:{f:"Care for the body",am:"5 minutes of Ujjayi breathing with gentle mobility.",pm:"8 minutes of root chakra meditation lying down.",r:"Any pain that lasts a week: book a physio check."}},
+  {c:2,q:"During competitions, your eating and water…",o:["Are planned. I know what works for me","Are mostly good","Are hit and miss","Often get forgotten"],
+   d:["Competition-day fuel","Low energy and too little water show up late in a match as shakier holds and slower decisions. A sports nutritionist can help you plan it.","A competition-day routine that includes meals and water"],
+   m:["A planned competition-day routine. Your energy stays steady to the last shot.","Mostly good. A plan makes it reliable.","Hit-and-miss fuel shows up late in matches as shakier holds.","Forgetting to eat or drink on match days costs you late-match points."],
+   t:["The Underfuelled Pro","On competition days, food and water fall off the list. Your energy dips late in the match, just when it matters.","You stay focused on shooting.","You forget the fuel your focus needs."],
+   p:{f:"Fuel the match",am:"A planned breakfast and water before you leave.",pm:"5 minutes of abdominal breathing after the match.",r:"Water and a snack in your kit, used between relays."}},
+  {c:3,q:"Between competitions, your recovery (rest, switching off)…",o:["Is planned and protected","Happens sometimes","Rarely happens","Doesn't exist. I'm always on"],
+   d:["No real recovery","Without switching off, the mind never fully recharges for the next big match.","Yog Nidra for deep recovery between competitions"],
+   m:["Planned recovery keeps you fresh for the next big match.","Some recovery is good. Planning it makes it reliable.","Rare recovery means you start each match a little more tired.","Always on means your mind never fully recharges."],
+   t:["The Always-On Athlete","You never really stop. Between competitions there's always training, travel or analysis, and your mind never fully recharges.","You're relentlessly driven.","You don't let yourself recover."],
+   p:{f:"Plan your recovery",am:"5 minutes of abdominal breathing before checking messages.",pm:"15 minutes of Yog Nidra.",r:"Put recovery days in your calendar, like training."}},
+  {c:3,q:"Life outside shooting (family, studies, work, friends)…",o:["Feels well balanced","Is mostly balanced","Gets taken over by shooting","Feels like it doesn't exist"],
+   d:["Life out of balance","When shooting is everything, every bad match feels like a bad life. Balance protects performance.","Daily Buddha breath meditation, and a conversation about balance in your consultation"],
+   m:["A balanced life protects your performance.","Mostly balanced is good. Keep an eye on busy seasons.","When shooting takes over, every bad match hits harder.","When life outside shooting disappears, every result carries huge weight."],
+   t:["The All-In Shooter","Shooting has become your whole world. That commitment got you here, but it means every bad match feels like a bad life.","You're fully committed.","Your whole identity rides on each result."],
+   p:{f:"Widen your world",am:"10 minutes of Buddha breath meditation.",pm:"Time for one thing that has nothing to do with shooting.",r:"One evening a week with no shooting talk."}}
+ ]},
+ STEADY:["The Steady Shooter","Your mind supports your shooting: you sleep, recover and stay calm when it matters. Your job now is to keep that under bigger pressure.","You stay calm and recover well.","Bigger stages can test even good habits."],
+ U:{
+  tag:"Mind gym for shooters",
+  hero:()=>`Where does your mind <em>drop points?</em>`,
+  heroP:"10 quick taps, built for your level. Find out your mind score, and what's quietly costing you shots.",
+  capNone:"Shots fired", capFind:"Let's find out", capShots:(n,t)=>`${n} of ${t}`, capReady:"Your score is ready", capScore:"Your mind score", capVal:s=>`${s} / 100`,
+  introK:"The Shooter Mind Check", introH:"10 taps. About two minutes. Be honest.",
+  introP1:"Pick what's actually true on the range, not what should be. Each answer places a shot. You'll see your mind score and what's costing you points.",
+  introP2:"Your coach trains your shot. Nobody trains what happens in your head in the last seconds before it, after a bad 8, or the night before a match.",
+  start:"Start the check", free:"Free. No sign-up needed to start.",
+  firstK:"First things first", resH:()=>"How long have you been shooting?", resNote:"Your 10 questions are built for your level.",
+  qK:(i,n,a)=>`Shot <b>${i}</b> of ${n} · ${a}`, back:"Back",
+  fCountry:"Country", later:"Not ready yet? Your full report is saved. You can unlock it anytime from the link we send you on WhatsApp.", resuming:"Opening your saved report…", eResume:"We couldn't find that report. Please take the check again.",
+  fName:"Your name", fWa:"WhatsApp number", fCity:"City", fGender:"Gender", fAge:"Age group", sel:"Select",
+  countries:["India","United Arab Emirates","Saudi Arabia","Qatar","Oman","Kuwait","Bahrain","United Kingdom","United States","Canada","Australia","Singapore","Other"],
+  genders:["Female","Male","Non-binary","Prefer not to say"], ages:["Under 15","15–17","18–24","25–34","35–44","45 and above"],
+  consent:"I agree that Carefully You may store these details, my answers (including about sleep, health and lifestyle) and my results, and contact me by phone or WhatsApp about my results and programs. If I'm under 18, my parent or guardian agrees too.",
+  eCountry:"Please choose your country.", eName:"Please add your name.", ePhone:"Please add a valid mobile number (digits only).", eCity:"Please add your city.", eGender:"Please choose a gender option.", eAge:"Please choose your age group.", eConsent:"Please tick the consent box to continue.",
+  gateK:"Your score is ready", gateH:"Who should we make this for?", gateP:"Your mind score and your biggest drain are one step away.", gateBtn:"Show my score",
+  anK:n=>n?`${n}, one moment`:"One moment", anH:"Reading your 10 shots…",
+  anSteps:["Reading your shot group","Matching your mind type","Finding your pressure moments","Calculating your mind score","Building your 21-day plan"],
+  helloRes:n=>`${n}, here's where your mind <em>drops points</em>`,
+  leadRes:l=>`${l} shooter · your mind score`, OF:"/ 100",
+  rate:p=>`That's about <b style="color:var(--ink)">${p} points</b> your mind gives away in a 100-point series.`,
+  teaser:x=>`Your biggest drain: <b>${x}</b>. Your full report shows why, and what to do about it.`,
+  gain:g=>`Your answers also show how to win back <b style="color:var(--ink)">${g} points</b>.`, gainA:"See what changes it",
+  seeRep:"See my full report", openRep:"Open my full report", share:"Share my score", retake:"Retake",
+  dateNote:"Your score is a self-check based on your answers, not a test of ability. Change the habits and you change the score.",
+  freeK:"Your free insights", mtK:"Your mind type", strength:"Your strength:", blind:"Your blind spot:",
+  areasK:"Your mind fitness by area", weak:a=>`<b style="color:var(--ink)">${a}</b> is your weakest area, so this is where your points leak first.`,
+  lockAreas:"What each score means for you, and how to raise it",
+  drainK:"Your biggest drain, decoded", said:"You said:", fix:"Your fix:",
+  dangerK:"Your first pressure moment", trap:x=>`For you, the trap is <b style="color:var(--ink)">${x}</b>.`, steady:"Keep your routine steady here.",
+  lockDates:"2 more pressure moments, including where you drop the most points",
+  seen:`You've unlocked <b>4 of 18</b> insights from your answers.`,
+  lockK:"Your full Mind Report is ready", lockH:n=>`${n}, there's a lot more <em>in your answers</em>`,
+  lockP:"You've seen a glimpse. The full report goes through all 10 of your answers, in 6 parts. Delivered here instantly, as a PDF to your email, and on WhatsApp.",
+  items:(gain,R)=>[["Your mind type, in full","Your blind spot, and what your type means on the range"],["Your 3 pressure moments","Including the one where you drop the most points"],["All 10 answers decoded","What every answer says about you, with a fix for each"],[`Your ${R.s.toLowerCase()} playbook`,`3 moves made for shooters with ${R.t.toLowerCase()} on the range`],["Your 21-day baby-steps plan","15 to 20 minutes a day, built around your drains"],[gain>0?`How to win back ${gain} points`:"How to keep it under pressure","Exactly what changes your score, and by how much"]],
+  peekK:"A peek inside · Your answers, decoded", peekB:"Keep reading my report", keep:"Keep this. It's protecting your score.",
+  chips:["6 sections","10 answers decoded","3 pressure moments","21-day plan"], once:"one-time", perDay:x=>`That's under ${x} a day for your 21-day plan.`,
+  ticks:["Full report, unlocked instantly","PDF to your email and WhatsApp","Yours to keep"], email:"Email for your PDF", unlock:"Unlock my full report",
+  secure:"Secure payment by Razorpay: UPI, cards, net banking and wallets.",
+  secureS:"Secure card payment by Stripe. Apple Pay and Google Pay work too.",
+  eEmail:"Please add a valid email, so we can send it to you.", eOff:"Payments aren't switched on yet. Please message @carefully_u.",
+  opening:"Opening secure payment…", confirming:"Confirming your payment…",
+  eVerify:id=>`We received your payment but couldn't confirm it here. Don't worry: message us on WhatsApp with your ID ${id} and we'll sort it out.`,
+  eFailed:"The payment didn't go through. If any money was deducted, your bank will return it automatically. Please try again.",
+  eOpen:"Couldn't open the payment. Please check your connection and try again.",
+  stickT:"Your full report", stickD:(t,n)=>`${t} · ${n} drains found`, stickF:"Mind type · pressure moments · 21-day plan", stickB:p=>`Unlock · ${p}`,
+  rK:"Carefully You · Shooter Mind Report", rH:n=>`${n}'s Mind Report`, rMeta:(t,id,d)=>`${t} shooter · Report ID ${id} · ${d}`,
+  sScoreL:l=>`Mind score · ${l}`, sLost:"Points your mind gives away", sLevel:"Your level",
+  s1:"1 · Your mind type", sStr:"Your strength", sBlind:"Your blind spot", sAreas:"Your mind fitness by area",
+  band:["A strength. Keep protecting it.","Some leaks. Small changes help here.","Your weakest area. Start here."],
+  s2:"2 · Your 3 pressure moments", s2H:"Know where your points go",
+  s3:"3 · Your 10 answers, decoded", s3H:"What your answers say about you", youSaid:"You said:", yourFix:"Your fix:",
+  s4:"4 · Your level playbook",
+  s5:"5 · Your 21-day baby-steps plan", s5H:"15 to 20 minutes a day. That's it.", s5P:"One focus a week, built from your biggest drains. Keep each week's practice going as you add the next.",
+  wk:"WEEK", am:"Morning (5 min):", pm:"Evening (10–15 min):", rule:"One rule:",
+  routineK:"Your 2-minute range routine", routine:["Arrive: one long exhale and \"I'm here now.\"","Settle: 3 slow abdominal breaths.","Watch: 5 natural breaths, eyes soft or closed.","Fix: a few seconds of soft gaze on the target or front sight.","Word: your cue word, then the shot routine your coach taught you.","After a shot you don't like: gun down, one long exhale, back to step 2."],
+  s6:"6 · Win back your points",
+  ext:(s,g)=>`If you follow this plan for 21 days and move each habit just one small step, your mind score could rise to <b>${s}</b>. That's <b>${g} points</b> won back, from 15 to 20 minutes a day.`,
+  extNo:"Your habits already support a steady mind. The plan above helps you keep it that way under bigger pressure.",
+  ext2:"Want help with it? Your first consultation with Carefully You turns this plan into a routine that fits your training, with breathwork and meditation guided 1:1.",
+  rNote:"This report is for general wellness and self-reflection. It is not medical, psychological or nutritional advice. Learn breathing practices with guidance and stop if you feel unwell.",
+  pdfB:"Download my PDF", printB:"Save as PDF", waB:"Get it on WhatsApp",
+  demo:"Preview mode: unlocked without payment.", sent:(e,wa)=>`Your PDF is on its way to ${e}${wa?" and your WhatsApp":""}. Check your spam folder too.`,
+  waMsg:id=>`Hi Carefully You! I've unlocked my Shooter Mind Report (ID ${id}). Please send my PDF to this number.`,
+  cH:n=>`${n}, your coach trains your shot. <em>Let's train the mind that takes it.</em>`,
+  cP:"You don't need to change your technique. You need 15 to 20 minutes a day for your mind. Book your first consultation, and we'll build those minutes around your drains, gently and at your pace.",
+  cHPaid:n=>`${n}, you've already taken the first step <em>by reading this</em>`,
+  cPPaid:"Most shooters never stop to look at what's really costing them points. You did. Now let's walk the next few steps together: one relaxed 30-minute call, where we turn your plan into a routine that fits your training. No pressure, no big promises, just a good start.",
+  cBtn:p=>`Book my first consultation · ${p}`, cSub:"A 30-minute 1:1 call · you pick the time", cAsk:"Have a question first? Message us on WhatsApp",
+  cEmail:"Your email, for the booking confirmation",
+  cPaidH:"Payment received. Now pick a time that suits you.", cPaidP:"Choose a slot below. You'll get a confirmation by email, and the time is blocked in our calendar for you.",
+  cBookedH:"You're booked! See you soon.", cBookedP:"The details are in your email. If you need to change the time, use the link in that email.",
+  cNoCal:"We'll message you on WhatsApp to fix a time that suits you.", cPreview:"Preview: on the website, your Calendly calendar appears here.",
+  cWa:(s,top)=>`Hi Carefully You! I took the Shooter Mind Check. My mind score is ${s}/100${top?` and my biggest drain is ${top}`:""}. I have a question before booking.`,
+  shTop:"My mind score on the range", shOf:"/ 100", shAsk:"Where does your mind drop points?", shTake:"Take the check · @carefully_u",
+  shTxt:(s,u)=>`My mind score on the range: ${s}/100 🎯 Where does your mind drop points? ${u}`,
+  shDl:"Your story card has downloaded. Post it and tag @carefully_u."
+ }
+}};
+
+// ===================== SETUP =====================
+const PTS=[10,6.5,4.5,2.5];
+const SHOT=[[9.6,10.4],[7.5,8.4],[5.5,6.4],[3.5,4.4]]; // where each answer lands on the target (visual only)
+const CFG=window.CY_CONFIG||{};
+// Prices by country. India: ₹ through Razorpay. UAE: AED, every other country: US$, through Stripe.
+// With pricingByCountry false, everyone pays ₹ through Razorpay.
+const PRICES=Object.assign({india:{currency:"INR",report:99,consult:499},uae:{currency:"AED",report:11,consult:75},other:{currency:"USD",report:9,consult:25}},CFG.prices||{});
+const region=()=>{if(!CFG.pricingByCountry||!S.u||!S.u.country||S.u.country==="India")return "india";return S.u.country==="United Arab Emirates"?"uae":"other"};
+const P=()=>PRICES[region()]||PRICES.india;
+const money=n=>{const c=P().currency;return c==="INR"?"₹"+n:c==="USD"?"$"+n:c+" "+n};
+const QUIZ="Shooter Mind Check";
+const WA=(CFG.whatsappNumber||"").replace(/\D/g,"");
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params=new URLSearchParams(location.search);
+const CAMPAIGN=params.get("utm_campaign")||params.get("c")||params.get("ref")||"";
+const RID=params.get("r"),CS=params.get("cs"),SP=params.get("sp");
+const SOURCE=params.get("utm_source")||params.get("src")||(document.referrer?(()=>{try{return new URL(document.referrer).hostname}catch(e){return"referral"}})():"direct");
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#e2cbbb" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+const W=10,N=10;
+
+let S={step:-1,res:null,a:[],ord:[],sv:[],ang:[],u:null,id:null,draft:{},paid:false,pdf:"",wa:false,demo:false,email:"",cPaid:false,booked:false};
+let busy=false,started=false,stick=()=>{};
+const X=TX.en,U=X.U;
+let Q=X.LQ.intermediate;
+const setQ=()=>{Q=X.LQ[S.res]||X.LQ.intermediate};
+
+// ===================== SCORING (hidden) =====================
+const avg=v=>v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10):0;
+const scoreOf=a=>avg(a.map(r=>PTS[r]));
+const score=()=>scoreOf(S.a);
+function areaScores(){return [0,1,2,3].map(c=>avg(Q.map((q,n)=>q.c===c&&S.a[n]!=null?PTS[S.a[n]]:null).filter(x=>x!=null)))}
+function drains(){return S.a.map((r,n)=>[r,n]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]||a[1]-b[1])}
+const bandIdx=s=>s>=85?0:s>=70?1:s>=55?2:s>=40?3:4;
+const labelFor=s=>X.LABEL[bandIdx(s)];
+const blurbFor=s=>X.BLURB[bandIdx(s)];
+const resObj=()=>X.RES.find(r=>r.k===S.res)||X.RES[1];
+function improved(){return scoreOf(S.a.map(r=>Math.max(0,r-1)))}
+function typeOf(){const dr=drains();return dr.length?Q[dr[0][1]].t:X.STEADY}
+function areaOrder(){const ar=areaScores();return [0,1,2,3].sort((a,b)=>ar[a]-ar[b])}
+
+// ===================== TARGET =====================
+{
+ let g="";
+ for(let k=1;k<=10;k++){
+  const r=(11-k)*W,dark=k>=4,f=dark?'#f4ece3':'#2a1f1a';
+  g+=`<circle r="${r}" fill="${dark?'#2a1f1a':'#f4ece3'}" stroke="${f}" stroke-width=".6"/>`;
+  if(k<=8){const t=(11-k)*W-W/2;g+=`<text x="${t}" y="2.6" font-size="6.5" text-anchor="middle" fill="${f}" font-family="Oswald">${k}</text><text x="${-t}" y="2.6" font-size="6.5" text-anchor="middle" fill="${f}" font-family="Oswald">${k}</text>`}
+ }
+ $("rings").innerHTML=g+`<circle r="${W*0.5}" fill="#f4ece3"/>`;
+ $("series").innerHTML="<span></span>".repeat(N);
+}
+function drawHoles(anim){
+ $("holes").innerHTML=S.a.map((r,n)=>{
+  if(r==null)return"";
+  const v=S.sv[n]||10,d=Math.max(0,10.9-v)*W,a=S.ang[n]||0,x=Math.cos(a)*d,y=Math.sin(a)*d,last=anim&&n===anim-1;
+  return (last?`<circle class="rip" cx="${x}" cy="${y}" r="5" fill="none" stroke="#b5412f" stroke-width="2"/>`:"")+`<circle cx="${x}" cy="${y}" r="4.6" fill="#b5412f" stroke="#f4ece3" stroke-width="1.2"/>`;
+ }).join("");
+}
+function aim(){const t=$("tgt");t.classList.remove("aim");void t.offsetWidth;t.classList.add("aim")}
+function capTo(){
+ const n=S.a.filter(x=>x!=null).length;
+ if(S.step>N&&S.u&&n===N){$("capLead").textContent=U.capScore;$("capDate").textContent=U.capVal(score())}
+ else if(n===N){$("capLead").textContent=U.capNone;$("capDate").textContent=U.capReady}
+ else{$("capLead").textContent=U.capNone;$("capDate").textContent=n?U.capShots(n,N):U.capFind}
+}
+function dots(){[...$("series").children].forEach((d,i)=>{d.className=S.a[i]!=null&&i<S.a.length?"on":(i===S.step?"now":"")})}
+function refresh(){drawHoles(false);capTo();dots()}
+function toCard(){if(window.innerWidth<=820){try{$("card").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}
+
+// ===================== FLOW =====================
+const nm=()=>S.u?esc(S.u.name):"";
+function newId(){const a=new Uint8Array(9);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<9;i++)a[i]=Math.random()*256|0}return "SM"+Array.from(a,b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("")}
+function stamp(){return new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
+function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}try{localStorage.setItem("cyShooterCheck",JSON.stringify(S))}catch(e){}}
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function heroTitle(){$("hello").innerHTML=S.step>N&&S.u?U.helloRes(nm()):U.hero()}
+
+function intro(){
+ S.step=-1;$("res").classList.remove("show");
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.introK}</p>
+ <h2>${U.introH}</h2><p>${U.introP1}</p><p style="color:var(--ink)">${U.introP2}</p>
+ <button class="go" id="go" style="justify-self:start">${U.start}</button><p class="note">${U.free}</p>`;
+ $("go").onclick=askRes;
+ refresh();save();
+}
+
+function askRes(){
+ S.step=-1;busy=false;started=true;
+ $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${U.firstK}</p></div>
+ <h2>${U.resH()}</h2>
+ <div class="opts" id="opts">${X.RES.map(r=>`<button data-k="${r.k}" class="${S.res===r.k?'pick':''}">${r.t}<small>${r.s}</small></button>`).join("")}</div>
+ <p class="note">${U.resNote}</p>`;
+ toCard();
+ $("opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;
+  if(S.res!==b.dataset.k){S.a=[];S.ord=[];S.sv=[];S.ang=[]}
+  S.res=b.dataset.k;setQ();b.classList.add("pick");refresh();setTimeout(()=>ask(0),380)};
+ save();
+}
+
+function ask(i){
+ busy=false;S.step=i;const q=Q[i];
+ if(!S.ord[i])S.ord[i]=shuffle(4);
+ $("res").classList.remove("show");
+ $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${U.qK(i+1,N,X.AREAS[q.c])}</p><button class="link" id="back">${U.back}</button></div>
+ <h2>${q.q}</h2>
+ <div class="opts" id="opts">${S.ord[i].map(k=>`<button data-k="${k}" class="${S.a[i]===k?'pick':''}">${q.o[k]}</button>`).join("")}</div>
+ <p class="react" id="react"></p>`;
+ toCard();
+ $("back").onclick=()=>{if(i===0)askRes();else ask(i-1)};
+ $("opts").onclick=e=>{
+  const b=e.target.closest("button");if(!b||busy)return;busy=true;
+  const k=+b.dataset.k;
+  document.querySelectorAll("#opts button").forEach(x=>{x.disabled=true;x.classList.remove("pick")});b.classList.add("pick");
+  aim();
+  setTimeout(()=>{
+   const[lo,hi]=SHOT[k];S.a[i]=k;S.sv[i]=Math.round((lo+Math.random()*(hi-lo))*10)/10;S.ang[i]=Math.random()*Math.PI*2;
+   drawHoles(i+1);capTo();dots();$("react").textContent=X.REACT[k];save();
+  },700);
+  setTimeout(()=>{if(i<N-1)ask(i+1);else if(S.u){analysing(()=>{finish();send("Completed")})}else gate()},1700);
+ };
+ dots();capTo();save();
+}
+
+function formHTML(btn){
+ return `<form id="who" class="who" novalidate>
+ <label>${U.fName}<input id="fName" autocomplete="given-name" maxlength="40" required></label>
+ <label>${U.fWa}<span class="tel"><select id="fCode" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option><option>Other</option></select><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required></span></label>
+ <label>${U.fCountry}<select id="fCountry" required><option value="">${U.sel}</option>${U.countries.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label>
+ <label>${U.fCity}<input id="fCity" autocomplete="address-level2" maxlength="60" required></label>
+ <div class="two">
+  <label>${U.fGender}<select id="fGender" required><option value="">${U.sel}</option>${U.genders.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label>
+  <label>${U.fAge}<select id="fAge" required><option value="">${U.sel}</option>${U.ages.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label>
+ </div>
+ <label class="chk"><input type="checkbox" id="fConsent" required><span>${U.consent}</span></label>
+ <p class="err" id="err" role="alert"></p>
+ <button class="go" type="submit" style="justify-self:start">${btn}</button>
+</form>`}
+
+function bindForm(done){
+ ["fName","fCode","fPhone","fCountry","fCity","fGender","fAge","fConsent"].forEach(id=>{const e=$(id),d=S.draft[id];if(e&&d!==undefined){e.type==="checkbox"?e.checked=d:e.value=d}});
+ const keep=e=>{const t=e.target;if(t.id){S.draft[t.id]=t.type==="checkbox"?t.checked:t.value;save()}};
+ $("who").addEventListener("input",keep);$("who").addEventListener("change",keep);
+ const byCode={"+91":"India","+971":"United Arab Emirates","+1":"United States","+44":"United Kingdom","+61":"Australia","+65":"Singapore"};
+ const autoC=()=>{if(!$("fCountry").dataset.touched&&byCode[$("fCode").value]){$("fCountry").value=byCode[$("fCode").value];S.draft.fCountry=$("fCountry").value}};
+ $("fCode").addEventListener("change",autoC);$("fCountry").addEventListener("change",()=>$("fCountry").dataset.touched=1);if(!S.draft.fCountry)autoC();
+ $("who").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
+  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!$("fCountry").value?U.eCountry:!city?U.eCity:!$("fGender").value?U.eGender:!$("fAge").value?U.eAge:!$("fConsent").checked?U.eConsent:"";
+  if(err){$("err").textContent=err;return}
+  let first=name.split(/\s+/)[0].slice(0,24);first=first.charAt(0).toUpperCase()+first.slice(1);
+  const code=$("fCode").value==="Other"?"":$("fCode").value;
+  S.u={name:first,fullName:name,mobile:(code?code+" ":"")+digits,digits,waTo:(code.replace(/\D/g,"")+digits),country:$("fCountry").value,city,gender:$("fGender").value,age:$("fAge").value};
+  S.id=newId();S.draft={};save();done();
+ });
+}
+
+function gate(){
+ S.step=N;dots();capTo();
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.gateK}</p><h2>${U.gateH}</h2><p>${U.gateP}</p>${formHTML(U.gateBtn)}`;
+ bindForm(()=>{analysing(()=>{finish();send("Completed")})});
+ toCard();save();
+}
+
+function analysing(done){
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.anK(nm())}</p><h2>${U.anH}</h2>
+ <ul class="steps" id="steps">${U.anSteps.map(t=>`<li><i></i><span>${t}</span></li>`).join("")}</ul>
+ <div class="meter"><b id="meter" style="width:0"></b></div>`;
+ toCard();
+ const li=[...$("steps").children];let k=0;
+ const tick=()=>{if(k>0){li[k-1].className="done";li[k-1].querySelector("i").textContent="✓"}
+  if(k<li.length){li[k].className="on";$("meter").style.width=((k+1)/li.length*100)+"%";k++;setTimeout(tick,520)}else setTimeout(done,350)};
+ tick();
+}
+
+// ===================== FREE RESULT =====================
+function finish(quiet){
+ S.step=N+1;save();dots();capTo();drawHoles(false);
+ const s=score(),dr=drains(),R=resObj();
+ heroTitle();
+ const top=dr.length?Q[dr[0][1]].d[0]:null,g=improved()-s;
+ $("card").innerHTML=`<p class="status" style="margin:0">${U.leadRes(esc(R.s))}</p>
+ <div class="days"><span class="big">${s}</span><span>${U.OF}</span></div>
+ <h2>${labelFor(s)}</h2>
+ <p>${blurbFor(s)} ${U.rate(100-s)}</p>
+ ${top?`<div class="teaser">${U.teaser(esc(top.toLowerCase()))}</div>`:""}
+ ${g>0&&!S.paid?`<p class="gainline">${U.gain(g)} <a href="#lock" id="gainA">${U.gainA}</a></p>`:""}
+ <div class="row"><button class="go" id="seeRep">${S.paid?U.openRep:U.seeRep}</button><button class="ghost" id="share">${U.share}</button><button class="link" id="again">${U.retake}</button></div>
+ <p class="status" id="copied"></p>
+ <p class="note">${U.dateNote}</p>`;
+ $("seeRep").onclick=()=>{try{(S.paid?$("full"):$("lock")).scrollIntoView({behavior:"smooth"})}catch(e){}};
+ $("share").onclick=()=>shareCard(s);
+ $("again").onclick=retake;
+ if($("gainA"))$("gainA").onclick=e=>{e.preventDefault();try{$("lock").scrollIntoView({behavior:"smooth"})}catch(x){}};
+ renderFree();renderLock();renderConsult();
+ $("res").classList.add("show");if(!quiet)toCard();
+ $("stickT").innerHTML=`<b>${U.stickT}</b><small>${dr.length?U.stickD(esc(typeOf()[0]),dr.length):U.stickF}</small>`;
+ $("stickB").textContent=U.stickB(money(P().report));setTimeout(()=>stick(),50);
+}
+function retake(){Object.assign(S,{a:[],ord:[],sv:[],ang:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false});$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
+
+function lockLine(t){return `<div class="locked">${LOCK}<span>${t}</span></div>`}
+function renderFree(){
+ if(S.paid){$("free").hidden=true;return}
+ $("free").hidden=false;
+ const ar=areaScores(),dr=drains(),T=typeOf(),low=areaOrder()[0],M=X.MOMENTS[low];
+ const first=T[1].split(/(?<=[.])\s/)[0];
+ const top=dr.length?dr[0][1]:null,r=top!=null?S.a[top]:0;
+ $("free").innerHTML=`<span class="k">${U.freeK}</span><div class="fgrid">
+  <div class="box"><span class="status">${U.mtK}</span><p class="tname">${T[0]}</p><p>${first}</p>
+   <p><b style="color:var(--ink)">${U.strength}</b> ${T[2]}</p>${lockLine(`${U.blind} <span class="blur">${esc(T[3])}</span>`)}</div>
+  <div class="box"><span class="status">${U.areasK}</span>
+   ${ar.map((v,c)=>`<div class="bar"><span>${X.AREAS[c]}</span><i><b style="width:${Math.max(4,v)}%"></b></i><span>${v}</span></div>`).join("")}
+   <p style="margin-top:6px">${U.weak(X.AREAS[low])}</p>${lockLine(U.lockAreas)}</div>
+  ${top!=null?`<div class="box"><span class="status">${U.drainK}</span><h3 style="margin:4px 0 8px">${Q[top].d[0]}</h3>
+   <p>${U.said} <span class="said">${esc(Q[top].o[r])}</span></p><p>${Q[top].m[r]}</p>${lockLine(`${U.fix} <span class="blur">${esc(Q[top].d[2])}</span>`)}</div>`:""}
+  <div class="box"><span class="status">${U.dangerK}</span>
+   <div class="mini" style="margin-top:8px"><span class="dt">${M[0]}<b>1</b></span><p style="margin:0">${M[1]} ${dr.length?U.trap(esc(Q[dr[0][1]].d[0].toLowerCase())):U.steady}</p></div>
+   ${lockLine(U.lockDates)}</div>
+ </div>
+ <div class="seen"><span>${U.seen}</span><div class="meter"><b style="width:22%"></b></div></div>`;
+}
+
+// ===================== LOCKED REPORT =====================
+function renderLock(){
+ if(S.paid){showFull();return}
+ const s=score(),gain=improved()-s,R=resObj();
+ $("lock").hidden=false;$("full").hidden=true;
+ $("lock").innerHTML=`<div class="lockbox" id="lockbox"><div class="lockgrid">
+  <div><span class="status" style="color:var(--tan)">${U.lockK}</span>
+  <h3 style="margin-top:6px">${U.lockH(nm())}</h3><p>${U.lockP}</p>
+  ${peekHTML()}
+  <ul class="ls">${U.items(gain,R).map(i=>`<li>${LOCK}<div><b>${i[0]}</b><span>${i[1]}</span></div></li>`).join("")}</ul></div>
+  <div class="pay">
+   <div class="chips">${U.chips.map(c=>`<span>${c}</span>`).join("")}</div>
+   <div class="price">${money(P().report)}<small>${U.once}</small></div>
+   <p class="per">${U.perDay(money(Math.max(1,Math.ceil(P().report/21))))}</p>
+   <ul class="ticks">${U.ticks.map(t=>`<li>${t}</li>`).join("")}</ul>
+   <label>${U.email}<input id="pEmail" type="email" autocomplete="email" inputmode="email" maxlength="80" value="${esc(S.email||"")}"></label>
+   <button class="go" id="payBtn">${U.unlock}</button>
+   <p class="err" id="payErr" role="alert"></p>
+   <p class="note">${region()==="india"?U.secure:U.secureS}</p>
+  </div></div></div>
+  <p class="note" style="margin-top:10px">${U.later}</p>`;
+ $("pEmail").oninput=e=>{S.email=e.target.value;save()};
+ $("payBtn").onclick=()=>pay("report");
+ $("peekB").onclick=()=>{try{$("pEmail").focus({preventScroll:true});document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
+}
+function peekHTML(){
+ const dr=drains().map(x=>x[1]);
+ const pick=[...dr.slice(1),...[...Array(N).keys()].filter(n=>!dr.includes(n))].slice(0,2);
+ return `<div class="peek" aria-hidden="true"><span class="k">${U.peekK}</span><div class="ans">${pick.map(n=>{const r=S.a[n],q=Q[n];
+  return `<div class="${r>=2?'bad':r===0?'ok':''}"><small>${esc(q.q)}</small><q>${U.youSaid} ${esc(q.o[r])}</q><p>${q.m[r]}</p>${r>=1?`<em>${U.yourFix} <span class="blur">${esc(q.d[2])}</span></em>`:`<em>${U.keep}</em>`}</div>`}).join("")}</div></div>
+  <div class="peekcta"><button id="peekB">${U.peekB}</button></div>`;
+}
+function stickyBar(){
+ const bar=$("stick");
+ const show=()=>{
+  if(S.paid||!$("res").classList.contains("show")){bar.classList.remove("up");return}
+  const pay=document.querySelector(".pay"),fr=$("free").getBoundingClientRect(),vh=innerHeight;
+  const payIn=pay&&(()=>{const r=pay.getBoundingClientRect();return r.top<vh&&r.bottom>0})();
+  bar.classList.toggle("up",fr.top<vh*0.7&&!payIn);
+ };
+ addEventListener("scroll",show,{passive:true});addEventListener("resize",show);
+ $("stickB").onclick=()=>{try{document.querySelector(".pay").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}};
+ stick=show;
+}
+
+// ===================== PAYMENTS (report ₹99 and consultation ₹499) =====================
+async function post(body){
+ const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+ return r.json();
+}
+function loadScript(src,test){return new Promise((ok,no)=>{if(test())return ok();const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+async function pay(product){
+ const isR=product==="report";
+ const emailEl=$(isR?"pEmail":"cEmail"),err=$(isR?"payErr":"cErr"),btn=$(isR?"payBtn":"cBtn");
+ const email=(emailEl?emailEl.value:S.email||"").trim();
+ if(!validEmail(email)){err.textContent=U.eEmail;if(emailEl)emailEl.focus();return}
+ S.email=email;err.textContent="";save();
+ const done=v=>{if(isR){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else{S.cPaid=true}save();if(isR){renderFree();showFull();finish(true)}renderConsult();
+  try{(isR?$("full"):$("consult")).scrollIntoView({behavior:"smooth"})}catch(e){}};
+ if(CFG.demoUnlock){S.demo=true;done({});return}
+ if(!CFG.sheetUrl){err.textContent=U.eOff;return}
+ const label=btn.textContent;btn.disabled=true;btn.textContent=U.opening;
+ if(region()!=="india"){ // Stripe: leave for Stripe's payment page, come back with ?r=…&sp=…&cs=…
+  try{const o=await post({action:"stripe",region:region(),quiz:QUIZ,product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:"en",returnUrl:location.href.split(/[?#]/)[0]});
+   if(!o.ok||!o.url)throw new Error(o.error||"stripe");save();location.href=o.url}
+  catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+  return;
+ }
+ try{
+  await loadScript("https://checkout.razorpay.com/v1/checkout.js",()=>window.Razorpay);
+  const o=await post({action:"order",region:"india",quiz:QUIZ,product,sessionId:S.id,name:S.u.fullName,mobile:S.u.mobile,email});
+  if(!o.ok)throw new Error(o.error||"order");
+  const rzp=new Razorpay({key:o.keyId,amount:o.amount,currency:"INR",order_id:o.orderId,name:"Carefully You",
+   description:isR?"Full Shooter Mind Report":"First consultation (30 min)",
+   prefill:{name:S.u.fullName,email,contact:S.u.digits},notes:{session:S.id,product},theme:{color:"#b5412f"},
+   handler:async r=>{
+    btn.textContent=U.confirming;
+    try{
+     const v=await post(Object.assign({action:"verify",region:"india",quiz:QUIZ,product,sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email,
+      bookingUrl:CFG.calendlyUrl||"",reportHtml:isR?pdfHTML():""},r));
+     if(!v.ok)throw new Error(v.error||"verify");
+     done(v);
+    }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eVerify(S.id)}
+   },
+   modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=label}}});
+  rzp.on("payment.failed",()=>{err.textContent=U.eFailed});
+  rzp.open();
+ }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+}
+
+// Back from Stripe: ask the backend to confirm the payment, then unlock
+async function stripeReturn(){
+ const product=SP==="consult"?"consult":"report";
+ try{
+  const v=await post({action:"verifyStripe",region:region(),quiz:QUIZ,product,cs:CS,lang:"en",sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email:S.email,
+   bookingUrl:CFG.calendlyUrl||"",reportHtml:product==="report"?pdfHTML():""});
+  if(!v.ok)throw new Error(v.error);
+  if(product==="report"){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else S.cPaid=true;
+  save();
+ }catch(e){}
+ try{history.replaceState(null,"",location.pathname)}catch(e){}
+}
+// Load a saved check from the Sheet (link from WhatsApp/email, or a team member opening any report)
+async function resume(id){
+ $("card").innerHTML=`<h2>${U.resuming}</h2>`;
+ try{
+  const v=await post({action:"load",sessionId:id});
+  if(!v.ok)throw new Error("not found");
+  const c=String(v.code||"").split("|");
+  S.res=c[1]||"intermediate";setQ();
+  const a=c[0].split("").map(Number);
+  Object.assign(S,{id,a,sv:a.map(r=>(SHOT[r][0]+SHOT[r][1])/2),ang:a.map((_,n)=>n*2.39),step:N+1,ord:[],
+   u:{name:v.first||"",fullName:v.name||"",mobile:v.mobile||"",digits:String(v.mobile||"").replace(/\D/g,"").slice(-10),waTo:String(v.mobile||"").replace(/\D/g,""),country:v.country||"India",city:v.city||"",gender:"",age:""},
+   email:v.email||"",paid:!!v.paid,pdf:v.pdf||"",cPaid:!!v.cPaid,booked:!!v.booked});
+  save();return true;
+ }catch(e){$("card").innerHTML=`<h2>${U.eResume}</h2>`;return false}
+}
+
+// ===================== FULL REPORT =====================
+function reportHTML(){
+ const s=score(),ar=areaScores(),dr=drains(),R=resObj(),T=typeOf(),ord=areaOrder();
+ const top=dr.length?dr[0][1]:null;
+ const dd=ord.slice(0,3).map((c,i)=>{const M=X.MOMENTS[c];const qn=dr.find(x=>Q[x[1]].c===c);
+  return [M[0],i+1,M[1]+(qn?` For you, watch out for <strong>${esc(Q[qn[1]].d[0].toLowerCase())}</strong>.`:""),i===0]});
+ const order=[...dr.map(x=>x[1]),...[...Array(N).keys()]].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+ const ni=improved(),gain=ni-s;
+ const band=v=>U.band[v>=75?0:v>=55?1:2];
+ return `<div class="rpt" id="report">
+ <div><span class="k">${U.rK}</span><h2>${U.rH(nm())}</h2><p>${U.rMeta(esc(R.s),esc(S.id||""),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))}</p></div>
+ <div class="stats"><div class="stat"><b>${s}/100</b><span>${U.sScoreL(labelFor(s))}</span></div><div class="stat"><b>${100-s}</b><span>${U.sLost}</span></div><div class="stat"><b>${esc(R.s)}</b><span>${U.sLevel} · ${esc(R.t)}</span></div></div>
+ <section><span class="k">${U.s1}</span><div class="type"><p class="nm">${T[0]}</p><p>${T[1]}</p>
+  <div class="two"><div><b>${U.sStr}</b>${T[2]}</div><div><b>${U.sBlind}</b>${T[3]}</div></div></div></section>
+ <section><span class="k">${U.sAreas}</span>${ar.map((v,c)=>`<div class="bar"><span>${X.AREAS[c]}</span><i><b style="width:${Math.max(4,v)}%"></b></i><span>${v}</span></div><p style="font-size:14px;margin:-4px 0 6px">${band(v)}</p>`).join("")}</section>
+ <section><span class="k">${U.s2}</span><h3>${U.s2H}</h3><div class="dd">${dd.map(e=>`<div class="${e[3]?'red':''}"><span class="dt">${e[0]}<b>${e[1]}</b></span><p>${e[2]}</p></div>`).join("")}</div></section>
+ <section><span class="k">${U.s3}</span><h3>${U.s3H}</h3><div class="ans">${Q.map((qq,n)=>{const r=S.a[n];return `<div class="${r>=2?'bad':r===0?'ok':''}"><small>${esc(qq.q)}</small><q>${U.youSaid} ${esc(qq.o[r])}</q><p>${qq.m[r]}</p><em>${r>=1?`${U.yourFix} ${esc(qq.d[2])}.`:U.keep}</em></div>`}).join("")}</div></section>
+ <section><span class="k">${U.s4}</span><h3>${esc(R.s)} · ${esc(R.t)}</h3><p>${R.w}</p><ol class="tips">${R.tips.map(t=>`<li>${t}</li>`).join("")}</ol>
+  <h3 style="margin-top:16px">${U.routineK}</h3><ol class="tips">${U.routine.map(t=>`<li>${t}</li>`).join("")}</ol></section>
+ <section><span class="k">${U.s5}</span><h3>${U.s5H}</h3><p>${U.s5P}</p>
+ <div class="wk">${order.map((n,w)=>{const P=Q[n].p;return `<div><h4>${U.wk} ${w+1}</h4><h5>${P.f}</h5><p><b>${U.am}</b> ${P.am}</p><p><b>${U.pm}</b> ${P.pm}</p><p><b>${U.rule}</b> ${P.r}</p></div>`}).join("")}</div></section>
+ <section><span class="k">${U.s6}</span><div class="ext">${gain>0?`<p>${U.ext(ni,gain)}</p>`:`<p>${U.extNo}</p>`}<p style="margin:0">${U.ext2}</p></div></section>
+ <p class="note">${U.rNote}</p></div>`;
+}
+function showFull(){
+ $("lock").hidden=true;$("free").hidden=true;$("stick").classList.remove("up");
+ const f=$("full");f.hidden=false;
+ f.innerHTML=`<div class="rep-wrap"><div class="tools">
+  ${S.pdf?`<a class="go" href="${esc(S.pdf)}" target="_blank" rel="noopener">${U.pdfB}</a>`:`<button class="go" id="printBtn">${U.printB}</button>`}
+  ${WA?`<a href="https://wa.me/${WA}?text=${encodeURIComponent(U.waMsg(S.id))}" target="_blank" rel="noopener">${U.waB}</a>`:""}
+  <span class="note">${S.demo?`<span class="demo">${U.demo}</span>`:U.sent(esc(S.email),S.wa)}</span></div>${reportHTML()}</div>`;
+ const pb=$("printBtn");if(pb)pb.onclick=()=>{try{window.print()}catch(e){}};
+}
+function pdfHTML(){
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+ body{font-family:Georgia,serif;color:#2a1f1a;margin:28px;font-size:13px;line-height:1.6}
+ h2{font-size:26px;margin:0 0 4px;font-weight:normal}h3{font-size:17px;margin:4px 0 6px;font-weight:normal}h4,h5{margin:0 0 4px}
+ p{margin:0 0 6px;color:#4a3d35}.k{display:block;font:bold 11px Arial;text-transform:uppercase;color:#b5412f;margin:18px 0 6px}
+ .stats .stat,.type,.dd div,.wk div,.ext,.two div{background:#f4ece3;border-radius:8px;padding:10px 12px;margin:0 0 8px}
+ .stat b{display:block;font-size:22px}.nm{font-size:22px;font-style:italic;margin:0 0 6px}
+ .two b,.wk h4{display:block;color:#b5412f;font:bold 11px Arial;text-transform:uppercase}
+ .bar{margin:6px 0}.bar span{display:inline-block;width:170px}.bar i{display:inline-block;width:240px;height:8px;background:#e6dad0;vertical-align:middle}.bar i b{display:block;height:8px;background:#b5412f}
+ .dt{display:inline-block;background:#b5412f;color:#fff;padding:4px 8px;border-radius:6px;margin-right:8px;font:bold 11px Arial}.dt b{font-size:16px;margin-left:4px}
+ .ans div{border-left:3px solid #b9aaa0;padding:2px 0 2px 12px;margin:0 0 10px}.ans div.bad{border-color:#b5412f}.ans div.ok{border-color:#7a9a76}
+ .ans small{display:block;color:#7a6a60}.ans q{display:block;font-weight:bold;quotes:none}.ans em{display:block;color:#8a4a3a;font-style:normal}
+ .note{font-size:11px;color:#7a6a60}section{page-break-inside:avoid}
+ </style></head><body>${reportHTML()}<p class="note">Book your first consultation: ${WA?"https://wa.me/"+WA:"instagram.com/carefully_u"} · carefullyou.com</p></body></html>`;
+}
+
+// ===================== CONSULTATION (₹499 + Calendly) =====================
+function renderConsult(){
+ const c=$("consult"),dr=drains(),s=score();
+ const top=dr.length?Q[dr[0][1]].d[0].toLowerCase():"";
+ const waAsk=WA?`https://wa.me/${WA}?text=${encodeURIComponent(U.cWa(s,top))}`:(CFG.instagramUrl||"https://www.instagram.com/carefully_u/");
+ if(S.booked){c.innerHTML=`<div><h3>${U.cBookedH}</h3><p>${U.cBookedP}</p></div>`;return}
+ if(S.cPaid){
+  c.innerHTML=`<div style="flex-basis:100%"><h3>${U.cPaidH}</h3><p>${U.cPaidP}</p></div><div class="calbox" id="calbox"></div>`;
+  mountCalendly();return;
+ }
+ c.innerHTML=`<div><h3>${S.paid?U.cHPaid(nm()):U.cH(nm())}</h3><p>${S.paid?U.cPPaid:U.cP}</p></div>
+  <div class="cta-a">
+   ${validEmail(S.email||"")?"":`<label class="cmail">${U.cEmail}<input id="cEmail" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>`}
+   <button class="go" id="cBtn">${U.cBtn(money(P().consult))}</button>
+   <span class="note" style="color:#e2dfdc">${U.cSub}</span>
+   <p class="err" id="cErr" role="alert"></p>
+   <a class="clink" href="${waAsk}" target="_blank" rel="noopener">${U.cAsk}</a>
+  </div>`;
+ $("cBtn").onclick=()=>pay("consult");
+}
+function mountCalendly(){
+ const box=$("calbox");if(!box)return;
+ if(!CFG.calendlyUrl){box.innerHTML=`<p class="calph">${U.cNoCal}</p>`;return}
+ if(CFG.demoUnlock){box.innerHTML=`<div class="calph">${U.cPreview}</div>`;return}
+ box.innerHTML=`<div id="calWidget" style="min-width:300px;height:700px"></div>`;
+ loadScript("https://assets.calendly.com/assets/external/widget.js",()=>window.Calendly).then(()=>{
+  Calendly.initInlineWidget({url:CFG.calendlyUrl+(CFG.calendlyUrl.includes("?")?"&":"?")+"hide_gdpr_banner=1",parentElement:$("calWidget"),
+   prefill:{name:S.u.fullName,email:S.email,customAnswers:{a1:S.u.mobile}},utm:{utmSource:"shooter-mind-check",utmContent:S.id}});
+ }).catch(()=>{box.innerHTML=`<a class="go" href="${esc(CFG.calendlyUrl)}" target="_blank" rel="noopener">Calendly</a>`});
+}
+addEventListener("message",e=>{
+ if(e.origin!=="https://calendly.com"||!e.data||e.data.event!=="calendly.event_scheduled")return;
+ S.booked=true;save();renderConsult();
+ if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"booked",sessionId:S.id})})}catch(x){}
+});
+
+// ===================== SHARE CARD =====================
+async function shareCard(s){
+ const txt=U.shTxt(s,location.href.split("?")[0]);
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createRadialGradient(540,0,100,540,300,1500);g.addColorStop(0,"#3a3430");g.addColorStop(1,"#0f0c09");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.textAlign="center";x.fillStyle="#f9f8f7";x.font="500 40px Oswald";x.fillText("CAREFULLY YOU",540,170);
+ x.fillStyle="#e2cbbb";x.font="italic 48px 'Libre Baskerville'";x.fillText(U.shTop,540,330);
+ // target with the shooter's group
+ const cx=540,cy=820,R=330;
+ x.fillStyle="#f4ece3";x.beginPath();x.arc(cx,cy,R+20,0,7);x.fill();
+ for(let k=1;k<=10;k++){const r=(11-k)/10*R,dark=k>=4;x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=dark?"#2a1f1a":"#f4ece3";x.fill();x.strokeStyle=dark?"#f4ece3":"#2a1f1a";x.lineWidth=2;x.stroke()}
+ S.a.forEach((r,n)=>{const v=S.sv[n]||10,d=Math.max(0,10.9-v)/10*R,a=S.ang[n]||0;x.beginPath();x.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,15,0,7);x.fillStyle="#b5412f";x.fill();x.strokeStyle="#f4ece3";x.lineWidth=4;x.stroke()});
+ x.fillStyle="#f9f8f7";x.font="500 220px Oswald";x.fillText(String(s),500,1440);
+ x.fillStyle="#a79e95";x.font="500 60px Oswald";x.fillText(U.shOf,750,1440);
+ x.fillStyle="#f9f8f7";x.font="52px 'Libre Baskerville'";x.fillText(labelFor(s),540,1560);
+ x.fillStyle="#e2cbbb";x.font="italic 50px 'Libre Baskerville'";x.fillText(U.shAsk,540,1720);
+ x.fillStyle="#a79e95";x.font="38px 'DM Sans'";x.fillText(U.shTake,540,1800);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+ const file=new File([blob],"my-mind-score.png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-mind-score.png";document.body.appendChild(a);a.click();a.remove();$("copied").textContent=U.shDl}catch(e){}
+ try{await navigator.clipboard.writeText(txt)}catch(e){}
+}
+
+// ===================== GOOGLE SHEET =====================
+function send(status){
+ if(!CFG.sheetUrl||!S.u)return;
+ const s=score(),ar=areaScores(),dr=drains(),R=resObj();
+ const row={"Session ID":S.id,"Submitted":stamp(),"Quiz":QUIZ,"Status":status,"Name":S.u.fullName,"Mobile":S.u.mobile,"Country":S.u.country||"","City":S.u.city,"Gender":S.u.gender,"Age group":S.u.age,
+  "Experience":R.t,"Level":R.s,"Consent":"Yes","Source":SOURCE,"Campaign / influencer":CAMPAIGN,"Page":location.href.split("#")[0]};
+ if(status==="Completed"){
+  Object.assign(row,{"Mind fitness /100":s,"Result":labelFor(s),"Mind type":typeOf()[0],
+   "How you feel":ar[0],"Sleep":ar[1],"Body and diet":ar[2],"Routine and lifestyle":ar[3],
+   "Biggest drain":dr.length?Q[dr[0][1]].d[0]:"None","Other drains":dr.slice(1,4).map(x=>Q[x[1]].d[0]).join("; "),
+   "Suggested practice":dr.length?Q[dr[0][1]].d[2]:"",
+   "Result summary":`${R.s} · ${s}/100 · ${labelFor(s)}. Mind type: ${typeOf()[0]}. ${dr.length?`Biggest drain: ${Q[dr[0][1]].d[0].toLowerCase()}. Suggested: ${Q[dr[0][1]].d[2]}.`:"No big drains."}`,
+   "Paid":"No","Consult paid":"No",
+   "Answers code":S.a.join("")+"|"+S.res+"|en",
+   "Resume link":location.href.split(/[?#]/)[0]+"?r="+S.id,
+   "_reportHtml":pdfHTML()});
+ }
+ try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}
+}
+
+// ===================== BOOT =====================
+function resize(){try{parent!==window&&parent.postMessage({cyMindCheckHeight:document.documentElement.scrollHeight},"*")}catch(e){}}
+try{new ResizeObserver(resize).observe(document.body)}catch(e){}
+function boot(d){
+ stickyBar();
+ if(!(d&&Array.isArray(d.a))){try{d=JSON.parse(localStorage.getItem("cyShooterCheck")||"null")}catch(e){d=null}}
+ if(d&&Array.isArray(d.a))S=Object.assign(S,d);
+ S.sv=S.sv||[];S.ang=S.ang||[];setQ();heroTitle();
+ if(RID){
+  (async()=>{
+   if(S.id!==RID||!S.u||S.a.length!==N){if(!(await resume(RID)))return}
+   if(CS)await stripeReturn();
+   finish(true);if(CS&&S.cPaid&&SP==="consult")setTimeout(()=>{try{$("consult").scrollIntoView({behavior:"smooth"})}catch(e){}},400);else if(S.paid)setTimeout(()=>{try{$("full").scrollIntoView({behavior:"smooth"})}catch(e){}},400);
+  })();
+  return;
+ }
+ if(S.step>N&&S.u&&S.a.length===N){finish(true);return}
+ if(S.step===N&&S.a.length===N){refresh();gate();return}
+ if(S.step>=0&&S.step<N&&S.res){refresh();ask(Math.min(S.step,S.a.length));return}
+ intro();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
