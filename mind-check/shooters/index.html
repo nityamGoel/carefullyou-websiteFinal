@@ -232,6 +232,23 @@ html,body{margin:0;background:#0f0c09}
 .cy .calph{padding:40px 20px;text-align:center;color:#2a1f1a;font-size:15px}
 @media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1579399866431986');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1579399866431986&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="cy" id="cy" lang="en">
@@ -661,6 +678,7 @@ function ask(i){
   setTimeout(()=>{
    const[lo,hi]=SHOT[k];S.a[i]=k;S.sv[i]=Math.round((lo+Math.random()*(hi-lo))*10)/10;S.ang[i]=Math.random()*Math.PI*2;
    drawHoles(i+1);capTo();dots();$("react").textContent=X.REACT[k];save();
+   if(i===0&&!S._fbqVC){S._fbqVC=1;if(window.fbq){fbq('track','ViewContent',{content_name:'Shooter Mind Check'})}}
   },700);
   setTimeout(()=>{if(i<N-1)ask(i+1);else if(S.u){analysing(()=>{finish();send("Completed")})}else gate()},1700);
  };
@@ -724,6 +742,7 @@ function analysing(done){
 // ===================== FREE RESULT =====================
 function finish(quiet){
  S.step=N+1;save();dots();capTo();drawHoles(false);
+ if(!quiet&&!S._fbqCR){S._fbqCR=1;if(window.fbq){fbq('track','CompleteRegistration',{content_name:'Shooter Mind Check'})}}
  const s=score(),dr=drains(),R=resObj();
  heroTitle();
  const top=dr.length?Q[dr[0][1]].d[0]:null,g=improved()-s;
@@ -748,7 +767,7 @@ function finish(quiet){
 function retake(){
  // A retake is a new person: forget the last name, phone, email and form answers, and drop any ?r= link
  try{history.replaceState(null,"",location.pathname+(S.lang==="hi"?"?lang=hi":""))}catch(e){}
- Object.assign(S,{u:null,email:"",draft:{},a:[],ord:[],sv:[],ang:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false});$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
+ Object.assign(S,{u:null,email:"",draft:{},a:[],ord:[],sv:[],ang:[],res:null,id:newId(),paid:false,pdf:"",wa:false,demo:false,cPaid:false,booked:false,_fbqVC:0,_fbqCR:0});$("full").hidden=true;$("lock").hidden=false;$("free").hidden=false;$("res").classList.remove("show");heroTitle();refresh();askRes()}
 
 function lockLine(t){return `<div class="locked">${LOCK}<span>${t}</span></div>`}
 function renderFree(){
@@ -835,6 +854,7 @@ async function pay(product){
   try{(isR?$("full"):$("consult")).scrollIntoView({behavior:"smooth"})}catch(e){}};
  if(CFG.demoUnlock){S.demo=true;done({});return}
  if(!CFG.sheetUrl){err.textContent=U.eOff;return}
+ if(isR&&window.fbq){fbq('track','InitiateCheckout',{value:P().report,currency:P().currency})}
  const label=btn.textContent;btn.disabled=true;btn.textContent=U.opening;
  if(region()!=="india"){ // Stripe: leave for Stripe's payment page, come back with ?r=…&sp=…&cs=…
   try{const o=await post({action:"stripe",region:region(),quiz:QUIZ,product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:"en",returnUrl:location.href.split(/[?#]/)[0]});
@@ -855,6 +875,7 @@ async function pay(product){
      const v=await post(Object.assign({action:"verify",region:"india",quiz:QUIZ,product,sum:mailSum(),sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email,
       bookingUrl:CFG.calendlyUrl||"",reportHtml:isR?pdfHTML():""},r));
      if(!v.ok)throw new Error(v.error||"verify");
+     if(isR&&window.fbq){fbq('track','Purchase',{value:P().report,currency:P().currency})}
      done(v);
     }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eVerify(S.id)}
    },
@@ -871,7 +892,7 @@ async function stripeReturn(){
   const v=await post({action:"verifyStripe",region:region(),quiz:QUIZ,product,sum:mailSum(),cs:CS,lang:"en",sessionId:S.id,name:S.u.fullName,firstName:S.u.name,mobile:S.u.mobile,waTo:S.u.waTo,email:S.email,
    bookingUrl:CFG.calendlyUrl||"",reportHtml:product==="report"?pdfHTML():""});
   if(!v.ok)throw new Error(v.error);
-  if(product==="report"){S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else S.cPaid=true;
+  if(product==="report"){if(!S.paid&&window.fbq){fbq('track','Purchase',{value:P().report,currency:P().currency})}S.paid=true;S.pdf=v.pdfUrl||"";S.wa=v.wa==="Sent"}else S.cPaid=true;
   save();
  }catch(e){}
  try{history.replaceState(null,"",location.pathname)}catch(e){}
@@ -1078,7 +1099,7 @@ function renderConsult(){
    <p class="err" id="cErr" role="alert"></p>
    <a class="clink" href="${waAsk}" target="_blank" rel="noopener">${U.cAsk}</a>
   </div>`;
- $("cBtn").onclick=()=>pay("consult");
+ $("cBtn").onclick=()=>{if(window.fbq){fbq('track','Schedule')}pay("consult")};
 }
 function mountCalendly(){
  const box=$("calbox");if(!box)return;
