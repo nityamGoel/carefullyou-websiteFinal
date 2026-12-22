@@ -465,10 +465,10 @@ en:{
   firstK:"First things first", resH:y=>`What's your ${y} resolution?`, resNote:"Pick the one that matters most.",
   qK:(i,n,a)=>`Question <b>${i}</b> of ${n} · ${a}`, back:"Back",
   fCountry:"Country", later:"Not ready yet? Your full report is saved. You can unlock it anytime from the link we email you.", secureS:"Secure card payment by Stripe. Apple Pay and Google Pay work too.", resuming:"Opening your saved report…", eResume:"We couldn't find that report. Please take the test again.",
-  fName:"Your name", fWa:"WhatsApp number", fCity:"City", fGender:"Gender", fAge:"Age group", sel:"Select",
+  fName:"Your name", fWa:"Mobile number", fCity:"City", fGender:"Gender", fAge:"Age group", sel:"Select",
   countries:["India","United Arab Emirates","Saudi Arabia","Qatar","Oman","Kuwait","Bahrain","United Kingdom","United States","Canada","Australia","Singapore","Other"],
   genders:["Female","Male","Non-binary","Prefer not to say"], ages:["Under 18","18–24","25–34","35–44","45–54","55 and above"],
-  consent:"I agree that Carefully You may store these details, my answers (including about sleep and lifestyle) and my results, and contact me by phone or WhatsApp about my results and programs. If I'm under 18, my parent or guardian agrees too.",
+  consent:"I agree that Carefully You may store these details, my answers (including about sleep and lifestyle) and my results, and contact me by phone, WhatsApp or email about my results and programs. If I'm under 18, my parent or guardian agrees too.",
   eCountry:"Please choose your country.", eName:"Please add your name.", ePhone:"Please add a valid mobile number (digits only).", eCity:"Please add your city.", eGender:"Please choose a gender option.", eAge:"Please choose your age group.", eConsent:"Please tick the consent box to continue.",
   gateK:"Your result is ready", gateH:"Who should we make this for?", gateP:"Your resolution's life span and your biggest drain are one step away.", gateBtn:"Show my result",
   anK:n=>n?`${n}, one moment`:"One moment", anH:"Reading your 7 answers…",
@@ -617,10 +617,10 @@ hi:{
   firstK:"सबसे पहले", resH:y=>`आपका ${y} का संकल्प क्या है?`, resNote:"जो सबसे ज़रूरी हो, वही चुनिए।",
   qK:(i,n,a)=>`सवाल <b>${i}</b> / ${n} · ${a}`, back:"पीछे",
   fCountry:"देश", later:"अभी नहीं? आपकी पूरी रिपोर्ट सेव है। ईमेल पर भेजे गए लिंक से आप इसे कभी भी खोल सकते हैं।", secureS:"Stripe से सुरक्षित कार्ड भुगतान। Apple Pay और Google Pay भी चलते हैं।", resuming:"आपकी सेव की हुई रिपोर्ट खुल रही है…", eResume:"यह रिपोर्ट नहीं मिली। कृपया टेस्ट फिर से दें।",
-  fName:"आपका नाम", fWa:"WhatsApp नंबर", fCity:"शहर", fGender:"जेंडर", fAge:"उम्र", sel:"चुनें",
+  fName:"आपका नाम", fWa:"मोबाइल नंबर", fCity:"शहर", fGender:"जेंडर", fAge:"उम्र", sel:"चुनें",
   countries:["भारत","यूएई (UAE)","सऊदी अरब","क़तर","ओमान","कुवैत","बहरीन","यूके","अमेरिका","कनाडा","ऑस्ट्रेलिया","सिंगापुर","अन्य"],
   genders:["महिला","पुरुष","नॉन-बाइनरी","बताना नहीं चाहते"], ages:["18 से कम","18–24","25–34","35–44","45–54","55 और ऊपर"],
-  consent:"मैं सहमत हूँ कि Carefully You मेरी ये जानकारी, मेरे जवाब (नींद और जीवनशैली से जुड़े भी) और मेरे नतीजे सुरक्षित रखे, और मेरे नतीजों व प्रोग्राम के बारे में फ़ोन या WhatsApp पर मुझसे संपर्क करे। अगर मेरी उम्र 18 से कम है, तो मेरे माता-पिता या अभिभावक भी सहमत हैं।",
+  consent:"मैं सहमत हूँ कि Carefully You मेरी ये जानकारी, मेरे जवाब (नींद और जीवनशैली से जुड़े भी) और मेरे नतीजे सुरक्षित रखे, और मेरे नतीजों व प्रोग्राम के बारे में फ़ोन, WhatsApp या ईमेल पर मुझसे संपर्क करे। अगर मेरी उम्र 18 से कम है, तो मेरे माता-पिता या अभिभावक भी सहमत हैं।",
   eCountry:"कृपया अपना देश चुनें।", eName:"कृपया अपना नाम लिखें।", ePhone:"कृपया सही मोबाइल नंबर लिखें (सिर्फ़ अंक)।", eCity:"कृपया अपना शहर लिखें।", eGender:"कृपया जेंडर चुनें।", eAge:"कृपया अपनी उम्र चुनें।", eConsent:"आगे बढ़ने के लिए सहमति वाले बॉक्स पर टिक करें।",
   gateK:"आपका नतीजा तैयार है", gateH:"यह रिपोर्ट किसके लिए बनाएँ?", gateP:"आपके संकल्प की उम्र और आपकी सबसे बड़ी कमज़ोरी, बस एक कदम दूर है।", gateBtn:"मेरा नतीजा दिखाएँ",
   anK:n=>n?`${n}, बस एक पल`:"बस एक पल", anH:"आपके 7 जवाब पढ़े जा रहे हैं…",
@@ -858,7 +858,7 @@ function bindForm(done){
  $("who").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("fName").value.trim(),digits=$("fPhone").value.replace(/[\s\-()]/g,""),city=$("fCity").value.trim();
-  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!validEmail($("fEmail").value.trim())?U.eEmail:!$("fCountry").value?U.eCountry:!city?U.eCity:!$("fGender").value?U.eGender:!$("fAge").value?U.eAge:!$("fConsent").checked?U.eConsent:"";
+  const err=!name?U.eName:!/^\d{7,15}$/.test(digits)?U.ePhone:!validEmail($("fEmail").value.trim())?U.eEmail:!$("fCountry").value?U.eCountry:!$("fConsent").checked?U.eConsent:"";
   if(err){$("err").textContent=err;return}
   let first=name.split(/\s+/)[0].slice(0,24);first=first.charAt(0).toUpperCase()+first.slice(1);
   const code=$("fCode").value==="Other"?"":$("fCode").value;
@@ -1360,11 +1360,11 @@ window.__cy={S:()=>S,score,pdfHTML,switchLang};
   var COPY = {
     en:{ h2:"Your resolution has a quit date. Find yours.",
          go:"Show me my quit date \u2192",
-         note:"Free \u00b7 8 taps \u00b7 60 seconds \u00b7 no sign-up",
+         note:"Free \u00b7 8 taps \u00b7 60 seconds",
          st:"Find my quit date (60 sec) \u2192" },
     hi:{ h2:"\u0906\u092a\u0915\u0947 \u0930\u0947\u091c\u093c\u094b\u0932\u094d\u092f\u0942\u0936\u0928 \u0915\u0940 \u090f\u0915 \u0924\u093e\u0930\u0940\u0916\u093c \u0939\u0948\u0964 \u0905\u092a\u0928\u0940 \u091c\u093e\u0928\u093f\u090f\u0964",
          go:"\u092e\u0947\u0930\u0940 \u0924\u093e\u0930\u0940\u0916\u093c \u0926\u093f\u0916\u093e\u0907\u090f \u2192",
-         note:"\u092e\u0941\u092b\u093c\u094d\u0924 \u00b7 8 \u091f\u0948\u092a \u00b7 60 \u0938\u0947\u0915\u0902\u0921 \u00b7 \u0915\u094b\u0908 \u0938\u093e\u0907\u0928-\u0905\u092a \u0928\u0939\u0940\u0902",
+         note:"\u092e\u0941\u092b\u093c\u094d\u0924 \u00b7 8 \u091f\u0948\u092a \u00b7 60 \u0938\u0947\u0915\u0902\u0921",
          st:"\u092e\u0947\u0930\u0940 \u0924\u093e\u0930\u0940\u0916\u093c \u091c\u093e\u0928\u0947\u0902 (60 \u0938\u0947\u0915\u0902\u0921) \u2192" }
   };
   var main = document.querySelector('main'), card = document.getElementById('card'),
@@ -1395,6 +1395,68 @@ window.__cy={S:()=>S,score,pdfHTML,switchLang};
   apply();
   new MutationObserver(apply).observe(card, {childList:true, subtree:true, characterData:true});
   new MutationObserver(apply).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+})();
+</script>
+<!-- CU: short form, price by country code (23 Dec) -->
+<style>
+#who label:has(#fCountry),#who label:has(#fCity),#who label:has(#fGender),#who label:has(#fAge){display:none!important}
+</style>
+<script>
+(function(){
+  var C={"+91":"India","+971":"United Arab Emirates","+966":"Saudi Arabia","+974":"Qatar","+968":"Oman","+965":"Kuwait","+973":"Bahrain","+1":"United States","+44":"United Kingdom","+61":"Australia","+65":"Singapore"};
+  var TZ={"Asia/Dubai":"+971","Asia/Riyadh":"+966","Asia/Qatar":"+974","Asia/Muscat":"+968","Asia/Kuwait":"+965","Asia/Bahrain":"+973","Europe/London":"+44","Asia/Singapore":"+65"};
+  var tz=""; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  var first=TZ[tz]||(tz.indexOf("Australia/")===0?"+61":/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Toronto|Vancouver)$/.test(tz)?"+1":"+91");
+  var card=document.getElementById("card"); if(!card)return;
+  function country(){var c=document.getElementById("fCode"),s=document.getElementById("fCountry"); if(!c||!s)return; s.value=C[c.value]||"Other"; s.dataset.touched=1; s.dispatchEvent(new Event("input",{bubbles:true}))}
+  function set(){
+    var c=document.getElementById("fCode"); if(!c||c.dataset.cu)return; c.dataset.cu=1;
+    ["+966","+974","+968","+965","+973"].forEach(function(v){if(![].some.call(c.options,function(o){return o.value===v}))c.add(new Option(v,v),c.options[2])});
+    if(!document.getElementById("fPhone").value)c.value=first;
+    c.addEventListener("change",country); country();
+  }
+  card.addEventListener("submit",country,true);
+  set(); new MutationObserver(set).observe(card,{childList:true,subtree:true});
+})();
+</script>
+<!-- CU: result button + trust section (23 Dec) -->
+<style>
+.cy #card .cu-cta{width:100%;font-size:17px;min-height:54px;margin:4px 0}
+.cy .cu-guide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cy .cu-photo{height:140px;border-radius:14px;background:#cfccc4 url("/assets/images/pakhi-goel.jpg") center/cover no-repeat}
+.cy .cu-guide h3{margin:4px 0 6px;font:400 22px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.cy .cu-guide p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.cy .cu-k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan)}
+.cy .cu-real{display:grid;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.cy .cu-real .box{padding:18px 20px}
+.cy .cu-real .box p{font:italic 400 17px/1.5 var(--display);letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}
+.cy .cu-real .box b{display:block;font-size:14px;font-weight:600;color:var(--tan)}
+.cy .cu-links a{color:var(--mute);font-size:14px;text-underline-offset:3px;display:inline-block;padding:8px 16px 8px 0}
+</style>
+<script>
+(function(){
+  var lock=document.getElementById("lock"),card=document.getElementById("card"); if(!lock||!card)return;
+  function toPay(e){var p=lock.querySelector(".pay"); if(!p)return; e.preventDefault(); e.stopImmediatePropagation(); scrollTo({top:p.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})}
+  function box(t,n,r){return '<div class="box"><p>\u201c'+t+'\u201d</p><b>'+n+'</b><span class="status">'+r+'</span></div>'}
+  function add(){
+    var pay=lock.querySelector(".pay"); if(!pay||lock.hidden)return;
+    // 1. Button right under the result
+    var see=document.getElementById("seeRep"),date=card.querySelector("h2 + p");
+    if(see&&date&&!see.classList.contains("cu-cta")){
+      var price=pay.querySelector(".price").firstChild.textContent.trim(),hi=document.documentElement.lang==="hi";
+      see.textContent=(hi?"\u092e\u0947\u0930\u093e 21 \u0926\u093f\u0928 \u0915\u093e \u092a\u094d\u0932\u093e\u0928 \u0916\u094b\u0932\u0947\u0902":"Unlock my 21-day plan")+" \u00b7 "+price;
+      see.classList.add("cu-cta"); see.onclick=null; see.addEventListener("click",toPay,true); date.after(see);
+    }
+    // 2. Pakhi and real testimonials in the payment box
+    if(pay.querySelector(".cu-guide"))return;
+    pay.insertAdjacentHTML("afterbegin",'<div class="cu-guide"><div class="cu-photo" role="img" aria-label="Pakhi Goel"></div><div><span class="cu-k">Your guide</span><h3>Pakhi Goel</h3><p>Certified yoga professional and founder of Carefully You</p></div></div>');
+    pay.insertAdjacentHTML("beforeend",'<div class="cu-real"><span class="cu-k">After our live sessions</span>'
+      +box("I left feeling so relaxed, lighter and much better. Highly recommended.","@nikasadeghzade","Ignite & Release session, Dubai")
+      +box("It was as if somebody has pressed a pause button.","Ritika Aurora","Artist, advisor & mentor")
+      +box("The focus stays on just one point. Even if it drifts, it comes back within milliseconds.","Aditya","National-level shooter & coach, Mohali. Translated from Hindi.")
+      +'</div><div class="cu-links"><a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a><a href="mailto:connect@carefullyou.com">Email us</a></div>');
+  }
+  add(); var o=new MutationObserver(add); o.observe(lock,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); o.observe(card,{childList:true});
 })();
 </script>
 </body>
