@@ -1335,5 +1335,60 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 window.__cy={S:()=>S,score,pdfHTML,switchLang};
 }
 </script>
+<!-- CU: quiz-first layout + start buttons (23 Dec v2) -->
+<style>
+  #card .cu-hide{display:none!important}
+  .hero{padding-bottom:6px!important}
+  @media (max-width:700px){ #card{margin-top:8px!important} }
+  #go{font-size:18px!important;padding:16px 26px!important;width:100%;max-width:420px}
+  #cuSticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px 20px;border:0;border-radius:999px;cursor:pointer;
+    font:600 17px/1.2 inherit;background:#E9D9C6;color:#1e1b18;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .25s,transform .25s}
+  #cuSticky.off{opacity:0;transform:translateY(120%);pointer-events:none}
+</style>
+<script>
+(function(){
+  var COPY = {
+    en:{ h2:"Your resolution has a quit date. Find yours.",
+         go:"Show me my quit date \u2192",
+         note:"Free \u00b7 8 taps \u00b7 60 seconds \u00b7 no sign-up",
+         st:"Find my quit date (60 sec) \u2192" },
+    hi:{ h2:"\u0906\u092a\u0915\u0947 \u0930\u0947\u091c\u093c\u094b\u0932\u094d\u092f\u0942\u0936\u0928 \u0915\u0940 \u090f\u0915 \u0924\u093e\u0930\u0940\u0916\u093c \u0939\u0948\u0964 \u0905\u092a\u0928\u0940 \u091c\u093e\u0928\u093f\u090f\u0964",
+         go:"\u092e\u0947\u0930\u0940 \u0924\u093e\u0930\u0940\u0916\u093c \u0926\u093f\u0916\u093e\u0907\u090f \u2192",
+         note:"\u092e\u0941\u092b\u093c\u094d\u0924 \u00b7 8 \u091f\u0948\u092a \u00b7 60 \u0938\u0947\u0915\u0902\u0921 \u00b7 \u0915\u094b\u0908 \u0938\u093e\u0907\u0928-\u0905\u092a \u0928\u0939\u0940\u0902",
+         st:"\u092e\u0947\u0930\u0940 \u0924\u093e\u0930\u0940\u0916\u093c \u091c\u093e\u0928\u0947\u0902 (60 \u0938\u0947\u0915\u0902\u0921) \u2192" }
+  };
+  var main = document.querySelector('main'), card = document.getElementById('card'),
+      frame = document.querySelector('main .frame');
+  if (!card) return;
+  if (main && frame) main.insertBefore(card, frame);       // test card above the calendar
+
+  function trackStart(){ if (window.fbq && !window._cuStart){ window._cuStart = 1; fbq('trackCustom','StartQuiz'); } }
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#go')) trackStart(); }, true);
+
+  var s = document.createElement('button'); s.id = 'cuSticky'; s.type = 'button';
+  document.body.appendChild(s);
+  s.onclick = function(){
+    var g = document.getElementById('go'); if (g){ trackStart(); g.click(); }
+    card.scrollIntoView({behavior:'smooth', block:'start'}); s.classList.add('off');
+  };
+
+  function apply(){
+    var L = COPY[document.documentElement.lang === 'hi' ? 'hi' : 'en'];
+    var go = document.getElementById('go');
+    s.textContent = L.st;
+    if (!go){ s.classList.add('off'); return; }           // quiz started or returning visitor
+    if (go.textContent !== L.go) go.textContent = L.go;
+    var h = card.querySelector('h2');   if (h && h.textContent !== L.h2) h.textContent = L.h2;
+    var n = card.querySelector('.note'); if (n && n.textContent !== L.note) n.textContent = L.note;
+    card.querySelectorAll(':scope > p:not(.status):not(.note)').forEach(function(p){ p.classList.add('cu-hide'); });
+  }
+  apply();
+  new MutationObserver(apply).observe(card, {childList:true, subtree:true, characterData:true});
+  new MutationObserver(apply).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
