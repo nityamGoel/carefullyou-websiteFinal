@@ -651,7 +651,7 @@ function intro(){
  <h2>${U.introH}</h2><p>${U.introP1}</p><p style="color:var(--ink)">${U.introP2}</p>
  <button class="go" id="go" style="justify-self:start">${U.start}</button><p class="note">${U.free}</p>`;
  $("go").onclick=askRes;
- refresh();save();
+ lastLink();refresh();save();
 }
 
 function askRes(){
@@ -911,11 +911,11 @@ function mailSum(){
  return {quiz:"Shooter Mind Check",score:s,label:labelFor(s),big:`${100-s}`,bigL:U.sLost,type:T[0],typeP:T[1],
   drain:dr.length?Q[dr[0][1]].d[0]:"",practice:dr.length?Q[dr[0][1]].d[2]:"",resume:location.href.split(/[?#]/)[0]+"?r="+S.id+"&go=consult",asset:ASSET};
 }
-async function resume(id){
+async function resume(id,again){
  $("card").innerHTML=`<h2>${U.resuming}</h2>`;
  try{
   const v=await post({action:"load",sessionId:id});
-  if(!v.ok)throw new Error("not found");
+  if(!v.ok)throw new Error(v.error?"server":"not found");
   const c=String(v.code||"").split("|");
   S.res=c[1]||"intermediate";setQ();
   const a=c[0].split("").map(Number);
@@ -923,7 +923,14 @@ async function resume(id){
    u:{name:v.first||"",fullName:v.name||"",mobile:v.mobile||"",digits:String(v.mobile||"").replace(/\D/g,"").slice(-10),waTo:String(v.mobile||"").replace(/\D/g,""),country:v.country||"India",city:v.city||"",gender:"",age:""},
    email:v.email||"",paid:!!v.paid,pdf:v.pdf||"",cPaid:!!v.cPaid,booked:!!v.booked});
   save();return true;
- }catch(e){$("card").innerHTML=`<h2>${U.eResume}</h2>`;return false}
+ }catch(e){
+  const nf=e.message==="not found",hi=S.lang==="hi";
+  if(!nf&&!again){await new Promise(r=>setTimeout(r,1500));return resume(id,true)}
+  $("card").innerHTML=`<h2>${nf?U.eResume:hi?"रिपोर्ट अभी नहीं खुल पाई। कृपया अपना इंटरनेट देखें और फिर कोशिश करें।":"We couldn't open your report just now. Check your internet and try again."}</h2>
+  <button class="go" id="rGo" style="justify-self:start">${nf?(hi?"फ़्री टेस्ट दें":"Take the free test"):(hi?"फिर कोशिश करें":"Try again")}</button>
+  ${nf?"":`<p class="status" style="margin:0"><a href="${location.pathname}${hi?"?lang=hi":""}" style="color:var(--mute);text-underline-offset:3px">${hi?"या नया टेस्ट शुरू करें":"Or start a new test"}</a></p>`}`;
+  $("rGo").onclick=()=>{if(nf)location.href=location.pathname+(hi?"?lang=hi":"");else location.reload()};
+  return false}
 }
 
 // ===================== FULL REPORT =====================
@@ -1172,9 +1179,28 @@ function send(status){
 // ===================== BOOT =====================
 function resize(){try{parent!==window&&parent.postMessage({cyMindCheckHeight:document.documentElement.scrollHeight},"*")}catch(e){}}
 try{new ResizeObserver(resize).observe(document.body)}catch(e){}
+// Opening the quiz again starts a new one. The last finished result stays one tap away, and ?r= links still open it.
+const LAST_KEY="cyShooterLast";
+function freshStart(d){
+ let last=null;try{last=JSON.parse(localStorage.getItem(LAST_KEY)||"null")}catch(e){}
+ if(RID)return !(d&&d.id===RID)&&last&&last.id===RID?last:d;
+ if(!(d&&Array.isArray(d.a)))return d;
+ if(d.step>N&&d.u&&d.id&&d.a.length===N){try{localStorage.setItem(LAST_KEY,JSON.stringify(d))}catch(e){}return {a:[],lang:d.lang}}
+ let t="";try{t=performance.getEntriesByType("navigation")[0].type}catch(e){}
+ return t==="reload"||t==="back_forward"?d:{a:[],lang:d.lang};
+}
+function lastLink(){
+ let l=null;try{l=JSON.parse(localStorage.getItem(LAST_KEY)||"null")}catch(e){}
+ if(!l||!l.id)return;
+ const hi=S.lang==="hi",p=document.createElement("p"),a=document.createElement("a");
+ p.className="status";p.style.margin="0";a.href=location.pathname+"?r="+encodeURIComponent(l.id)+(hi?"&lang=hi":"");
+ a.textContent=hi?"मेरा पिछला रिज़ल्ट खोलें":"Open my last result";a.style.cssText="color:var(--mute);text-underline-offset:3px;display:inline-block;padding:8px 0";
+ p.appendChild(a);$("card").appendChild(p);
+}
 function boot(d){
  stickyBar();
  if(!(d&&Array.isArray(d.a))){try{d=JSON.parse(localStorage.getItem("cyShooterCheck")||"null")}catch(e){d=null}}
+ d=freshStart(d);
  if(d&&Array.isArray(d.a))S=Object.assign(S,d);
  S.sv=S.sv||[];S.ang=S.ang||[];setQ();heroTitle();
  if(RID){
