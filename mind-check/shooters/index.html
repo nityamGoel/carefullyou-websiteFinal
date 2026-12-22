@@ -300,7 +300,7 @@ src="https://www.facebook.com/tr?id=1579399866431986&ev=PageView&noscript=1"
 <p><b>Disclaimer.</b> The Shooter Mind Check is a self-reflection tool for general wellness and sports-performance awareness only. It is not a medical, psychological, psychiatric, nutritional or clinical assessment, and it does not diagnose, treat, cure or prevent any condition. It is not a substitute for advice from a doctor, psychologist, physiotherapist, nutritionist or other qualified professional.</p>
 <p>Your score and report are based only on your own answers. They are indicative and not a measure of ability, and they do not predict or guarantee any change in your shooting performance or results. For pain, injury, ongoing sleep problems or diet plans, please see a doctor, physiotherapist or qualified nutritionist.</p>
 <p>Breathing and meditation practices named here should be learned with guidance and practised within your comfort. Stop if you feel dizzy, breathless or unwell. If you have a medical condition (for example a heart, blood pressure or respiratory condition), are pregnant, or are unsure, speak to your doctor before starting. Shooters under 18 should take part with a parent, guardian or coach.</p>
-<p>The full report is a one-time digital purchase, delivered instantly on this page and by email. The consultation fee is for one 30-minute 1:1 call. Payments are processed securely by Razorpay; Carefully You never sees your card or UPI details. For any problem with a payment, message @carefully_u.</p>
+<p>The full report is a one-time digital purchase, delivered instantly on this page and by email. The consultation fee is for one 40-minute 1:1 call. Payments are processed securely by Razorpay; Carefully You never sees your card or UPI details. For any problem with a payment, message @carefully_u.</p>
 <p>The details you enter and your results are stored securely by Carefully You, used only to share your results and contact you about our programs, and never sold. You can ask us to delete them at any time by messaging @carefully_u. If you are going through a difficult time, please reach out to a qualified professional or someone you trust.</p>
 <p>&copy; Carefully You. All rights reserved.</p>
 </div></section>
@@ -554,8 +554,8 @@ const TX={en:{
   cH:n=>`${n}, your coach trains your shot. <em>Let's train the mind that takes it.</em>`,
   cP:"You don't need to change your technique. You need 15 to 20 minutes a day for your mind. Book your first consultation, and we'll build those minutes around your drains, gently and at your pace.",
   cHPaid:n=>`${n}, you've already taken the first step <em>by reading this</em>`,
-  cPPaid:"Most shooters never stop to look at what's really costing them points. You did. Now let's walk the next few steps together: one relaxed 30-minute call, where we turn your plan into a routine that fits your training. No pressure, no big promises, just a good start.",
-  cBtn:p=>`Book my first consultation · ${p}`, cSub:"A 30-minute 1:1 call · you pick the time", cAsk:"Have a question first? Message us on WhatsApp",
+  cPPaid:"Most shooters never stop to look at what's really costing them points. You did. Now let's walk the next few steps together: one relaxed 40-minute call, where we turn your plan into a routine that fits your training. No pressure, no big promises, just a good start.",
+  cBtn:p=>`Book my first consultation · ${p}`, cSub:"A 40-minute 1:1 call · you pick the time", cAsk:"Have a question first? Message us on WhatsApp",
   cEmail:"Your email, for the booking confirmation",
   cPaidH:"Payment received. Now pick a time that suits you.", cPaidP:"Choose a slot below. You'll get a confirmation by email, and the time is blocked in our calendar for you.",
   cBookedH:"You're booked! See you soon.", cBookedP:"The details are in your email. If you need to change the time, use the link in that email.",
@@ -814,6 +814,7 @@ function renderLock(){
    <p class="per">${U.perDay(money(Math.max(1,Math.ceil(P().report/21))))}</p>
    <ul class="ticks">${U.ticks.map(t=>`<li>${t}</li>`).join("")}</ul>
    ${validEmail(S.email||"")?`<p class="note" style="margin:0">${U.email}: <b>${esc(S.email)}</b></p>`:`<label>${U.email}<input id="pEmail" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>`}
+   ${creditBox()}
    <button class="go" id="payBtn">${U.unlock}</button>
    <p class="err" id="payErr" role="alert"></p>
    <p class="note">${region()==="india"?U.secure:U.secureS}</p>
@@ -864,17 +865,17 @@ async function pay(product){
  if(isR&&window.fbq){fbq('track','InitiateCheckout',{value:P().report,currency:P().currency})}
  const label=btn.textContent;btn.disabled=true;btn.textContent=U.opening;
  if(region()!=="india"){ // Stripe: leave for Stripe's payment page, come back with ?r=…&sp=…&cs=…
-  try{const o=await post({action:"stripe",region:region(),quiz:QUIZ,product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:"en",returnUrl:location.href.split(/[?#]/)[0]});
+  try{const o=await post({action:"stripe",expect:isR?undefined:offerPrice(),region:region(),quiz:QUIZ,product,sessionId:S.id,email,name:S.u.fullName,mobile:S.u.mobile,lang:"en",returnUrl:location.href.split(/[?#]/)[0]});
    if(!o.ok||!o.url)throw new Error(o.error||"stripe");save();location.href=o.url}
-  catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+  catch(e){btn.disabled=false;btn.textContent=label;if(e&&e.message==="offer_ended")offerOver();else err.textContent=U.eOpen}
   return;
  }
  try{
   await loadScript("https://checkout.razorpay.com/v1/checkout.js",()=>window.Razorpay);
-  const o=await post({action:"order",region:"india",quiz:QUIZ,product,sessionId:S.id,name:S.u.fullName,mobile:S.u.mobile,email});
+  const o=await post({action:"order",expect:isR?undefined:offerPrice(),region:"india",quiz:QUIZ,product,sessionId:S.id,name:S.u.fullName,mobile:S.u.mobile,email});
   if(!o.ok)throw new Error(o.error||"order");
   const rzp=new Razorpay({key:o.keyId,amount:o.amount,currency:"INR",order_id:o.orderId,name:"Carefully You",
-   description:isR?"Full Shooter Mind Report":"First consultation (30 min)",
+   description:isR?"Full Shooter Mind Report":"First consultation (40 min)",
    prefill:{name:S.u.fullName,email,contact:S.u.digits},notes:{session:S.id,product},theme:{color:"#b5412f"},
    handler:async r=>{
     btn.textContent=U.confirming;
@@ -889,7 +890,7 @@ async function pay(product){
    modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=label}}});
   rzp.on("payment.failed",()=>{err.textContent=U.eFailed});
   rzp.open();
- }catch(e){btn.disabled=false;btn.textContent=label;err.textContent=U.eOpen}
+ }catch(e){btn.disabled=false;btn.textContent=label;if(e&&e.message==="offer_ended")offerOver();else err.textContent=U.eOpen}
 }
 
 // Back from Stripe: ask the backend to confirm the payment, then unlock
@@ -1096,8 +1097,40 @@ function pdfHTML(){
 }
 
 // ===================== CONSULTATION (₹499 + Calendly) =====================
+// ===================== 4-DAY OFFER: the report price comes off the first consultation =====================
+// The server decides who gets it and when it ends. This only shows it.
+let OFFER=null,offerAsked="";
+const offerOn=()=>!!(OFFER&&OFFER.id===S.id&&S.paid&&!S.cPaid&&Date.now()<OFFER.ends);
+const offerPrice=()=>offerOn()?OFFER.price:P().consult;
+function offerT(){
+ const hi=S.lang==="hi",r=money(P().report),n=money(OFFER.price),f=money(P().consult);
+ const w=new Date(OFFER.ends).toLocaleString(hi?"hi-IN":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
+ return hi?{h:`आपके ${r} आपकी पहली कॉल में जुड़ चुके हैं`,p:`${w} तक पाखी के साथ 40 मिनट की कॉल बुक करें और ${f} की जगह ${n} दें।`+(OFFER.stopped?" ईमेल रिमाइंडर बंद कर दिए गए हैं।":"")}
+  :{h:`Your ${r} is already part of your first call`,p:`Book your 40-minute call with Pakhi by ${w} and pay ${n} instead of ${f}.`+(OFFER.stopped?" Email reminders are now off.":"")};
+}
+// What happens on the call: shown with the booking button
+const CALL_WHAT={en:["What happens in your 40 minutes",["We read your report together and look at what's costing you points.","We find the one habit that costs you the most.","We build a daily practice of 15 to 20 minutes that fits your training and your real day."],"It's one to one with Pakhi. No pressure, and nothing to prepare."],
+ hi:["आपके 40 मिनट में क्या होगा",["हम आपकी रिपोर्ट साथ पढ़ेंगे और देखेंगे कि आपकी नींद, तनाव और फ़ोकस क्या बता रहे हैं।","हम वह एक आदत ढूँढेंगे जो आपको सबसे ज़्यादा थका रही है।","हम आपके दिन के हिसाब से रोज़ 15 से 20 मिनट का अभ्यास बनाएँगे।"],"पाखी के साथ 1:1 कॉल। कोई दबाव नहीं, कोई तैयारी नहीं।"]};
+function callWhat(){const w=CALL_WHAT[S.lang==="hi"?"hi":"en"];return `<div class="cwhat" style="margin-top:18px;max-width:60ch"><b style="color:#f9f8f7;font-weight:600">${w[0]}</b><ol style="margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:#e2dfdc">${w[1].map(x=>`<li style="padding-left:4px">${x}</li>`).join("")}</ol><p style="margin-top:12px">${w[2]}</p></div>`}
+// Shown just above the report's pay button
+function creditBox(){const hi=S.lang==="hi",r=money(P().report),f=money(P().consult),n=money(P().consult-P().report);
+ return `<div class="credit" style="border:1px solid var(--tan);border-radius:14px;padding:14px 16px"><b style="display:block;color:var(--ink);font-weight:600">${hi?`आपके ${r} आपकी कॉल में जुड़ जाते हैं`:`Your ${r} comes off your call`}</b><span style="display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--mute)">${hi?`4 दिन में पाखी के साथ 40 मिनट की कॉल बुक करें और ${f} की जगह ${n} दें।`:`Book your 40-minute call with Pakhi within 4 days and pay ${n} instead of ${f}.`}</span></div>`}
+async function loadOffer(){
+ if(!S.paid||S.cPaid||offerAsked===S.id||!CFG.sheetUrl||CFG.demoUnlock)return;
+ const id=offerAsked=S.id;
+ try{
+  let stopped=false;
+  if(params.get("offer")==="stop"&&params.get("r")===id){const x=await post({action:"offerStop",sessionId:id});stopped=!!x.ok}
+  const v=await post({action:"offer",sessionId:id,region:region()});
+  if(!v.ok||!v.active||S.id!==id)return;
+  OFFER={id,price:v.price,ends:v.ends,stopped};renderConsult();
+  setTimeout(()=>{if(S.id===id)renderConsult()},Math.max(0,v.ends-Date.now())+1000);
+ }catch(e){offerAsked=""}
+}
+function offerOver(){OFFER=null;renderConsult();const e=$("cErr");if(e)e.textContent=S.lang==="hi"?"ऑफ़र का समय समाप्त हो गया है। अब सामान्य कीमत लागू है।":"The offer has ended, so the regular price now applies."}
 function renderConsult(){
  const c=$("consult"),dr=drains(),s=score();
+ loadOffer();
  const top=dr.length?Q[dr[0][1]].d[0].toLowerCase():"";
  const waAsk=WA?`https://wa.me/${WA}?text=${encodeURIComponent(U.cWa(s,top))}`:(CFG.instagramUrl||"https://www.instagram.com/carefully_u/");
  if(S.booked){c.innerHTML=`<div><h3>${U.cBookedH}</h3><p>${U.cBookedP}</p></div>`;return}
@@ -1105,10 +1138,10 @@ function renderConsult(){
   c.innerHTML=`<div style="flex-basis:100%"><h3>${U.cPaidH}</h3><p>${U.cPaidP}</p></div><div class="calbox" id="calbox"></div>`;
   mountCalendly();return;
  }
- c.innerHTML=`<div><h3>${S.paid?U.cHPaid(nm()):U.cH(nm())}</h3><p>${S.paid?U.cPPaid:U.cP}</p></div>
+ c.innerHTML=`<div><h3>${offerOn()?offerT().h:S.paid?U.cHPaid(nm()):U.cH(nm())}</h3><p>${offerOn()?offerT().p:S.paid?U.cPPaid:U.cP}</p>${callWhat()}</div>
   <div class="cta-a">
    ${validEmail(S.email||"")?"":`<label class="cmail">${U.cEmail}<input id="cEmail" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>`}
-   <button class="go" id="cBtn">${U.cBtn(money(P().consult))}</button>
+   <button class="go" id="cBtn">${U.cBtn(money(offerPrice()))}</button>
    <span class="note" style="color:#e2dfdc">${U.cSub}</span>
    <p class="err" id="cErr" role="alert"></p>
    <a class="clink" href="${waAsk}" target="_blank" rel="noopener">${U.cAsk}</a>
