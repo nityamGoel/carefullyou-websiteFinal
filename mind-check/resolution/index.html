@@ -798,14 +798,14 @@ function intro(){
  lastLink();refresh();save();
 }
 
-function askRes(){
+function askRes(first){
  S.step=-1;busy=false;started=true;
- $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${U.firstK}</p></div>
+ $("card").innerHTML=`<div class="top"><p class="status" style="margin:0">${S.lang==="hi"?"मुफ़्त · 8 टैप · 60 सेकंड":"Free · 8 taps · 60 seconds"}</p></div>
  <h2>${U.resH(YEAR)}</h2>
  <div class="opts grid" id="opts">${X.RES.map(r=>`<button data-k="${r.k}" class="${S.res===r.k?'pick':''}">${r.t}</button>`).join("")}</div>
  <p class="note">${U.resNote}</p>`;
- toCard();
- $("opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;S.res=b.dataset.k;b.classList.add("pick");refresh();setTimeout(()=>ask(0),380)};
+ if(first===true)lastLink();else toCard();
+ $("opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;if(window.fbq&&!window._cuStart){window._cuStart=1;fbq('trackCustom','StartQuiz')}S.res=b.dataset.k;b.classList.add("pick");refresh();setTimeout(()=>ask(0),380)};
  save();
 }
 
@@ -1431,7 +1431,7 @@ function boot(d){
  if(S.step>Q.length&&S.u&&S.a.length===Q.length){finish(true);return}
  if(S.step===Q.length&&S.a.length===Q.length){refresh();gate();return}
  if(S.step>=0&&S.step<Q.length&&S.res&&(!FORM_FIRST||S.u)){refresh();ask(Math.min(S.step,S.a.length));return}
- intro();
+ if(FORM_FIRST)intro();else{refresh();askRes(true)} // opens straight on the first question
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 window.__cy={S:()=>S,score,pdfHTML,switchLang};
@@ -1441,7 +1441,7 @@ window.__cy={S:()=>S,score,pdfHTML,switchLang};
 <style>
   #card .cu-hide{display:none!important}
   .hero{padding-bottom:6px!important}
-  @media (max-width:700px){ #card{margin-top:8px!important} }
+  @media (max-width:700px){ #card{margin-top:8px!important} #heroP,#tag{display:none} }
   #go{font-size:18px!important;padding:16px 26px!important;width:100%;max-width:420px}
   #cuSticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;
     display:flex;align-items:center;justify-content:center;
