@@ -109,7 +109,7 @@ var FIRES = {
 function welcomeEmail(p) {
   function s(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   var e = FIRES[p.fire] || FIRES.steady, first = s(String(p.name).trim().split(/\s+/)[0]);
-  var place = p.want === "yes" ? ["Your name is on the waitlist", "You asked us to add you to the waitlist for <b>The Fire Within</b>, our evening about the fire element, in Muzaffarnagar this January. There are only 16 places. When invitations open, we'll message you personally with the date, venue and all the details, and you can decide then."]
+  var place = p.want === "yes" ? ["Your name is on the waitlist", "You asked us to add you to the waitlist for <b>The Fire Within</b>, our evening about the fire element, in Muzaffarnagar this January. The workshop has 16 seats, so being on the waitlist isn't a booking yet. When invitations open, we'll message you personally with the date, venue and all the details, and you can decide then."]
     : p.want === "maybe" ? ["About The Fire Within", "You said you'd like to know more first. We'll message you with the date, venue and all the details of our evening in Muzaffarnagar this January, and you can decide without any hurry."]
     : ["Whenever you're ready", "This evening may not be the right one for you, and that's completely fine. You're still part of the family, and you're welcome at any circle after this."];
   var serif = "Georgia,'Times New Roman',serif", sans = "Helvetica,Arial,sans-serif";
@@ -165,7 +165,7 @@ function home(){
  show("home",1,`<h1 class="title" aria-label="The Fire Within"><span>THE</span><span>FIRE</span><span>WITHIN</span></h1>
  <div class="push" style="display:grid;gap:14px;width:100%;justify-items:center"><h3>How does your fire burn?</h3>
  <p class="soft">We all carry a fire. Answer six honest questions to see where yours goes, and how to channel it better.</p>
- <button id="go">Begin</button><p class="small">Muzaffarnagar, January 2027. Only 16 places.</p></div>`);
+ <button id="go">Begin</button><p class="small">Muzaffarnagar, January 2027. Only 16 workshop seats, and the waitlist is open to everyone.</p></div>`);
  $("go").onclick=()=>{S=blank();ask(0)};
 }
 function ask(i){
@@ -208,7 +208,7 @@ function details(){
 }
 function invite(){
  show("invite",.9,`<div style="display:grid;gap:10px"><h2>${esc(S.row.name.split(/\s+/)[0])}, would you like to sit in this circle with us?</h2></div>
- <div class="card"><h3>The Fire Within</h3><p class="soft">One evening about one element, fire, and how to channel yours. We sit in a small circle around a candle, with slow breathing, candle gazing and a small ritual to let something go.</p><p class="soft">In Muzaffarnagar this January, hosted by Carefully You from Dubai. Only 16 places, and you don't need any experience. Joining the waitlist is free, and it isn't a booking.</p></div>
+ <div class="card"><h3>The Fire Within</h3><p class="soft">One evening about one element, fire, and how to channel yours. We sit in a small circle around a candle, with slow breathing, candle gazing and a small ritual to let something go.</p><p class="soft">In Muzaffarnagar this January, hosted by Carefully You from Dubai. The workshop has only 16 seats, and you don't need any experience. The waitlist is open to everyone, joining is free, and it isn't a booking.</p></div>
  <div class="opts">${Object.keys(W).map(k=>`<button type="button" data-w="${k}">${W[k]}</button>`).join("")}</div>
  <button type="button" class="back" id="back">Back</button>`);
  $("back").onclick=details;
@@ -251,7 +251,7 @@ function circle(note){
  <div class="card mid"><h3>${on?"You're on the waitlist":"The Fire Within, Muzaffarnagar"}</h3>
  ${!S.saved?`<p class="soft">We couldn't save your entry automatically. Please send it to us on WhatsApp and we'll add you ourselves.</p><a class="btn" target="_blank" rel="noopener" href="${esc(wa+encodeURIComponent(text))}">Send my entry on WhatsApp</a>`
  :on?`<p class="soft">Your name is in for The Fire Within, Muzaffarnagar. We'll message you personally with the date, venue and all the details, and you can confirm your place then.</p>`
- :`<p class="soft">January 2027, only 16 places. Joining the waitlist is free, and you can decide once you have the date and venue.</p><button type="button" id="addme">Join the waitlist</button>`}
+ :`<p class="soft">January 2027, with only 16 workshop seats. The waitlist is open to everyone and free, and you can decide once you have the date and venue.</p><button type="button" id="addme">Join the waitlist</button>`}
  ${S.saved?`<p class="small">We've also sent a welcome email to ${esc(R.email)}. If you don't see it, please check your spam folder.</p>`:""}</div>
  <div class="card mid"><h3>Welcome to the Carefully You family</h3><p class="soft">Stay close to us on Instagram. It's where we share short practices, new circles and quiet reminders to slow down.</p><a class="btn${on?"":" ghost"}" id="join" target="_blank" rel="noopener" href="${esc(C.instagramUrl)}">Follow us on Instagram</a></div>`;
  if(note)$("circle").querySelector("h2").focus({preventScroll:true});
