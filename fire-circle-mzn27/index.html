@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fire Within, private circle</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin">
+<meta name="description" content="Six honest questions. Find out how your fire burns, and how to channel it.">
+<meta property="og:title" content="How does your fire burn?">
+<meta property="og:description" content="Six honest questions, one quiet minute. The Fire Within, Muzaffarnagar, January 2027.">
+<meta property="og:image" content="https://carefullyou.com/fire-circle-mzn27/preview.jpg">
+<style>
+@font-face{font-family:"Brown Sugar";src:url(brown-sugar.ttf);font-display:swap}
+@font-face{font-family:"Italiana";src:url(italiana.ttf);font-display:swap}
+@font-face{font-family:"Cardo";src:url(cardo.ttf);font-display:swap}
+:root{color-scheme:dark;--bg:#0f0b08;--ink:#f7eee5;--soft:#eaded2;--beige:#e1cab9;--line:#6b5a4d;--card:#1d1611e6;--head:"Italiana",Georgia,serif;--text:"Cardo",Georgia,serif;--k:1;--hk:1;--st:0px;--hst:.6px;--body:"Acumin Pro","Helvetica Neue",Helvetica,Arial,sans-serif;--light:.3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}body{margin:0}
+body{color:var(--ink);font:calc(20px*var(--k))/1.48 var(--text);-webkit-text-stroke:var(--st) currentColor;letter-spacing:.01em;min-height:100vh;min-height:100svh;overflow-x:clip}
+p,h1,h2,h3{margin:0}p{text-wrap:pretty}#view>div>p{text-wrap:balance}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance;-webkit-text-stroke:var(--hst) currentColor}
+h2{font-size:calc(clamp(29px,8vw,38px)*var(--hk));line-height:1.22}
+h3{font-size:calc(25px*var(--hk));line-height:1.3}
+.soft{color:var(--soft)}
+/* The room: the same candle photo, and it gets lighter with every answer */
+#room{position:fixed;inset:0;z-index:-1;background:var(--bg);overflow:hidden}
+#room img{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(100vh,177.78vw);object-fit:cover;transform:translate(-50%,-50%);opacity:var(--light);transition:opacity 1.4s ease}
+#room::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f0b0880,#0f0b0840 40%,#0f0b08c0)}
+body[data-at=home] #room::after{background:linear-gradient(#0f0b0800 55%,#0f0b08d0 82%)}
+main{width:100%;max-width:540px;margin:0 auto;padding:22px 22px 48px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.logo{width:74px;height:auto;display:block;flex:none}
+#view{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding-top:26px;animation:in .7s ease backwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.title{font:400 clamp(44px,13.4vw,72px)/.98 "Brown Sugar",Georgia,serif;-webkit-text-stroke:0;display:grid;width:min(92%,410px)}
+.title span:first-child{justify-self:start;font-size:.98em}.title span:nth-child(2){justify-self:center;font-size:2.35em;line-height:.86}.title span:last-child{justify-self:end;font-size:.98em}
+.push{margin-top:auto}
+button,.btn{font:calc(22px*var(--k))/1.25 var(--text);-webkit-text-stroke:max(var(--st),.2px) currentColor;letter-spacing:.01em;min-height:54px;width:100%;border-radius:999px;padding:14px 26px;cursor:pointer;border:1px solid var(--beige);background:var(--beige);color:#1a1410;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+.ghost{background:#1d1611b3;color:var(--ink);border-color:var(--line)}
+.back{background:none;border:0;color:var(--soft);width:auto;min-height:44px;padding:8px 16px;font-size:calc(19px*var(--k))}
+:focus-visible{outline:2px solid var(--beige);outline-offset:3px}
+.opts{width:100%;display:grid;gap:11px}
+.opts button{border-radius:16px;background:var(--card);color:var(--ink);border-color:var(--line);font-size:calc(20px*var(--k));-webkit-text-stroke-width:var(--st);min-height:58px;justify-content:flex-start;text-align:left;padding:13px 18px;transition:background .25s,border-color .25s}
+.opts button.on{background:#4a382b;border-color:var(--beige)}
+@media(hover:hover){.opts button:hover{border-color:var(--beige)}}
+.steps{display:flex;gap:7px}.steps i{width:26px;height:3px;border-radius:3px;background:#5a4a3f;transition:background .5s}.steps i.on{background:var(--beige)}
+form{width:100%;display:grid;gap:15px;text-align:left}
+label{display:grid;gap:6px;font-size:calc(19px*var(--k));color:var(--soft)}
+input,select{-webkit-text-stroke:0;letter-spacing:0;font:17px var(--body);width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:#14100cf2;color:var(--ink);padding:12px 15px}
+.tel{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px}
+.ok{grid-template-columns:24px minmax(0,1fr);gap:11px;font-size:calc(17.5px*var(--k));line-height:1.4;align-items:start}
+.ok input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--beige)}
+.err{color:#ffc0a8;font-size:calc(18px*var(--k));min-height:1px}
+.el{font:400 clamp(46px,13.5vw,70px)/1 "Brown Sugar",Georgia,serif;text-transform:uppercase}
+.way{gap:0}.way>div{display:grid;gap:4px}.way>i{width:2px;height:44px;margin:10px 0 10px 4px;border-radius:2px;background:linear-gradient(#6b5a4d,#ffcf96)}.way .lit h3{color:#ffd9ad}
+ol{margin:0;padding:0 0 0 1.3em;display:grid;gap:12px;color:var(--soft)}ol li::marker{color:var(--beige)}
+.card{width:100%;background:var(--card);border-radius:20px;padding:24px 22px;display:grid;gap:12px;text-align:left}
+.card.mid{text-align:center;justify-items:center}
+#circle{width:100%;display:grid;gap:16px;padding-top:22px;scroll-margin-top:12px}#circle h2{outline:none}button:disabled{opacity:.7}
+#bar{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:26px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#0f0b0800,#0f0b08 45%);display:grid;justify-items:center}#bar button{max-width:496px}
+.small{font-size:calc(17.5px*var(--k));line-height:1.45;color:#dccdc0}
+#wait{margin:auto 0}
+@media(min-width:900px){
+ #room{right:50%}#room img{width:max(50vw,56.25vh);height:max(100vh,88.89vw)}
+ #room::after,body[data-at=home] #room::after{background:linear-gradient(90deg,#0f0b0800 70%,#0f0b08)}
+ main{margin:0 0 0 50%;width:50%;max-width:none;padding:44px clamp(40px,6vw,110px) 60px}
+ #view{max-width:520px;justify-content:center}.push{margin-top:14px}#bar{left:50%;padding-inline:clamp(40px,6vw,110px);justify-items:start}#bar button{max-width:520px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-at="home">
+<div id="room" aria-hidden="true"><img src="circle.jpg" alt=""></div>
+<main><img class="logo" src="logo.png" alt="Carefully You" width="74"><div id="view"></div></main>
+<script src="config.js"></script>
+<script>
+// The five ways a fire burns. Used by both the result screen and the welcome email.
+// sum = the short line for your sheet, a = how it burns, now/could = where it goes and where it could go, c = how to channel it, d = what the circle does for it
+var FIRES = {
+  fast:   {name:"The Fast Flame", sum:"High energy, acts and reacts quickly. Needs help slowing down.",
+    a:"You have a lot of fire, and it moves quickly. You start things, you say what others won't, and people feel your energy the moment you walk in.",
+    now:"Into quick replies, late nights and ten things at once.", could:"Into the one thing that really matters to you.",
+    c:["Before you reply in anger, breathe out slowly, once. Then speak.","Each morning, choose the one thing that gets your best energy that day.","Before you sleep, breathe in for 4 and out for 6. Ten slow rounds."],
+    d:"You'll practise slowing the flame down without putting it out."},
+  hidden: {name:"The Hidden Ember", sum:"Calm outside, holds feelings in. Needs a safe space to express.",
+    a:"Your fire is strong, but few people know it. You look calm outside, and you keep the heat inside so that nobody else has to feel it.",
+    now:"Into holding things in, and saying “it's okay” when it isn't.", could:"Into honest words, said calmly and in time.",
+    c:["Write one line tonight that starts with “What I actually felt was…”. Nobody has to read it.","Say one small, true thing this week to someone you trust.","When you feel the heat rise, breathe out with a soft hum. Five times."],
+    d:"You'll write down what you've been holding, and give it to the flame."},
+  flicker:{name:"The Flickering Flame", sum:"Creative, overthinks. Needs focus and a quiet mind.",
+    a:"Your fire is bright and curious. Ideas come easily to you and you see every side of things, but the flame keeps moving before it can warm anything.",
+    now:"Into overthinking, and starting again from the beginning.", could:"Into one idea, for long enough to see it grow.",
+    c:["Light a candle and look at it softly for one minute, blinking whenever you need to. When your mind wanders, come back.","Give a worry ten minutes on paper, then close the notebook.","Choose one unfinished thing, and do only its next small step."],
+    d:"You'll learn Tratak, a candle-gazing practice that gives a busy mind one place to rest."},
+  giving: {name:"The Giving Flame", sum:"Takes care of everyone, often tired. Needs rest and time for self.",
+    a:"Your fire keeps other people warm. You show up, you manage, you carry things quietly, and you're usually the last person you think of.",
+    now:"Into everyone else, until there's little left for you.", could:"Back to you first, so that you have something to give.",
+    c:["Keep ten minutes a day that belong to nobody else, and tell people about them.","Say “Let me think about it” once this week, before you say yes.","Tonight, rest a hand on your belly and take ten slow breaths."],
+    d:"For one evening, somebody else tends the fire, and you only have to sit beside it."},
+  steady: {name:"The Steady Flame", sum:"Balanced and calm. Ready for a new challenge.",
+    a:"Your fire burns evenly. You know how to pause, you come back to yourself after a hard day, and people feel settled when they're around you.",
+    now:"Into keeping life balanced, and doing it well.", could:"Into something braver that you've been waiting to begin.",
+    c:["Name one thing you'd begin in 2027 if you trusted your fire a little more.","Give it a fixed half hour every week.","Keep your calm on purpose. Take five slow breaths before each day begins."],
+    d:"You'll use a strong, quiet flame to look clearly at what you want next."}
+};
+
+// The welcome email. The Google script sends this design.
+function welcomeEmail(p) {
+  function s(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  var e = FIRES[p.fire] || FIRES.steady, first = s(String(p.name).trim().split(/\s+/)[0]);
+  var place = p.want === "yes" ? ["Your name is on the waitlist", "You asked us to add you to the waitlist for <b>The Fire Within</b>, our evening about the fire element, in Muzaffarnagar this January. There are only 16 places. When invitations open, we'll message you personally with the date, venue and all the details, and you can decide then."]
+    : p.want === "maybe" ? ["About The Fire Within", "You said you'd like to know more first. We'll message you with the date, venue and all the details of our evening in Muzaffarnagar this January, and you can decide without any hurry."]
+    : ["Whenever you're ready", "This evening may not be the right one for you, and that's completely fine. You're still part of the family, and you're welcome at any circle after this."];
+  var serif = "Georgia,'Times New Roman',serif", sans = "Helvetica,Arial,sans-serif";
+  function h(t) { return '<h2 style="margin:0 0 10px;font:normal 23px/1.3 ' + serif + ';color:#f7eee5">' + t + "</h2>"; }
+  function para(t, m) { return '<p style="margin:0 0 ' + (m || 16) + 'px;font:16px/1.65 ' + sans + ';color:#d9cabd">' + t + "</p>"; }
+  function row(t, bg) { return '<tr><td style="padding:30px 32px;' + (bg ? "background:" + bg + ";" : "") + '">' + t + "</td></tr>"; }
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head><body style="margin:0;padding:0;background:#0f0b08">'
+    + '<div style="display:none;max-height:0;overflow:hidden">Your fire is ' + e.name + ", and there's a place for you in our family.</div>"
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0f0b08"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#1a1410;border-radius:18px;overflow:hidden">'
+    + '<tr><td align="center" style="padding:36px 32px 6px"><img src="' + s(p.logo) + '" width="92" alt="Carefully You" style="display:block;border:0;color:#f7eee5;font:18px ' + serif + '"></td></tr>'
+    + '<tr><td align="center" style="padding:20px 32px 10px"><h1 style="margin:0 0 14px;font:normal 32px/1.25 ' + serif + ';color:#f7eee5">Welcome to the Carefully You family, ' + first + "</h1>"
+    + para("Thank you for answering so honestly. We're a wellness community from Dubai, and we're so glad you found your way to us.", 8) + "</td></tr>"
+    + row('<p style="margin:0 0 6px;font:15px ' + sans + ';color:#e1cab9">Your fire is</p><p style="margin:0 0 14px;font:normal 36px/1.15 ' + serif + ';color:#f7eee5">' + e.name + "</p>" + para(e.a) + para("<b style=\"color:#f7eee5\">Where it goes now:</b> " + e.now) + para("<b style=\"color:#f7eee5\">Where it could go:</b> " + e.could, 24) + h("How to channel it") + e.c.map(function (t, i) { return para((i + 1) + ". " + t, i < 2 ? 12 : 0); }).join(""), "#2a2019")
+    + row(h(place[0]) + para(place[1], 0))
+    + (p.instagram ? row(h("Stay close to us") + para("Follow us on Instagram. It's where we share short practices, new circles and quiet reminders to slow down.", 22)
+      + '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#e1cab9;border-radius:999px"><a href="' + s(p.instagram) + '" style="display:inline-block;padding:15px 28px;font:bold 16px ' + sans + ';color:#1a1410;text-decoration:none">Follow @carefully_u</a></td></tr></table>', "#2a2019") : "")
+    + row(para("With care,<br>Pakhi and the Carefully You team", 20) + '<p style="margin:0;font:13px/1.6 ' + sans + ';color:#a8998c">You received this because you took our quiz and asked to hear from us. The result is for reflection only and isn\'t a medical or psychological assessment. To have your details deleted, just reply to this email.</p>')
+    + "</table></td></tr></table></body></html>";
+}
+
+</script>
+<script>
+(function(){
+const C=Object.assign({sheetUrl:"",whatsappNumber:"919258691515",instagramUrl:"https://www.instagram.com/carefully_u/"},window.CIRCLE_CONFIG||{});
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const Q=[
+ {q:"It's 11 at night and the lights are off. What is your mind doing?",s:"Think of last night.",w:1,o:[
+  ["Planning everything for tomorrow","fast"],["Replaying something I should have said","hidden"],["Jumping from one thought to another","flicker"],["Too tired to think, but still awake","giving"],["Slowing down, I'm almost asleep","steady"]]},
+ {q:"What would the people closest to you say about you?",s:"The thing they always say.",w:.94,o:[
+  ["\u201cYou think too much.\u201d","flicker"],["\u201cYou do everything for everyone.\u201d","giving"],["\u201cYou can never sit still.\u201d","fast"],["\u201cYou always stay calm.\u201d","steady"],["\u201cYou never tell us what's wrong.\u201d","hidden"]]},
+ {q:"There's something you really want to do. What usually happens?",s:"You know which one it is.",w:.9,o:[
+  ["I start at full speed, then burn out","fast"],["Everyone else's needs come first","giving"],["I want it, but I don't tell anyone","hidden"],["I do a little of it every week","steady"],["I keep changing my mind about how to start","flicker"]]},
+ {q:"When you're angry, where does it go?",s:"What you really do, not what you wish you did.",w:1.2,o:[
+  ["It stays inside, and nobody can tell","hidden"],["It comes out fast, and I regret it later","fast"],["It turns into tears or tiredness","giving"],["Into my head, as arguments I never have","flicker"],["I take a moment, then I talk about it","steady"]]},
+ {q:"Which one do you feel, but rarely say out loud?",s:"This one stays with you.",w:1.12,o:[
+  ["\u201cI'm tired of being the strong one.\u201d","giving"],["\u201cI can't stop overthinking.\u201d","flicker"],["\u201cI'm doing okay, and I want more.\u201d","steady"],["\u201cThat really hurt me.\u201d","hidden"],["\u201cI don't know how to slow down.\u201d","fast"]]},
+ {q:"You can put one thing into the fire and leave it in 2026. What is it?",s:"The first one that came to you is the right one.",w:1.25,o:[
+  ["My temper, or my impatience","fast"],["Something I never got to say","hidden"],["Worrying about what might happen","flicker"],["Guilt about putting myself first","giving"],["Nothing heavy, just the old year","steady"]]}
+];
+const KEYS=["fast","hidden","flicker","giving","steady"],W={yes:"Yes, add me to the waitlist",maybe:"Maybe, tell me more first",no:"Not this time"};
+const P=new URLSearchParams(location.search),REF=(P.get("ref")||"").slice(0,40),SRC=(P.get("s")||"whatsapp").slice(0,30);
+const blank=()=>({at:"home",i:0,a:[],d:{},id:"MZN-"+Math.random().toString(36).slice(2,9).toUpperCase()});
+let S=blank(),busy=false;
+const save=()=>{try{sessionStorage.setItem("cyCircle",JSON.stringify(S))}catch(e){}};
+try{const o=JSON.parse(sessionStorage.getItem("cyCircle"));if(o&&Array.isArray(o.a)&&o.id)S=o}catch(e){}
+
+function show(at,light,html){
+ busy=false;S.at=at;save();document.body.dataset.at=at;document.documentElement.style.setProperty("--light",light);
+ const v=$("view");v.innerHTML=html;v.style.animation="none";void v.offsetWidth;v.style.animation="";scrollTo(0,0);
+ if(at!=="home"){const h=v.querySelector("h2,h1");if(h){h.tabIndex=-1;h.style.outline="none";h.focus({preventScroll:true})}}
+}
+function home(){
+ show("home",1,`<h1 class="title" aria-label="The Fire Within"><span>THE</span><span>FIRE</span><span>WITHIN</span></h1>
+ <div class="push" style="display:grid;gap:14px;width:100%;justify-items:center"><h3>How does your fire burn?</h3>
+ <p class="soft">We all carry a fire. Answer six honest questions to see where yours goes, and how to channel it better.</p>
+ <button id="go">Begin</button><p class="small">Muzaffarnagar, January 2027. Only 16 places.</p></div>`);
+ $("go").onclick=()=>{S=blank();ask(0)};
+}
+function ask(i){
+ S.i=i;const q=Q[i];
+ show("ask",.4+i*.1,`<div class="steps" role="img" aria-label="Question ${i+1} of 6">${Q.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+ <div style="display:grid;gap:10px"><h2>${q.q}</h2><p class="soft">${q.s}</p></div>
+ <div class="opts">${q.o.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${S.a[i]===k}" class="${S.a[i]===k?"on":""}">${o[0]}</button>`).join("")}</div>
+ <button type="button" class="back" id="back">Back</button>`);
+ $("back").onclick=()=>i?ask(i-1):home();
+ $("view").querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;
+  $("view").querySelectorAll(".opts button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+  S.a[i]=+b.dataset.k;save();setTimeout(()=>i<5?ask(i+1):details(),480)};
+}
+// Every answer belongs to one way of burning. Later questions count a little more, which settles ties.
+function score(a){
+ const n={},w={};KEYS.forEach(k=>n[k]=w[k]=0);a.forEach((x,i)=>{const k=Q[i].o[x][1];n[k]++;w[k]+=Q[i].w});
+ const r=KEYS.slice().sort((x,y)=>n[y]-n[x]||w[y]-w[x]);return{n,top:r[0],second:n[r[1]]?r[1]:""};
+}
+function details(){
+ show("details",.9,`<div style="display:grid;gap:10px"><h2>We can see your fire</h2><p class="soft">Tell us who it belongs to, and where we can send it.</p></div>
+ <form id="f" novalidate>
+ <label>Your name<input id="name" autocomplete="name" maxlength="50"></label>
+ <label>Your city<input id="city" autocomplete="address-level2" maxlength="60"></label>
+ <label>WhatsApp number<span class="tel"><select id="code" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option><option>+61</option><option>+65</option></select><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"></span></label>
+ <label>Email<input id="email" type="email" inputmode="email" autocomplete="email" maxlength="90" autocapitalize="off" spellcheck="false"></label>
+ <label class="ok"><input type="checkbox" id="yes"><span>I'm 18 or older. Carefully You may save my details and result, and contact me on WhatsApp and email.</span></label>
+ <p class="err" id="err" role="alert"></p><button type="submit">Continue</button></form>
+ <p class="small">We don't share your details with anyone, and you can ask us to delete them anytime.</p>
+ <button type="button" class="back" id="back">Back</button>`);
+ ["name","city","code","phone","email","yes"].forEach(k=>{const e=$(k),v=S.d[k];if(v!==undefined)e.type==="checkbox"?e.checked=v:e.value=v;
+  for(const ev of["input","change"])e.addEventListener(ev,()=>{S.d[k]=e.type==="checkbox"?e.checked:e.value;save()})});
+ $("back").onclick=()=>ask(5);
+ $("f").onsubmit=e=>{
+  e.preventDefault();const v=k=>$(k).value.trim();let ph=v("phone").replace(/\D/g,"");const ind=$("code").value==="+91";
+  if(ind){if(ph.length===12&&ph.startsWith("91"))ph=ph.slice(2);if(ph.length===11&&ph[0]==="0")ph=ph.slice(1)}
+  const bad=!v("name")?["name","Please add your name."]:!v("city")?["city","Please add your city."]:!(ind?/^[6-9]\d{9}$/:/^\d{7,12}$/).test(ph)?["phone","Please check your WhatsApp number."]:!/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(v("email"))?["email","Please check your email address."]:!$("yes").checked?["yes","Please tick the box so we can send you your result."]:null;
+  if(bad){$("err").textContent=bad[1];$(bad[0]).focus();return}
+  S.row={name:v("name"),city:v("city"),mobile:$("code").value+" "+ph,email:v("email").toLowerCase()};invite();
+ };
+}
+function invite(){
+ show("invite",.9,`<div style="display:grid;gap:10px"><h2>${esc(S.row.name.split(/\s+/)[0])}, would you like to sit in this circle with us?</h2></div>
+ <div class="card"><h3>The Fire Within</h3><p class="soft">One evening about one element, fire, and how to channel yours. We sit in a small circle around a candle, with slow breathing, candle gazing and a small ritual to let something go.</p><p class="soft">In Muzaffarnagar this January, hosted by Carefully You from Dubai. Only 16 places, and you don't need any experience. Joining the waitlist is free, and it isn't a booking.</p></div>
+ <div class="opts">${Object.keys(W).map(k=>`<button type="button" data-w="${k}">${W[k]}</button>`).join("")}</div>
+ <button type="button" class="back" id="back">Back</button>`);
+ $("back").onclick=details;
+ $("view").querySelector(".opts").onclick=async e=>{const b=e.target.closest("button");if(!b||busy)return;
+  const r=score(S.a);
+  Object.assign(S.row,{id:S.id,want:b.dataset.w,fire:r.top,second:r.second,ref:REF,source:SRC});
+  show("wait",.5,`<div id="wait" role="status" style="display:grid;gap:12px"><h2>Take one slow breath</h2><p class="soft">We're looking at how your fire burns.</p></div>`);busy=true;
+  const [ok]=await Promise.all([send(S.row),new Promise(z=>setTimeout(z,2400))]);S.saved=ok;result();
+ };
+}
+async function send(row){
+ if(window.CIRCLE_DEMO)return true;if(!C.sheetUrl)return false;
+ for(let n=0;n<2;n++)try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+  const r=await fetch(C.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row),signal:ac.signal});clearTimeout(t);if((await r.json()).ok===true)return true}catch(e){}
+ return false;
+}
+function result(){
+ const r=score(S.a),R=S.row,e=FIRES[r.top],first=esc(R.name.split(/\s+/)[0]);
+ const tie=r.second&&r.n[r.second]===r.n[r.top];
+ show("result",.92,`<p class="soft">${first}, your fire is</p><h2 class="el" style="-webkit-text-stroke:0">${e.name}</h2>
+ <div class="card"><p>${e.a}</p>${tie?`<p class="soft">There's some of ${FIRES[r.second].name} in you too, so you may recognise both.</p>`:""}</div>
+ <div class="card way"><div><p class="soft">Where your fire goes now</p><h3>${e.now}</h3></div><i aria-hidden="true"></i><div class="lit"><p class="soft">Where it could go</p><h3>${e.could}</h3></div></div>
+ <div class="card"><h3>How to channel it</h3><ol>${e.c.map(t=>`<li>${t}</li>`).join("")}</ol></div>
+ <div class="card"><h3>In the circle</h3><p class="soft">${e.d}</p></div>
+ <section id="circle"></section>
+ <p class="small">This quiz is for reflection only. It isn't a medical or psychological assessment.</p>
+ <button type="button" class="back" id="again">Take the quiz again</button>
+ <div id="bar"><button type="button" id="tojoin">Join the circle</button></div>`);
+ circle();
+ $("tojoin").onclick=()=>$("circle").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+ const bar=$("bar"),see=()=>{if(!bar.isConnected)return removeEventListener("scroll",see);bar.hidden=$("circle").getBoundingClientRect().top<innerHeight*.8};addEventListener("scroll",see,{passive:true});see();
+ $("again").onclick=()=>{S=blank();home()};
+}
+// The last step: 1. the workshop waitlist, 2. follow on Instagram.
+function circle(note){
+ const R=S.row,wa="https://wa.me/"+C.whatsappNumber+"?text=",f=FIRES[R.fire].name;
+ const text=`Hi Carefully You, please save my entry for The Fire Within.\n\nName: ${R.name}\nCity: ${R.city}\nWhatsApp: ${R.mobile}\nEmail: ${R.email}\nMy fire: ${f}\nWorkshop: ${W[R.want]}\n`;
+ const on=S.saved&&R.want==="yes";
+ $("circle").innerHTML=`<h2 tabindex="-1">Join the circle</h2>
+ <div class="card mid"><h3>${on?"You're on the waitlist":"The Fire Within, Muzaffarnagar"}</h3>
+ ${!S.saved?`<p class="soft">We couldn't save your entry automatically. Please send it to us on WhatsApp and we'll add you ourselves.</p><a class="btn" target="_blank" rel="noopener" href="${esc(wa+encodeURIComponent(text))}">Send my entry on WhatsApp</a>`
+ :on?`<p class="soft">Your name is in for The Fire Within, Muzaffarnagar. We'll message you personally with the date, venue and all the details, and you can confirm your place then.</p>`
+ :`<p class="soft">January 2027, only 16 places. Joining the waitlist is free, and you can decide once you have the date and venue.</p><button type="button" id="addme">Join the waitlist</button>`}
+ ${S.saved?`<p class="small">We've also sent a welcome email to ${esc(R.email)}. If you don't see it, please check your spam folder.</p>`:""}</div>
+ <div class="card mid"><h3>Welcome to the Carefully You family</h3><p class="soft">Stay close to us on Instagram. It's where we share short practices, new circles and quiet reminders to slow down.</p><a class="btn${on?"":" ghost"}" id="join" target="_blank" rel="noopener" href="${esc(C.instagramUrl)}">Follow us on Instagram</a></div>`;
+ if(note)$("circle").querySelector("h2").focus({preventScroll:true});
+ const b=$("addme");if(b)b.onclick=async()=>{b.disabled=true;b.textContent="Adding you\u2026";R.want="yes";const ok=await send(R);S.saved=ok;save();if($("circle"))circle(true)};
+ if(window.CIRCLE_DEMO)window.CIRCLE_DEMO(R,W);
+}
+window.circleRestart=()=>{S=blank();home()};
+window.circleJump=(el)=>{S=blank();S.a=Q.map((q,i)=>q.o.findIndex(o=>o[1]===(i<4?el:KEYS[(KEYS.indexOf(el)+i-3)%5])));S.row={name:"Asha Verma",city:"Muzaffarnagar",mobile:"+91 98765 43210",email:"asha@example.com",id:S.id,want:"yes",fire:el,second:score(S.a).second,ref:"",source:"whatsapp"};S.saved=true;result()};
+if(S.at==="result"&&S.row)result();else if((S.at==="invite"||S.at==="wait")&&S.row)invite();else if(S.at==="details"&&S.a.length===6)details();else if(S.at==="ask")ask(S.i);else home();
+})();
+</script>
+</body>
+</html>
